@@ -221,3 +221,4 @@ export const MinomeetSimulator: React.FC = () => {
     </section>
   );
 };
+

@@ -32,3 +32,4 @@ export const faqsData: FaqItem[] = [
     answer: "Minomeet provides 1-click tailored email drafting (Professional, Concise, or Action-Oriented) with easy clipboard copy, as well as one-click exports to structured Markdown (.md), clean Plain Text (.txt), JSON, and print-ready formatted PDF."
   }
 ];
+

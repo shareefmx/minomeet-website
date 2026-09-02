@@ -111,3 +111,4 @@ The static output in `dist/` can be deployed directly to GitHub Pages via standa
 Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
 Developed with ❤️ by **[Muhammed Shareef (@shareefmx)](https://github.com/shareefmx)**.
+

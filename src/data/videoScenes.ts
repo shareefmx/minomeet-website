@@ -74,3 +74,4 @@ export const videoScenes: VideoScene[] = [
     tags: ["1-Click Email", "Markdown Export", "PDF Generation", "Zero Effort"]
   }
 ];
+

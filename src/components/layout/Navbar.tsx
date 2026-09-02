@@ -5,7 +5,10 @@ import {
   Terminal, 
   Menu, 
   X,
-  Star
+  Star,
+  ExternalLink,
+  ChevronRight,
+  ShieldCheck
 } from 'lucide-react';
 import { GithubIcon } from '../common/Icons';
 
@@ -28,56 +31,47 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVideo, onOpenQuickstart, o
   }, []);
 
   const navLinks = [
-    { label: 'Video Analysis', href: '#video-studio' },
-    { label: 'Live Simulator', href: '#live-simulator' },
-    { label: 'Features', href: '#features' },
-    { label: 'AI Engines', href: '#ai-engines' },
+    { label: 'Interactive Graph', href: '#interactive-graph' },
+    { label: 'How It Works', href: '#two-brains' },
+    { label: 'Studio Demo', href: '#studio-workspace' },
     { label: 'Architecture', href: '#architecture' },
     { label: 'Comparison', href: '#comparison' },
     { label: 'Quickstart', href: '#quickstart' },
   ];
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
       scrolled 
-        ? 'bg-dark-950/80 backdrop-blur-xl border-b border-white/10 shadow-2xl shadow-black/50 py-3' 
-        : 'bg-transparent py-5'
+        ? 'bg-white/90 backdrop-blur-md border-b border-zinc-200/80 shadow-soft py-2.5' 
+        : 'bg-paper/80 backdrop-blur-sm border-b border-zinc-200/60 py-3.5'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Brand Logo */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 via-indigo-600 to-brand-cyan p-[1px] shadow-lg shadow-brand-500/25 group-hover:shadow-brand-500/40 transition-all">
-              <div className="w-full h-full bg-dark-900 rounded-[11px] flex items-center justify-center">
-                <Zap className="w-5 h-5 text-brand-400 fill-brand-400/20 group-hover:scale-110 transition-transform" />
-              </div>
-              <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-              </span>
+          {/* Brand Logo - GraphSight exact style */}
+          <a href="#" className="flex items-center gap-2.5 group">
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-zinc-900 text-white shadow-cyber group-hover:bg-indigo-600 transition-colors">
+              <Zap className="w-4 h-4 fill-white" />
             </div>
             
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="font-display font-bold text-xl tracking-tight text-white group-hover:text-brand-300 transition-colors">
-                  Minomeet<span className="text-brand-400">.ai</span>
-                </span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-brand-500/10 text-brand-300 border border-brand-500/20">
-                  v1.2.0
-                </span>
-              </div>
-              <span className="text-[11px] text-slate-400 hidden sm:inline">Autonomous Meeting Intelligence</span>
+            <div className="flex items-center gap-2">
+              <span className="font-display font-bold text-lg tracking-tight text-zinc-900">
+                Minomeet
+              </span>
+              <span className="text-zinc-400 font-normal">·</span>
+              <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-700">
+                Studio
+              </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-dark-900/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5 shadow-inner-glow">
+          <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="px-3 py-1 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all"
+                className="px-3 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100/70 rounded-md transition-all"
               >
                 {link.label}
               </a>
@@ -86,37 +80,36 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVideo, onOpenQuickstart, o
 
           {/* Action CTAs */}
           <div className="hidden lg:flex items-center gap-3">
-            {/* GitHub Stars CTA */}
+            {/* Video Walkthrough */}
+            <button
+              onClick={onOpenVideo}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 transition-all"
+            >
+              <Play className="w-3.5 h-3.5 text-indigo-600 fill-indigo-600" />
+              <span>Video (3m 30s)</span>
+            </button>
+
+            {/* GitHub Stars Link */}
             <a
               href="https://github.com/shareefmx/minomeet"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-200 bg-dark-850 hover:bg-dark-800 border border-white/10 hover:border-brand-500/40 transition-all shadow-sm group"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-800 bg-white hover:bg-zinc-50 border border-zinc-200/90 shadow-soft transition-all"
             >
-              <GithubIcon className="w-4 h-4 text-slate-300 group-hover:text-white" />
-              <span>Star on GitHub</span>
-              <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20 font-mono text-[10px]">
-                <Star className="w-2.5 h-2.5 fill-brand-400 text-brand-400" />
+              <GithubIcon className="w-3.5 h-3.5 text-zinc-700" />
+              <span>GitHub</span>
+              <span className="px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200 font-mono text-[10px] font-semibold">
                 ★ Star
               </span>
             </a>
 
-            {/* Video Walkthrough CTA */}
-            <button
-              onClick={onOpenVideo}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-dark-850/80 hover:bg-dark-800 border border-white/5 transition-all"
-            >
-              <Play className="w-3.5 h-3.5 text-brand-400 fill-brand-400" />
-              <span>Watch Video</span>
-            </button>
-
-            {/* Launch App / Quickstart CTA */}
+            {/* Launch App / Quickstart CTA - GraphSight exact black button */}
             <button
               onClick={onOpenQuickstart}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-brand-cyan hover:from-brand-500 hover:to-cyan-400 shadow-md shadow-brand-600/30 hover:shadow-brand-500/50 transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-zinc-900 hover:bg-black shadow-cyber transition-all transform active:scale-95"
             >
-              <Terminal className="w-3.5 h-3.5" />
-              <span>Get Minomeet</span>
+              <span>Get Started</span>
+              <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
@@ -126,13 +119,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVideo, onOpenQuickstart, o
               href="https://github.com/shareefmx/minomeet"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-dark-850 border border-white/10 text-slate-300"
+              className="p-2 rounded-lg bg-white border border-zinc-200 text-zinc-700"
             >
               <GithubIcon className="w-4 h-4" />
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-dark-850 border border-white/10 text-slate-300 hover:text-white"
+              className="p-2 rounded-lg bg-white border border-zinc-200 text-zinc-700"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -141,40 +134,40 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVideo, onOpenQuickstart, o
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-dark-900/95 backdrop-blur-2xl border-b border-white/10 px-4 pt-3 pb-6 mt-2">
+        <div className="lg:hidden bg-white border-b border-zinc-200 px-4 pt-3 pb-6 mt-2 shadow-lifted">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-lg"
+                className="px-3 py-2 text-sm font-medium text-zinc-700 hover:text-zinc-900 hover:bg-zinc-50 rounded-lg"
               >
                 {link.label}
               </a>
             ))}
-            <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
+            <div className="pt-3 border-t border-zinc-100 flex flex-col gap-2">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenVideo();
                 }}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-dark-850 border border-white/10"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-xs font-semibold text-zinc-800 bg-zinc-50 border border-zinc-200"
               >
-                <Play className="w-3.5 h-3.5 text-brand-400 fill-brand-400" />
-                Watch YouTube Walkthrough
+                <Play className="w-3.5 h-3.5 text-indigo-600 fill-indigo-600" />
+                Watch Video Walkthrough
               </button>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenQuickstart();
                 }}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-cyan"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-xs font-semibold text-white bg-zinc-900"
               >
                 <Terminal className="w-3.5 h-3.5" />
-                Get Minomeet Quickstart
+                Install via CLI
               </button>
             </div>
           </div>

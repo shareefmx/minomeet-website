@@ -74,3 +74,4 @@ export const supportedAIModels: AIModel[] = [
     color: "purple"
   }
 ];
+

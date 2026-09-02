@@ -297,3 +297,4 @@ export const NotesScreenSim: React.FC = () => {
     </div>
   );
 };
+

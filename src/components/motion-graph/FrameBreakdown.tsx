@@ -105,3 +105,4 @@ export const FrameBreakdown: React.FC<FrameBreakdownProps> = ({ activeSceneId, o
     </div>
   );
 };
+

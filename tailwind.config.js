@@ -4,75 +4,52 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        dark: {
-          950: '#05070B',
-          900: '#070A0F',
-          850: '#0B0F17',
-          800: '#0F1623',
-          750: '#141D2E',
-          700: '#1A2438',
-          600: '#263550',
-          500: '#3B4D6E',
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        border: 'hsl(var(--border))',
+        card: {
+          DEFAULT: 'hsl(var(--card))',
+          foreground: 'hsl(var(--card-foreground))'
         },
-        brand: {
-          50: '#EEF2FF',
-          100: '#E0E7FF',
-          200: '#C7D2FE',
-          300: '#A5B4FC',
-          400: '#818CF8',
-          500: '#6366F1',
-          600: '#4F46E5',
-          700: '#4338CA',
-          800: '#3730A3',
-          900: '#312E81',
-          cyan: '#06B6D4',
-          emerald: '#10B981',
-          amber: '#F59E0B',
-          rose: '#F43F5E',
-          purple: '#8B5CF6'
-        }
+        primary: {
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))'
+        },
+        secondary: {
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))'
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))'
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))'
+        },
+        paper: '#FAFAFB',
+        ink: {
+          DEFAULT: '#131316',
+          dim: '#52525B',
+          ghost: '#A1A1AA'
+        },
+        terminal: '#0E0E10',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-      },
-      animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'glow': 'glow 2.5s ease-in-out infinite alternate',
-        'shimmer': 'shimmer 2.5s linear infinite',
-        'wave': 'wave 1.2s ease-in-out infinite alternate',
-        'spin-slow': 'spin 12s linear infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
-        glow: {
-          '0%': { opacity: '0.4', filter: 'blur(20px)' },
-          '100%': { opacity: '0.8', filter: 'blur(30px)' },
-        },
-        shimmer: {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(200%)' },
-        },
-        wave: {
-          '0%': { height: '15%' },
-          '100%': { height: '100%' },
-        }
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'glow-brand': '0 0 40px -10px rgba(99, 102, 241, 0.35)',
-        'glow-cyan': '0 0 40px -10px rgba(6, 182, 212, 0.35)',
-        'glow-emerald': '0 0 40px -10px rgba(16, 185, 129, 0.35)',
-        'inner-glow': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.1)',
-        'cyber': '0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.08)',
+        soft: '0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.05)',
+        lifted: '0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 6px -2px rgb(0 0 0 / 0.05)',
+        cyber: '2px 3px 0 0 #131316',
+        'cyber-lg': '3px 4px 0 0 #131316',
+        'cyber-emerald': '2px 3px 0 0 #059669',
+        'cyber-lime': '2px 3px 0 0 #C8F169',
       }
     },
   },

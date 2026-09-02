@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Hero } from './components/hero/Hero';
-import { MotionGraphStudio } from './components/motion-graph/MotionGraphStudio';
-import { MinomeetSimulator } from './components/simulator/MinomeetSimulator';
-import { FeaturesBento } from './components/features/FeaturesBento';
-import { AudioPipeline } from './components/features/AudioPipeline';
-import { AiProvidersGrid } from './components/features/AiProvidersGrid';
+import { InteractiveNodeGraph } from './components/motion-graph/InteractiveNodeGraph';
+import { ProblemSolution } from './components/editorial/ProblemSolution';
+import { TwoBrains } from './components/editorial/TwoBrains';
+import { MinomeetStudio } from './components/simulator/MinomeetStudio';
+import { EndToEndArchitecture } from './components/architecture/EndToEndArchitecture';
 import { ComparisonTable } from './components/comparison/ComparisonTable';
-import { SystemArchitecture } from './components/architecture/SystemArchitecture';
-import { QuickstartGuide } from './components/quickstart/QuickstartGuide';
-import { Testimonials } from './components/testimonials/Testimonials';
-import { FaqSection } from './components/faq/FaqSection';
+import { StartWithTracer } from './components/quickstart/StartWithTracer';
 import { BottomCta } from './components/cta/BottomCta';
 import { Footer } from './components/layout/Footer';
 import { VideoPlayerModal } from './components/motion-graph/VideoPlayerModal';
@@ -28,58 +25,49 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-dark-950 text-slate-100 flex flex-col selection:bg-brand-500/30 selection:text-brand-200">
+    <div className="min-h-screen bg-paper text-ink flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
       
-      {/* Sticky Glassmorphic Header */}
+      {/* Sticky Glassmorphic Navbar */}
       <Navbar
         onOpenVideo={() => setIsVideoModalOpen(true)}
         onOpenQuickstart={() => scrollToSection('quickstart')}
         onOpenStarModal={() => setIsStarModalOpen(true)}
       />
 
-      {/* Main Page Flow */}
+      {/* Main Flow */}
       <main className="flex-1">
         
         {/* 1. Hero Section */}
         <Hero
           onOpenVideo={() => setIsVideoModalOpen(true)}
-          onExploreDemo={() => scrollToSection('live-simulator')}
+          onExploreDemo={() => scrollToSection('interactive-graph')}
           onOpenQuickstart={() => scrollToSection('quickstart')}
         />
 
-        {/* 2. Interactive Motion Graph & Video Analysis Studio */}
-        <MotionGraphStudio
+        {/* 2. GraphSight Signature Interactive Node Graph Studio */}
+        <InteractiveNodeGraph
           onOpenVideoModal={() => setIsVideoModalOpen(true)}
         />
 
-        {/* 3. Live In-Browser Minomeet App Simulator */}
-        <MinomeetSimulator />
+        {/* 3. The Problem & The Solution Editorial Split Cards */}
+        <ProblemSolution />
 
-        {/* 4. Core Features Bento Grid */}
-        <FeaturesBento />
+        {/* 4. The Two Brains (Acoustic Transcriber + Executive Synthesizer) */}
+        <TwoBrains />
 
-        {/* 5. Dual Audio Pipeline & Whisper Deep-Dive */}
-        <AudioPipeline />
+        {/* 5. Interactive Minomeet Studio Workspace */}
+        <MinomeetStudio />
 
-        {/* 6. Multi-Model AI Orchestration Engine */}
-        <AiProvidersGrid />
+        {/* 6. End-to-End System Architecture */}
+        <EndToEndArchitecture />
 
-        {/* 7. Comparison Matrix (vs. Otter, Fireflies, Granola, Fathom) */}
+        {/* 7. Competitive Benchmark & Comparison Table */}
         <ComparisonTable />
 
-        {/* 8. 4-Layer Engineering Architecture */}
-        <SystemArchitecture />
+        {/* 8. 3-Step Quickstart: Start with the CLI */}
+        <StartWithTracer />
 
-        {/* 9. Developer Quickstart Guide (CLI, Docker, Node) */}
-        <QuickstartGuide />
-
-        {/* 10. Testimonials & Community Reviews */}
-        <Testimonials />
-
-        {/* 11. FAQ Accordion */}
-        <FaqSection />
-
-        {/* 12. Bottom Call to Action */}
+        {/* 9. Bottom Call to Action */}
         <BottomCta
           onOpenVideo={() => setIsVideoModalOpen(true)}
           onOpenQuickstart={() => scrollToSection('quickstart')}
@@ -94,13 +82,13 @@ export function App() {
         onOpenStarModal={() => setIsStarModalOpen(true)}
       />
 
-      {/* YouTube Video Player Modal */}
+      {/* Embedded YouTube Video Player Modal */}
       <VideoPlayerModal
         isOpen={isVideoModalOpen}
         onClose={() => setIsVideoModalOpen(false)}
       />
 
-      {/* Star / Sponsor Modal */}
+      {/* GitHub Star & Sponsor Modal */}
       <StarModal
         isOpen={isStarModalOpen}
         onClose={() => setIsStarModalOpen(false)}

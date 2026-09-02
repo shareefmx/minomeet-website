@@ -98,3 +98,4 @@ export const SystemArchitecture: React.FC = () => {
     </section>
   );
 };
+
