@@ -97,6 +97,14 @@ export function Footer() {
                   {siteConfig.contactEmail}
                 </a>
               </li>
+              <li>
+                <a
+                  href={siteConfig.socialLinks.secondaryEmail}
+                  className="hover:text-ink-primary"
+                >
+                  {siteConfig.secondaryEmail}
+                </a>
+              </li>
             </ul>
           </div>
         </div>

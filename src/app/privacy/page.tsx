@@ -154,7 +154,14 @@ export default function PrivacyPage() {
               >
                 {siteConfig.contactEmail}
               </a>{' '}
-              or open an issue on{' '}
+              or{' '}
+              <a
+                href={siteConfig.socialLinks.secondaryEmail}
+                className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800"
+              >
+                {siteConfig.secondaryEmail}
+              </a>
+              , or open an issue on{' '}
               <a
                 href={siteConfig.repo.issuesUrl}
                 target="_blank"

@@ -45,8 +45,8 @@ npm run start
 Configured in [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
 1. Enable **Settings → Pages → Source: GitHub Actions**.
-2. If using a custom domain (recommended for Google OAuth verification, e.g. `https://minomeet.ai`):
-   - Set repository variable `NEXT_PUBLIC_SITE_URL=https://minomeet.ai`.
+2. If using a custom domain (recommended for Google OAuth verification, e.g. `https://minomeet.in`):
+   - Set repository variable `NEXT_PUBLIC_SITE_URL=https://minomeet.in`.
    - The workflow automatically leaves `NEXT_PUBLIC_BASE_PATH` empty when `NEXT_PUBLIC_SITE_URL` is set, and falls back to `steps.pages.outputs.base_path` on `github.io` subpaths.
 
 ### Vercel
@@ -54,16 +54,16 @@ Configured in [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 1. Import `minomeet-website` in Vercel.
 2. Framework preset: **Next.js**.
 3. Output directory: `out` (since `output: 'export'` is enabled in `next.config.mjs`).
-4. Set environment variable `NEXT_PUBLIC_SITE_URL=https://minomeet.ai` (and leave `NEXT_PUBLIC_BASE_PATH` unset).
+4. Set environment variable `NEXT_PUBLIC_SITE_URL=https://minomeet.in` (and leave `NEXT_PUBLIC_BASE_PATH` unset).
 
 ## Google OAuth Consent Screen URLs
 
-Assuming custom domain `https://minomeet.ai`:
+Assuming custom domain `https://minomeet.in`:
 
-- **Authorized domain**: `minomeet.ai`
-- **Application home page**: `https://minomeet.ai/`
-- **Application privacy policy link**: `https://minomeet.ai/privacy/`
-- **Application terms of service link**: `https://minomeet.ai/terms/`
+- **Authorized domain**: `minomeet.in`
+- **Application home page**: `https://minomeet.in/`
+- **Application privacy policy link**: `https://minomeet.in/privacy/`
+- **Application terms of service link**: `https://minomeet.in/terms/`
 
 ## Dependencies
 

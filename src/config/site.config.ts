@@ -33,7 +33,8 @@ export const siteConfig = {
     'Minomeet AI is a privacy-first desktop meeting assistant built with Tauri v2, Rust, and Next.js. Record microphone and system audio, transcribe on-device, and generate Minutes of Meeting with zero meeting bots.',
   author: '@shareefmx',
   license: 'MIT',
-  contactEmail: 'support@minomeet.ai',
+  contactEmail: 'info@minomeet.in',
+  secondaryEmail: 'shareef@minomeet.in',
   policyLastUpdated: '2026-11-28',
   policyLastUpdatedDisplay: 'November 28, 2026',
   /**
@@ -41,7 +42,7 @@ export const siteConfig = {
    * When false, the download section displays a plain-language Gatekeeper note.
    */
   isNotarized: false,
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || 'https://minomeet.ai').replace(/\/$/, ''),
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || 'https://minomeet.in').replace(/\/$/, ''),
   basePath: (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, ''),
   repo: {
     owner: 'shareefmx',
@@ -57,7 +58,8 @@ export const siteConfig = {
   socialLinks: {
     githubRepo: 'https://github.com/shareefmx/Minomeet-Desktop-Application',
     githubAuthor: 'https://github.com/shareefmx',
-    email: 'mailto:support@minomeet.ai',
+    email: 'mailto:info@minomeet.in',
+    secondaryEmail: 'mailto:shareef@minomeet.in',
   },
   navLinks: [
     { label: 'Features', href: '/#features' },
@@ -229,7 +231,7 @@ export const siteConfig = {
       id: 'bugs',
       question: 'How do I report bugs or request features?',
       answer:
-        'You can open an issue on the GitHub repository at github.com/shareefmx/Minomeet-Desktop-Application/issues or email support@minomeet.ai.',
+        'You can open an issue on the GitHub repository at github.com/shareefmx/Minomeet-Desktop-Application/issues or email info@minomeet.in or shareef@minomeet.in.',
     },
     {
       id: 'affiliation',

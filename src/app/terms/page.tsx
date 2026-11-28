@@ -88,6 +88,13 @@ export default function TermsPage() {
                 className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800"
               >
                 {siteConfig.contactEmail}
+              </a>{' '}
+              or{' '}
+              <a
+                href={siteConfig.socialLinks.secondaryEmail}
+                className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800"
+              >
+                {siteConfig.secondaryEmail}
               </a>
               .
             </p>

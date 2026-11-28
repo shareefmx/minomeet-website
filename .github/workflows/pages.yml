@@ -36,7 +36,7 @@ jobs:
 
       - name: Build static site
         env:
-          # Set NEXT_PUBLIC_SITE_URL in repository variables if using a custom domain (e.g. https://minomeet.ai)
+          # Set NEXT_PUBLIC_SITE_URL in repository variables if using a custom domain (e.g. https://minomeet.in)
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || steps.pages.outputs.origin }}
           # Leave NEXT_PUBLIC_BASE_PATH empty when using a custom domain; configure automatically on github.io subpath
           NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_SITE_URL && '' || steps.pages.outputs.base_path }}

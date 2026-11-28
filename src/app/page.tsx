@@ -448,9 +448,18 @@ export default async function HomePage() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-surface-border bg-white px-6 py-3.5 text-sm font-semibold text-ink-primary transition-colors hover:bg-surface-subtle"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Contact Support</span>
+                <span>{siteConfig.contactEmail}</span>
               </a>
             </div>
+            <p className="mt-4 text-xs text-gray-600">
+              Direct contact:{' '}
+              <a
+                href={siteConfig.socialLinks.secondaryEmail}
+                className="font-medium text-ink-primary underline decoration-gray-300 underline-offset-2 hover:text-brand-700"
+              >
+                {siteConfig.secondaryEmail}
+              </a>
+            </p>
           </div>
         </div>
       </section>
