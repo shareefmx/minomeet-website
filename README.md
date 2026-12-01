@@ -22,6 +22,10 @@ Run npm run lint for JavaScript syntax and source checks. Run npm run check to v
 
 The download cards and changelog request public release data from GitHub in the visitor's browser. The site caches public release responses and the theme preference in browser storage. It has no analytics or tracking scripts.
 
+## macOS install guidance
+
+The download page directs users to choose the `aarch64` DMG for Apple Silicon or the `x64` DMG for Intel, verify `SHA256SUMS.txt`, and drag Minomeet into Applications. For the “damaged” warning, it documents `xattr -dr com.apple.quarantine /Applications/Minomeet.app`, followed by Control-click > Open, only for a checksum-verified release download. The macOS app is ad-hoc signed and is not notarized by Apple; the instructions do not disable Gatekeeper.
+
 ## Deployment
 
 GitHub Actions validates the static files on pushes and pull requests. Vercel publishes the site from the repository root using the checked-in configuration. The configured canonical domain is https://minomeet.in.
