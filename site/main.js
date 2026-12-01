@@ -163,14 +163,13 @@
       var item = doc.createElement('li');
       var link = doc.createElement('a');
       var name = doc.createElement('span');
-      name.textContent = asset.name;
+      name.textContent = 'Download';
+      link.setAttribute('aria-label', 'Download ' + asset.name);
       link.href = asset.url;
       link.appendChild(name);
-      if (asset.size) {
-        var size = doc.createElement('small');
-        size.textContent = asset.size;
-        link.appendChild(size);
-      }
+      var details = doc.createElement('small');
+      details.textContent = asset.name + (asset.size ? ' · ' + asset.size : '');
+      link.appendChild(details);
       item.appendChild(link);
       list.appendChild(item);
     });
@@ -234,7 +233,7 @@
 
   var downloadPage = doc.querySelector('[data-release-ui]');
   if (downloadPage) {
-    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v2', validLatest).then(renderDownload);
+    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v3', validLatest).then(renderDownload);
   }
 
   function addAssetList(parent, assets) {
