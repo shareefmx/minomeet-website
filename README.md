@@ -1,80 +1,31 @@
-# Minomeet AI Website (`minomeet-website`)
+<!-- Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
 
-Static marketing, privacy policy, terms, changelog, and release-aware download website for **Minomeet AI** (`shareefmx/Minomeet-Desktop-Application`).
+# Minomeet AI Website
 
-Built with **Next.js 14** (`output: 'export'`), **TypeScript**, and **Tailwind CSS** — chosen over Astro because the desktop app frontend already uses Next.js 14, keeping a single React/TypeScript stack and supporting static HTML export with client-side GitHub release hydration.
+Static website for Minomeet AI. It uses plain HTML, CSS, and JavaScript and has no runtime or build dependencies. The deployable site is in site/.
 
-## Configuration
+## Local preview
 
-All repository metadata, contact email, social links, feature cards, FAQ items, and notarization status live in [`src/config/site.config.ts`](src/config/site.config.ts).
+Run npm run dev and open http://127.0.0.1:4173. The local server binds to loopback only.
 
-- **No hard-coded version**: Release version, date, asset filename, and size are fetched from `https://api.github.com/repos/shareefmx/Minomeet-Desktop-Application/releases/latest` at build time and refreshed on the client with a 6-hour `localStorage` cache.
-- **Gatekeeper note**: Controlled by `siteConfig.isNotarized` (`false` until Apple notarization is active).
-- **Custom visuals**: Drop real app screenshots into `public/screens/` if desired. Currently includes interactive HTML/CSS window mockups plus a captured application demo reel in `public/media/minomeet-demo.mp4` (and `minomeet-demo.gif`).
+Run npm run lint for JavaScript syntax and source checks. Run npm run check to validate page metadata, local links, images, and the static-site rules. There is no TypeScript code; npm run typecheck reports that typechecking does not apply. There is no build command: deploy site/ directly.
 
-## Local Development
+## Pages and files
 
-```bash
-npm install
-npm run dev
-```
+- site/index.html contains the home page, features, how-it-works, privacy overview, download cards, and FAQ.
+- site/download/, site/changelog/, site/privacy/, and site/terms/ contain the supporting pages. site/404.html is the not-found page.
+- site/styles.css contains the light and dark palettes and responsive layout. The page defaults to light mode.
+- site/boot.js and site/main.js handle the theme, menu, reduced-motion-aware effects, and release data.
+- site/site-config.js contains the public site address, contact addresses, and public GitHub release endpoints.
+- site/assets/ contains Minomeet's supplied logo, app preview, favicon, and Open Graph image.
+- site/robots.txt, site/sitemap.xml, site/llms.txt, and site/site.webmanifest contain public site metadata.
 
-Open `http://localhost:3000`.
-
-## Build & Verification
-
-```bash
-npm run lint
-npm run typecheck
-bun test tests/
-npm run build
-```
-
-Static HTML/CSS/JS output is generated in `./out`.
-
-Preview the static export locally:
-
-```bash
-npm run start
-```
+The download cards and changelog request public release data from GitHub in the visitor's browser. The site caches public release responses and the theme preference in browser storage. It has no analytics or tracking scripts.
 
 ## Deployment
 
-### GitHub Pages
+The GitHub Pages workflow validates the static files and publishes site/ directly. Enable GitHub Pages with GitHub Actions in the repository settings. The configured canonical domain is https://minomeet.in.
 
-Configured in [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+## Product copy
 
-1. Enable **Settings → Pages → Source: GitHub Actions**.
-2. If using a custom domain (recommended for Google OAuth verification, e.g. `https://minomeet.in`):
-   - Set repository variable `NEXT_PUBLIC_SITE_URL=https://minomeet.in`.
-   - The workflow automatically leaves `NEXT_PUBLIC_BASE_PATH` empty when `NEXT_PUBLIC_SITE_URL` is set, and falls back to `steps.pages.outputs.base_path` on `github.io` subpaths.
-
-### Vercel
-
-1. Import `minomeet-website` in Vercel.
-2. Framework preset: **Next.js**.
-3. Output directory: `out` (since `output: 'export'` is enabled in `next.config.mjs`).
-4. Set environment variable `NEXT_PUBLIC_SITE_URL=https://minomeet.in` (and leave `NEXT_PUBLIC_BASE_PATH` unset).
-
-## Google OAuth Consent Screen URLs
-
-Assuming custom domain `https://minomeet.in`:
-
-- **Authorized domain**: `minomeet.in`
-- **Application home page**: `https://minomeet.in/`
-- **Application privacy policy link**: `https://minomeet.in/privacy/`
-- **Application terms of service link**: `https://minomeet.in/terms/`
-
-## Dependencies
-
-### Runtime
-
-- `next` (`^14.2.28`): Static site generation (`output: 'export'`), routing, font optimization (`next/font/google`), sitemap, and robots generation.
-- `react` & `react-dom` (`^18.3.1`): UI rendering for pages and interactive components (FAQ accordion, demo reel, release fetcher).
-- `lucide-react` (`^0.468.0`): Lightweight tree-shaken SVG icons.
-
-### Development
-
-- `typescript`, `@types/node`, `@types/react`, `@types/react-dom`: Static type checking.
-- `tailwindcss`, `postcss`, `autoprefixer`: Utility-first CSS styling.
-- `eslint`, `eslint-config-next`: Next.js and accessibility linting.
+The site uses the supplied product facts: on-device transcription with Parakeet or Whisper, audio and video import, Minutes of Meeting with 5 templates, follow-up email, Ask Your Meetings, calendar view, AI Interpreter (Beta), exports, and local storage.

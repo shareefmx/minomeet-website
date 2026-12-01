@@ -1,26 +1,14 @@
-# Dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# Next.js
-/.next/
+# Dependencies and generated deploy output
+/node_modules/
 /out/
 
-# Generated release cache
-/src/data/release-snapshot.json
-
-# Debug & OS
+# Debug and OS
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .DS_Store
 *.pem
 
-# Env files (never commit secrets)
+# Local configuration
 .env
 .env*.local
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts

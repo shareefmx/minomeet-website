@@ -1,0 +1,6 @@
+# Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

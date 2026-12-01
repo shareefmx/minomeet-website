@@ -1,0 +1,118 @@
+/*! Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. */
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { extname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const project = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const site = join(project, 'site');
+const textExtensions = new Set(['.html', '.css', '.js', '.mjs', '.md', '.txt', '.xml']);
+const htmlFiles = [];
+const files = [];
+let passed = 0;
+let failed = 0;
+
+function test(condition, message) {
+  if (condition) {
+    passed += 1;
+  } else {
+    failed += 1;
+    console.log('FAIL ' + message);
+  }
+}
+
+async function walk(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const filename = join(directory, entry.name);
+    if (entry.isDirectory()) await walk(filename);
+    else {
+      files.push(filename);
+      if (extname(filename) === '.html') htmlFiles.push(filename);
+    }
+  }
+}
+
+async function exists(filename) {
+  try { return (await stat(filename)).isFile(); } catch { return false; }
+}
+
+function htmlPathFromUrl(pathname) {
+  let local = decodeURIComponent(pathname).replace(/^\/+/, '');
+  if (!local) local = 'index.html';
+  if (local.endsWith('/')) local += 'index.html';
+  if (!extname(local)) local += '/index.html';
+  return join(site, local);
+}
+
+await walk(site);
+const htmlByPath = new Map(htmlFiles.map((file) => [relative(site, file), file]));
+
+test(htmlByPath.has('index.html'), 'home page exists');
+test(htmlByPath.has('404.html'), '404 page exists');
+test(htmlByPath.has('download/index.html'), 'download page exists');
+test(htmlByPath.has('changelog/index.html'), 'changelog page exists');
+test(htmlByPath.has('privacy/index.html'), 'privacy page exists');
+test(htmlByPath.has('terms/index.html'), 'terms page exists');
+
+for (const filename of files.filter((file) => textExtensions.has(extname(file)))) {
+  const content = await readFile(filename, 'utf8');
+  test(content.includes('Copyright (c) 2026 Seif Hashish'), relative(site, filename) + ' retains the source copyright notice');
+  test(!/google-analytics|googletagmanager|gtag\(|posthog|hotjar|mixpanel/i.test(content), relative(site, filename) + ' contains a tracker reference');
+}
+
+for (const filename of htmlFiles) {
+  const content = await readFile(filename, 'utf8');
+  const label = relative(site, filename);
+  const title = content.match(/<title>([^<]+)<\/title>/i);
+  const description = content.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+  const headings = content.match(/<h1(?:\s[^>]*)?>/gi) || [];
+  const base = content.match(/<base\s+href="([^"]+)"/i);
+  const currentPath = '/' + label.replace(/index\.html$/, '');
+  const baseUrl = new URL(base ? base[1] : './', 'https://site-check.invalid' + currentPath);
+  test(/<html lang="en"/i.test(content), label + ' declares its language');
+  test(/<meta\s+name="viewport"\s+content="[^"]*width=device-width/i.test(content), label + ' declares a responsive viewport');
+  test(Boolean(title && title[1].length >= 10), label + ' has a useful title');
+  test(Boolean(description && description[1].length >= 70 && description[1].length <= 170), label + ' has a 70 to 170 character description');
+  test(headings.length === 1, label + ' has exactly one h1');
+  if (label !== '404.html') test((content.match(/<link\s+rel="canonical"/gi) || []).length === 1, label + ' has one canonical URL');
+  test(/<script\s+src="[^"]+"/i.test(content), label + ' loads its local scripts');
+  test(!/<script\s+src="https?:\/\//i.test(content), label + ' does not load a remote script');
+
+  for (const match of content.matchAll(/<(?:a|link|script|img)[^>]+(?:href|src)="([^"]+)"[^>]*>/gi)) {
+    const tag = match[0];
+    const address = match[1];
+    if (/\btarget="_blank"/i.test(tag)) test(/\brel="[^"]*noopener/i.test(tag), label + ' external new-tab link uses noopener');
+    if (/^<img/i.test(tag)) test(/\balt="/i.test(tag) && /\bwidth="/i.test(tag) && /\bheight="/i.test(tag), label + ' image has alt text and dimensions');
+    if (/^(https?:|mailto:|tel:|data:|javascript:)/i.test(address)) continue;
+    const url = new URL(address, baseUrl);
+    if (url.origin !== 'https://site-check.invalid') continue;
+    const destination = htmlPathFromUrl(url.pathname);
+    test(await exists(destination), label + ' links to an existing local file: ' + address);
+    if (url.hash && await exists(destination)) {
+      const target = await readFile(destination, 'utf8');
+      const id = decodeURIComponent(url.hash.slice(1));
+      test(target.includes('id="' + id + '"'), label + ' links to an existing local section: ' + address);
+    }
+  }
+}
+
+const css = await readFile(join(site, 'styles.css'), 'utf8');
+const js = await readFile(join(site, 'main.js'), 'utf8');
+test(/prefers-reduced-motion:\s*reduce/.test(css) && /reducedMotion/.test(js), 'reduced motion is respected');
+test(/data-theme="dark"/.test(css) && /localStorage\.setItem\('minomeet-theme'/.test(js), 'light and dark themes are supported and remembered');
+test(/https:\/\/api\.github\.com\/repos\/shareefmx\/Minomeet/.test(await readFile(join(site, 'site-config.js'), 'utf8')), 'GitHub release API is configured for the Minomeet repository');
+test(!/backdrop-filter|mix-blend-mode/.test(css), 'stylesheet avoids costly blur and blend effects');
+test((css.match(/will-change\s*:/g) || []).length <= 1, 'stylesheet uses at most one will-change declaration');
+test(!/\b(purple|violet|indigo)\b/i.test(css), 'brand styles avoid purple colors');
+
+const manifest = JSON.parse(await readFile(join(site, 'site.webmanifest'), 'utf8'));
+test(manifest.name === 'Minomeet AI', 'web manifest names the product');
+for (const icon of manifest.icons || []) test(await exists(join(site, icon.src)), 'manifest icon exists: ' + icon.src);
+test((await readFile(join(site, 'robots.txt'), 'utf8')).includes('Sitemap: https://minomeet.in/sitemap.xml'), 'robots file points to the sitemap');
+test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://minomeet.in/privacy/'), 'sitemap lists the privacy page');
+
+const image = await readFile(join(site, 'assets/og-image.png'));
+const imageWidth = image.readUInt32BE(16);
+const imageHeight = image.readUInt32BE(20);
+test(imageWidth === 1200 && imageHeight === 630, 'Open Graph image is 1200 by 630 pixels');
+console.log(passed + ' passed, ' + failed + ' failed');
+process.exitCode = failed ? 1 : 0;

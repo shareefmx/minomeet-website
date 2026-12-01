@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
+# Minomeet AI
+
+Meetings in. Minutes out.
+
+Minomeet is a privacy-first desktop meeting assistant.
+
+Product details:
+- Imports audio and video.
+- Transcribes on device with Parakeet or Whisper.
+- Creates Minutes of Meeting with 5 templates.
+- Includes follow-up email drafts, Ask Your Meetings, calendar view, exports, and AI Interpreter (Beta).
+- Keeps meeting information in local storage.
+- The website reads download availability and release notes from public GitHub releases.
+
+Pages:
+- [Home](https://minomeet.in/)
+- [Download](https://minomeet.in/download/)
+- [Changelog](https://minomeet.in/changelog/)
+- [Privacy](https://minomeet.in/privacy/)
+- [Terms](https://minomeet.in/terms/)
+
+Source and releases:
+- [Application source](https://github.com/shareefmx/Minomeet)
+- [GitHub releases](https://github.com/shareefmx/Minomeet/releases)

@@ -2,29 +2,14 @@
   "name": "minomeet-website",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "npx serve out",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit",
-    "test": "bun test tests/"
-  },
-  "dependencies": {
-    "lucide-react": "^0.468.0",
-    "next": "^14.2.28",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@types/node": "^22.10.0",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
-    "autoprefixer": "^10.4.20",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.28",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.6.2"
+    "dev": "node scripts/serve.mjs",
+    "lint": "node scripts/lint.mjs",
+    "check": "node scripts/check.mjs",
+    "typecheck": "node scripts/typecheck.mjs"
   }
 }
