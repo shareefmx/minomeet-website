@@ -24,7 +24,7 @@ The download cards and changelog request public release data from GitHub in the 
 
 ## Deployment
 
-The GitHub Pages workflow validates the static files and publishes site/ directly. Enable GitHub Pages with GitHub Actions in the repository settings. The configured canonical domain is https://minomeet.in.
+GitHub Actions validates the static files on pushes and pull requests. Vercel publishes the site from the repository root using the checked-in configuration. The configured canonical domain is https://minomeet.in.
 
 ### Vercel
 
