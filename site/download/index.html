@@ -35,8 +35,18 @@
         <h2 class="section-title" id="install-guide-title">Open the downloaded installer.</h2>
         <div class="faq">
           <details class="faq-item">
-            <summary>macOS (unsigned app)</summary>
-            <div class="faq-answer"><ol><li>Open the downloaded DMG and drag Minomeet to Applications.</li><li>Try to open Minomeet. If macOS blocks it, open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll to Security, choose <strong>Open Anyway</strong>, then confirm <strong>Open</strong>. This app is unsigned and not notarized. <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple's instructions</a>.</li></ol></div>
+            <summary>macOS (ad-hoc signed, not notarized)</summary>
+            <div class="faq-answer">
+              <p>Choose the <code>aarch64</code> DMG for Apple Silicon or the <code>x64</code> DMG for Intel. Minomeet is ad-hoc signed without a paid Apple certificate and is <strong>not notarized by Apple</strong>, so macOS may ask you to approve it for this Mac.</p>
+              <ol>
+                <li>Verify the DMG against <a href="https://github.com/shareefmx/Minomeet/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">the release checksums</a>, open it, and drag Minomeet into Applications.</li>
+                <li>If macOS shows the “damaged” warning, open Terminal and clear extended attributes from the installed app:
+                  <pre><code>xattr -dr com.apple.quarantine /Applications/Minomeet.app</code></pre>
+                </li>
+                <li>In Applications, Control-click Minomeet, choose <strong>Open</strong>, then confirm <strong>Open</strong> again. Use these steps only for the checksum-verified download from this release. <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple's first-launch guidance</a>.</li>
+              </ol>
+              <p>This command applies only to Minomeet. It does not disable Gatekeeper or alter other apps. Do not run it for an unverified download.</p>
+            </div>
           </details>
           <details class="faq-item">
             <summary>Windows</summary>

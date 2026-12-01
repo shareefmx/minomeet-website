@@ -233,7 +233,7 @@
 
   var downloadPage = doc.querySelector('[data-release-ui]');
   if (downloadPage) {
-    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v3', validLatest).then(renderDownload);
+    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v4', validLatest).then(renderDownload);
   }
 
   function addAssetList(parent, assets) {
