@@ -1,6 +1,7 @@
 # Dependencies and generated deploy output
 /node_modules/
 /out/
+/.vercel/
 
 # Debug and OS
 npm-debug.log*

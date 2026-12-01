@@ -10,6 +10,7 @@ const files = [];
 
 async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.name === '.vercel') continue;
     const filename = join(directory, entry.name);
     if (entry.isDirectory()) await walk(filename);
     else files.push(filename);

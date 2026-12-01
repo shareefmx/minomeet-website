@@ -26,6 +26,10 @@ The download cards and changelog request public release data from GitHub in the 
 
 The GitHub Pages workflow validates the static files and publishes site/ directly. Enable GitHub Pages with GitHub Actions in the repository settings. The configured canonical domain is https://minomeet.in.
 
+### Vercel
+
+Import the repository with the repository root (`.`) as the project root. `vercel.json` selects the Other framework preset, skips dependency installation, runs the lint and static-site checks, and publishes `site/` as the output directory. Keep the project root at `.` so the checked-in Vercel configuration is applied.
+
 ## Product copy
 
 The site uses the supplied product facts: on-device transcription with Parakeet or Whisper, audio and video import, Minutes of Meeting with 5 templates, follow-up email, Ask Your Meetings, calendar view, AI Interpreter (Beta), exports, and local storage.
