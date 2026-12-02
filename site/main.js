@@ -4,7 +4,7 @@
   var doc = document;
   var root = doc.documentElement;
   var config = window.siteConfig || {};
-  var cacheAge = 6 * 60 * 60 * 1000;
+  var cacheAge = 5 * 60 * 1000;
   var allowedHosts = ['github.com', 'objects.githubusercontent.com'];
 
   function updateThemeButton() {
@@ -233,8 +233,8 @@
 
   var downloadPage = doc.querySelector('[data-release-ui]');
   if (downloadPage) {
-    // v5 invalidates the cached pre-0.1.26 installer list for returning visitors.
-    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v5', validLatest).then(renderDownload);
+    // v6 invalidates the pre-v0.1.26 cached list; short TTLs keep new releases fresh.
+    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v6', validLatest).then(renderDownload);
   }
 
   function addAssetList(parent, assets) {
