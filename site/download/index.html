@@ -37,15 +37,16 @@
           <details class="faq-item">
             <summary>macOS (ad-hoc signed, not notarized)</summary>
             <div class="faq-answer">
-              <p>Choose the <code>aarch64</code> DMG for Apple Silicon or the <code>x64</code> DMG for Intel. Minomeet is ad-hoc signed without a paid Apple certificate and is <strong>not notarized by Apple</strong>, so macOS may ask you to approve it for this Mac.</p>
+              <p>Choose the <code>aarch64</code> DMG for Apple Silicon or the <code>x64</code> DMG for Intel. Minomeet is ad-hoc signed without a paid Apple certificate and is <strong>not notarized by Apple</strong>, so Gatekeeper may ask you to approve it. Only continue with a checksum-verified download from this release.</p>
               <ol>
                 <li>Verify the DMG against <a href="https://github.com/shareefmx/Minomeet/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">the release checksums</a>, open it, and drag Minomeet into Applications.</li>
-                <li>If macOS shows the “damaged” warning, open Terminal and clear extended attributes from the installed app:
-                  <pre><code>xattr -dr com.apple.quarantine /Applications/Minomeet.app</code></pre>
-                </li>
-                <li>In Applications, Control-click Minomeet, choose <strong>Open</strong>, then confirm <strong>Open</strong> again. Use these steps only for the checksum-verified download from this release. <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple's first-launch guidance</a>.</li>
+                <li>Open Minomeet. If macOS says it cannot verify that Minomeet is free of malware, click <strong>Done</strong>.</li>
+                <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>. Scroll to <strong>Security</strong> and click <strong>Open Anyway</strong> next to the Minomeet message. You may need to try opening the app first; this button is available for about an hour.</li>
+                <li>Enter your Mac login password if prompted, then click <strong>Open</strong> in the confirmation alert. <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple's Open Anyway instructions</a>.</li>
               </ol>
-              <p>This command applies only to Minomeet. It does not disable Gatekeeper or alter other apps. Do not run it for an unverified download.</p>
+              <p>If macOS instead shows the “damaged” warning, open Terminal and run:</p>
+              <pre><code>xattr -dr com.apple.quarantine /Applications/Minomeet.app</code></pre>
+              <p>Then Control-click Minomeet in Applications and choose <strong>Open</strong>. This command applies only to Minomeet; it does not disable Gatekeeper or alter other apps.</p>
             </div>
           </details>
           <details class="faq-item">
