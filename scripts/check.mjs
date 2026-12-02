@@ -101,7 +101,7 @@ const js = await readFile(join(site, 'main.js'), 'utf8');
 test(/prefers-reduced-motion:\s*reduce/.test(css) && /reducedMotion/.test(js), 'reduced motion is respected');
 test(/data-theme="dark"/.test(css) && /localStorage\.setItem\('minomeet-theme'/.test(js), 'light and dark themes are supported and remembered');
 test(/https:\/\/api\.github\.com\/repos\/shareefmx\/Minomeet/.test(await readFile(join(site, 'site-config.js'), 'utf8')), 'GitHub release API is configured for the Minomeet repository');
-test(/minomeet_latest_release_cache_v8/.test(js), 'release cache key invalidates stale pre-v0.1.28 installer lists');
+test(/minomeet_latest_release_cache_v9/.test(js), 'release cache key invalidates stale pre-v0.1.29 installer lists');
 test(/var cacheAge = 5 \* 60 \* 1000/.test(js), 'latest release data refreshes after five minutes');
 test(!/backdrop-filter|mix-blend-mode/.test(css), 'stylesheet avoids costly blur and blend effects');
 test((css.match(/will-change\s*:/g) || []).length <= 1, 'stylesheet uses at most one will-change declaration');
