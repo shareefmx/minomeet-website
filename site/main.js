@@ -233,7 +233,8 @@
 
   var downloadPage = doc.querySelector('[data-release-ui]');
   if (downloadPage) {
-    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v4', validLatest).then(renderDownload);
+    // v5 invalidates the cached pre-0.1.26 installer list for returning visitors.
+    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v5', validLatest).then(renderDownload);
   }
 
   function addAssetList(parent, assets) {
