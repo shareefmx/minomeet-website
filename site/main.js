@@ -59,7 +59,7 @@
         entry.target.classList.add('is-visible');
         revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
     Array.prototype.forEach.call(doc.querySelectorAll('.reveal'), function (item) {
       revealObserver.observe(item);
     });
