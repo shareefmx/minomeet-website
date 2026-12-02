@@ -233,8 +233,8 @@
 
   var downloadPage = doc.querySelector('[data-release-ui]');
   if (downloadPage) {
-    // v6 invalidates the pre-v0.1.26 cached list; short TTLs keep new releases fresh.
-    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v6', validLatest).then(renderDownload);
+    // v7 invalidates the pre-v0.1.27 cached list; short TTLs keep new releases fresh.
+    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v7', validLatest).then(renderDownload);
   }
 
   function addAssetList(parent, assets) {
