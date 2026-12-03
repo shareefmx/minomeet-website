@@ -10,6 +10,19 @@
   var tableEl = doc.getElementById('compare-table');
   var mobileWrap = doc.getElementById('compare-mobile-wrap');
   var sourcesList = doc.getElementById('compare-sources-list');
+  var isMinimal = Boolean(doc.querySelector('[data-compare-mode="minimal"]'));
+  var MINIMAL_IDS = [
+    'realtime-transcription',
+    'bot-free-capture',
+    'on-device-privacy',
+    'local-ai-byok',
+    'open-source',
+    'followup-emails',
+    'no-subscription-caps'
+  ];
+  var activeFeatures = isMinimal
+    ? data.features.filter(function (f) { return MINIMAL_IDS.indexOf(f.id) !== -1; })
+    : data.features;
 
   var STATUS_META = {
     supported: { label: 'Fully supported', cls: 'is-supported' },
@@ -220,7 +233,7 @@
     var tbody = doc.createElement('tbody');
 
     data.categories.forEach(function (cat) {
-      var catFeatures = data.features.filter(function (f) { return f.category === cat.id; });
+      var catFeatures = activeFeatures.filter(function (f) { return f.category === cat.id; });
       if (!catFeatures.length) return;
 
       var catRow = doc.createElement('tr');
@@ -332,7 +345,7 @@
       cardsHost.appendChild(stickyHead);
 
       data.categories.forEach(function (cat) {
-        var catFeatures = data.features.filter(function (f) { return f.category === cat.id; });
+        var catFeatures = activeFeatures.filter(function (f) { return f.category === cat.id; });
         if (!catFeatures.length) return;
 
         var catHeading = doc.createElement('h3');
