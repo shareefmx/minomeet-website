@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fbfaf7"><meta name="robots" content="index,follow">
+  <title>Feedback — Minomeet AI</title>
+  <meta name="description" content="Share your feedback, feature requests, and alpha testing notes with the Minomeet AI team.">
+  <link rel="canonical" href="https://minomeet.in/feedback/">
+  <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" href="assets/logo-128.png" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Minomeet AI"><meta property="og:title" content="Feedback — Minomeet AI"><meta property="og:description" content="Share your feedback, feature requests, and alpha testing notes with the Minomeet AI team."><meta property="og:url" content="https://minomeet.in/feedback/"><meta property="og:image" content="https://minomeet.in/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Minomeet AI: Meetings in. Minutes out.">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Feedback — Minomeet AI"><meta name="twitter:description" content="Share your feedback, feature requests, and alpha testing notes with the Minomeet AI team."><meta name="twitter:image" content="https://minomeet.in/assets/og-image.png">
+  <script src="boot.js"></script><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="field-bg" aria-hidden="true"></div><canvas class="field" aria-hidden="true"></canvas>
+  <a class="skip" href="feedback/#main">Skip to content</a>
+  <header class="top"><div class="wrap top-in">
+    <a class="wordmark" href="./" aria-label="Minomeet AI home"><img src="assets/logo-64.png" width="30" height="30" alt=""><span>Minomeet AI</span></a>
+    <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="privacy/">Privacy</a><a href="compare/">Compare</a><a href="about/">About</a><a href="contact/">Contact</a></nav>
+    <div class="top-actions"><a class="btn btn-secondary btn-small top-github" href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary btn-small top-download" href="download/">Download</a><button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true"></span></button><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false"><span class="menu-lines" aria-hidden="true"></span></button></div>
+  </div></header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero-inner">
+        <p class="section-kicker">Alpha Feedback</p>
+        <h1 class="page-title">Help shape Minomeet AI.</h1>
+        <p class="page-lede">Share what works well, what feels rough, or what you want to see next in Minomeet.</p>
+      </div>
+    </section>
+    <section class="page-content">
+      <div class="wrap document-single">
+        <form class="feedback-form" data-feedback-form>
+          <div class="feedback-form-grid">
+            <div class="feedback-field">
+              <label for="fb-name">Name <span class="req">*</span></label>
+              <input id="fb-name" name="name" type="text" required placeholder="Your name">
+            </div>
+            <div class="feedback-field">
+              <label for="fb-email">Email ID <span class="req">*</span></label>
+              <input id="fb-email" name="email" type="email" required placeholder="you@company.com">
+            </div>
+            <div class="feedback-field">
+              <label for="fb-company">Company <span class="opt">(optional)</span></label>
+              <input id="fb-company" name="company" type="text" placeholder="Company or team">
+            </div>
+            <div class="feedback-field">
+              <label for="fb-role">Designation <span class="opt">(optional)</span></label>
+              <input id="fb-role" name="designation" type="text" placeholder="Role or title">
+            </div>
+          </div>
+          <div class="feedback-field">
+            <label for="fb-message">Feedback <span class="req">*</span></label>
+            <textarea id="fb-message" name="feedback" rows="5" required placeholder="Tell us about your experience with Minomeet AI..."></textarea>
+          </div>
+          <div class="feedback-form-actions">
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+          </div>
+          <div class="feedback-success" data-feedback-status role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap"><div class="foot-grid">
+    <div class="foot-brand"><a class="wordmark" href="./"><img src="assets/logo-64.png" width="30" height="30" alt=""><span>Minomeet AI</span></a><p>Meetings in. Minutes out. A privacy-first desktop meeting assistant.</p></div>
+    <div class="foot-column"><h2>Explore</h2><ul><li><a href="/#features">Features</a></li><li><a href="compare/">Compare</a></li><li><a href="download/">Download</a></li><li><a href="changelog/">Changelog</a></li></ul></div>
+    <div class="foot-column"><h2>Information</h2><ul><li><a href="about/">About</a></li><li><a href="privacy/">Privacy</a></li><li><a href="terms/">Terms</a></li><li><a href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+    <div class="foot-column"><h2>Contact</h2><ul><li><a href="mailto:info@minomeet.in">info@minomeet.in</a></li><li><a href="mailto:shareef@minomeet.in">shareef@minomeet.in</a></li><li><a href="feedback/">Feedback</a></li></ul></div>
+  </div><div class="foot-bottom"><p>© 2026 Minomeet AI</p><p>No analytics or tracking scripts on this website.</p></div></div></footer>
+  <script src="site-config.js" defer></script><script src="main.js" defer></script>
+</body>
+</html>

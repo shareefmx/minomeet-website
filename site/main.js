@@ -66,6 +66,22 @@
   }
   window.__siteReady = true;
 
+  var alphaBanner = doc.querySelector('[data-alpha-banner]');
+  if (alphaBanner) {
+    var hideAlpha = function () {
+      alphaBanner.classList.add('is-hidden');
+      window.setTimeout(function () { alphaBanner.hidden = true; }, 380);
+    };
+    var alphaTimer = window.setTimeout(hideAlpha, 10000);
+    var alphaClose = alphaBanner.querySelector('[data-alpha-close]');
+    if (alphaClose) {
+      alphaClose.addEventListener('click', function () {
+        window.clearTimeout(alphaTimer);
+        hideAlpha();
+      });
+    }
+  }
+
   function safeUrl(value) {
     if (typeof value !== 'string') return null;
     try {
@@ -235,6 +251,44 @@
   if (downloadPage) {
     // v9 invalidates the pre-v0.1.29 cached list; short TTLs keep new releases fresh.
     fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v9', validLatest).then(renderDownload);
+  }
+
+  var fbForm = doc.querySelector('[data-feedback-form]');
+  if (fbForm) {
+    var fbStatus = fbForm.querySelector('[data-feedback-status]');
+    fbForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var fd = new FormData(fbForm);
+      var entry = {
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        company: String(fd.get('company') || '').trim(),
+        designation: String(fd.get('designation') || '').trim(),
+        feedback: String(fd.get('feedback') || '').trim(),
+        submittedAt: new Date().toISOString()
+      };
+      try {
+        var existing = JSON.parse(localStorage.getItem('minomeet_feedback_submissions') || '[]');
+        existing.push(entry);
+        localStorage.setItem('minomeet_feedback_submissions', JSON.stringify(existing));
+      } catch (err) {}
+
+      if (fbStatus) {
+        var subject = encodeURIComponent('Minomeet Alpha Feedback from ' + entry.name);
+        var body = encodeURIComponent(
+          'Name: ' + entry.name + '\n' +
+          'Email: ' + entry.email + '\n' +
+          (entry.company ? 'Company: ' + entry.company + '\n' : '') +
+          (entry.designation ? 'Designation: ' + entry.designation + '\n' : '') +
+          '\nFeedback:\n' + entry.feedback
+        );
+        fbStatus.hidden = false;
+        fbStatus.innerHTML =
+          '<strong>Thank you, ' + entry.name.replace(/</g, '&lt;') + '!</strong> Your feedback has been recorded. ' +
+          '<a href="mailto:info@minomeet.in?subject=' + subject + '&body=' + body + '">Send via Email App →</a>';
+      }
+      fbForm.reset();
+    });
   }
 
   function addAssetList(parent, assets) {

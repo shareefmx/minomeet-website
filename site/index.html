@@ -51,9 +51,8 @@
         <img src="assets/logo-64.png" width="30" height="30" alt="">
         <span>Minomeet AI</span>
       </a>
-      <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="/#how-it-works">How it works</a><a href="/#privacy">Privacy</a><a href="/compare/">Compare</a><a href="/#faq">FAQ</a><a href="/changelog/">Changelog</a></nav>
-      <div class="top-actions">
-        <a class="btn btn-primary btn-small top-download" href="download/">Download</a>
+      <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="privacy/">Privacy</a><a href="compare/">Compare</a><a href="about/">About</a><a href="contact/">Contact</a></nav>
+      <div class="top-actions"><a class="btn btn-secondary btn-small top-github" href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary btn-small top-download" href="download/">Download</a>
         <button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true"></span></button>
         <button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false"><span class="menu-lines" aria-hidden="true"></span></button>
       </div>
@@ -61,6 +60,11 @@
   </header>
 
   <main id="main">
+    <div class="alpha-banner" role="status" aria-live="polite" data-alpha-banner>
+      <span class="alpha-badge">Alpha</span>
+      <p class="alpha-text">Minomeet AI is currently in its Alpha stage. The finished release will be available soon.</p>
+      <button type="button" class="alpha-close" aria-label="Dismiss alpha notice" data-alpha-close>×</button>
+    </div>
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -171,6 +175,506 @@
       </div>
     </section>
 
+    <section class="sec demo-sec" id="demo" aria-labelledby="demo-title" data-demo-preview>
+      <div class="wrap">
+        <div class="section-head demo-head">
+          <div>
+            <p class="section-kicker">See it in action</p>
+            <h2 class="section-title" id="demo-title">Your meetings, end to end.</h2>
+          </div>
+          <p class="section-lede">Watch Minomeet capture a call, structure minutes, draft follow-ups, and answer questions—all on your device.</p>
+        </div>
+
+        <div class="demo-frame demo-frame-window-only">
+          <div class="demo-desktop-viewport">
+            <div class="demo-desktop-canvas" data-demo-canvas>
+              <div class="demo-toast" data-demo-toast>
+                <img src="assets/logo-64.png" width="32" height="32" alt="">
+                <div class="demo-toast-copy">
+                  <strong data-demo-toast-title>Summary ready</strong>
+                  <span data-demo-toast-body>Minutes saved locally on device</span>
+                </div>
+                <span class="demo-toast-time">now</span>
+              </div>
+
+              <div class="demo-window">
+                <div class="demo-window-bar">
+                  <div class="demo-traffic" aria-hidden="true">
+                    <span class="t-red"></span>
+                    <span class="t-yellow"></span>
+                    <span class="t-green"></span>
+                  </div>
+                  <span class="demo-window-title">Minomeet AI</span>
+                </div>
+
+                <div class="demo-window-body">
+                  <div class="mapp-shell" data-mapp-shell>
+                    <!-- Persistent Left Sidebar -->
+                    <aside class="mapp-sidebar" aria-label="App navigation">
+                      <button type="button" class="mapp-btn-primary" data-mapp-action="start-record">
+                        <span class="mapp-dot-rec" aria-hidden="true"></span> Start Recording
+                      </button>
+                      <button type="button" class="mapp-btn-soft" data-mapp-action="open-interpreter">
+                        AI Interpreter <span class="mapp-tag">BETA</span>
+                      </button>
+                      <button type="button" class="mapp-btn-soft" data-mapp-action="import-recording">
+                        Import Recording
+                      </button>
+                      <input type="search" class="mapp-search" placeholder="Search meeting content..." aria-label="Search meeting content" data-mapp-search>
+                      <nav class="mapp-nav">
+                        <button type="button" class="mapp-nav-item is-active" data-mapp-nav="0">Home</button>
+                        <button type="button" class="mapp-nav-item" data-mapp-action="open-calendar">Meetings <span class="mapp-tag">New</span></button>
+                        <button type="button" class="mapp-nav-item" data-mapp-nav="4">Ask Your Meetings <span class="mapp-tag">AI</span></button>
+                      </nav>
+                      <div class="mapp-notes-label">Meeting Notes <span data-mapp-notes-count>(3)</span></div>
+                      <div class="mapp-notes-list" data-mapp-notes-list>
+                        <button type="button" class="mapp-note-item is-selected" data-mapp-open-meeting="product">
+                          <strong>Product Strategy, Book Cl...</strong>
+                          <small>06:26 · MOM Ready</small>
+                        </button>
+                        <button type="button" class="mapp-note-item" data-mapp-open-meeting="event">
+                          <strong>Reviewing Event Support ...</strong>
+                          <small>02:49 · MOM Ready</small>
+                        </button>
+                        <button type="button" class="mapp-note-item" data-mapp-open-meeting="integrations">
+                          <strong>Managing integrations an...</strong>
+                          <small>01:38 · MOM Ready</small>
+                        </button>
+                      </div>
+                      <div class="mapp-sidebar-foot">
+                        <button type="button" class="mapp-foot-btn" data-mapp-action="open-settings">Settings</button>
+                        <button type="button" class="mapp-foot-btn" data-mapp-action="open-about">About</button>
+                      </div>
+                    </aside>
+
+                    <!-- Main App Workspace -->
+                    <div class="mapp-main">
+                      <!-- View 0: Home -->
+                      <div class="mapp-view is-active" data-mapp-view="home">
+                        <div class="mapp-stats">
+                          <div class="mapp-stat-card">
+                            <span class="mapp-stat-k">TOTAL MEETINGS</span>
+                            <strong class="mapp-stat-v" data-mapp-stat-count>3</strong>
+                            <span class="mapp-stat-s">Transcribed and archived · stored on device</span>
+                          </div>
+                          <div class="mapp-stat-card">
+                            <span class="mapp-stat-k">MOM DOCS CONVERTED</span>
+                            <strong class="mapp-stat-v">3 <span class="mapp-pill-green">100% converted</span></strong>
+                            <span class="mapp-stat-bar"><i></i></span>
+                          </div>
+                          <div class="mapp-stat-card">
+                            <span class="mapp-stat-k">DEFAULT AI MODEL</span>
+                            <span class="mapp-pill-blue">BUILT-IN NEURAL AI (LOCAL)</span>
+                            <strong class="mapp-stat-m" data-mapp-active-model>qwen3.5:4b</strong>
+                            <div class="mapp-stat-row">
+                              <span class="mapp-stat-ready">● Ready</span>
+                              <button type="button" class="mapp-link-btn" data-mapp-action="open-settings">Change →</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mapp-section-row">
+                          <h3>Today's Meetings</h3>
+                          <button type="button" class="mapp-link-btn" data-mapp-action="open-calendar">Connect →</button>
+                        </div>
+                        <div class="mapp-calendar-banner">
+                          <div>
+                            <strong>Connect your calendar to see today's meetings</strong>
+                            <span>View your schedule right here and join or record calls in one click. Data stays on this device.</span>
+                          </div>
+                          <button type="button" class="mapp-btn-primary-sm" data-mapp-action="open-calendar">Connect Calendar →</button>
+                        </div>
+
+                        <div class="mapp-section-row">
+                          <h3>Recent Meeting Minutes</h3>
+                          <span class="mapp-muted-sm">Showing 3 of 3</span>
+                        </div>
+                        <div class="mapp-recent-grid">
+                          <div class="mapp-recent-card">
+                            <div class="mapp-recent-head">
+                              <strong>Managing integrations and stage items</strong>
+                              <span>01:38</span>
+                            </div>
+                            <p>The team discussed managing three specific items per stage within the project workflow...</p>
+                            <div class="mapp-recent-foot">
+                              <span class="mapp-chip">General</span>
+                              <button type="button" class="mapp-link-btn" data-mapp-open-meeting="integrations">Open MOM →</button>
+                            </div>
+                          </div>
+                          <div class="mapp-recent-card">
+                            <div class="mapp-recent-head">
+                              <strong>Reviewing Event Support and GTM Alignment</strong>
+                              <span>02:49</span>
+                            </div>
+                            <p>The team reviewed corporate event support following recent restructuring efforts...</p>
+                            <div class="mapp-recent-foot">
+                              <span class="mapp-chip">General</span>
+                              <button type="button" class="mapp-link-btn" data-mapp-open-meeting="event">Open MOM →</button>
+                            </div>
+                          </div>
+                          <div class="mapp-recent-card">
+                            <div class="mapp-recent-head">
+                              <strong>Product Strategy, Book Club, and Team Reminders</strong>
+                              <span>06:26</span>
+                            </div>
+                            <p>The team convened to deliver operational reminders regarding the upcoming 'Inspired' book club...</p>
+                            <div class="mapp-recent-foot">
+                              <span class="mapp-chip">Meeting</span>
+                              <button type="button" class="mapp-link-btn" data-mapp-open-meeting="product">Open MOM →</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- View 1: Live Recording -->
+                      <div class="mapp-view mapp-live-rec-view" data-mapp-view="recording">
+                        <div class="mapp-rec-topbar">
+                          <span class="mapp-rec-badge"><i class="demo-rec-dot"></i> Recording · <span data-demo-live-timer>00:01</span></span>
+                          <div class="mapp-rec-top-actions">
+                            <button type="button" class="mapp-tool-btn" data-mapp-action="toggle-rec-pause" data-mapp-rec-pause>Pause Trans.</button>
+                            <button type="button" class="mapp-tool-btn" data-mapp-action="copy-transcript">Copy</button>
+                            <button type="button" class="mapp-tool-btn" data-mapp-nav="0">× Cancel</button>
+                          </div>
+                        </div>
+                        <div class="mapp-rec-stream" data-mapp-rec-stream>
+                          <div class="mapp-tline"><span>[00:01]</span><p>All right, let's kick off with the Q2 product strategy and onboarding reminders...</p></div>
+                          <div class="mapp-tline"><span>[00:12]</span><p>Parakeet local engine is transcribing live system + microphone audio on device.</p></div>
+                        </div>
+                        <div class="mapp-rec-dock">
+                          <button type="button" class="mapp-icon-circle" data-mapp-action="toggle-rec-pause" aria-label="Pause recording">❚❚</button>
+                          <button type="button" class="mapp-stop-btn" data-mapp-action="stop-recording">■ STOP RECORDING</button>
+                          <span class="mapp-dock-waves" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        </div>
+                      </div>
+
+                      <!-- View 2: Split Transcript + MOM -->
+                      <div class="mapp-view mapp-split" data-mapp-view="notes">
+                        <div class="mapp-pane mapp-pane-left">
+                          <div class="mapp-toolbar">
+                            <button type="button" class="mapp-tool-btn is-blue" data-mapp-nav="4">Ask AI</button>
+                            <button type="button" class="mapp-tool-btn" data-mapp-action="copy-transcript">Copy</button>
+                            <button type="button" class="mapp-tool-btn" data-mapp-action="start-record">Recording</button>
+                            <button type="button" class="mapp-tool-btn" data-mapp-action="enhance-transcript">Enhance</button>
+                          </div>
+                          <div class="mapp-transcript" data-mapp-transcript>
+                            <div class="mapp-tline"><span>[00:01]</span><p>Hey Daniel here. Hello, welcome back, Eric. Thanks so much. Yeah, it's great to be here. Hi, Virginia.</p></div>
+                            <div class="mapp-tline"><span>[00:18]</span><p>All right, let's kick off. First, we have a book club coming up on <em>Inspired</em> in four weeks on August 7th. I'm gonna update the new hire onboarding doc and ask all new hires to read this as well.</p></div>
+                            <div class="mapp-tline"><span>[01:09]</span><p>Reminder B: CS and Sales have populated the customer interview spreadsheet. Please follow up promptly—PMs must complete at least 3 customer interviews per quarter before Q2.</p></div>
+                            <div class="mapp-tline"><span>[01:37]</span><p>Third reminder, we're assigning Gabe Weaver to lead the third PM group and Dove Herschkovitz as AP on monitoring.</p></div>
+                          </div>
+                        </div>
+                        <div class="mapp-pane mapp-pane-right">
+                          <div class="mapp-toolbar">
+                            <button type="button" class="mapp-tool-btn" data-mapp-action="regen-mom">Regenerate</button>
+                            <div class="mapp-dropdown-wrap">
+                              <button type="button" class="mapp-tool-btn" data-mapp-action="toggle-template-menu" data-mapp-template-btn>Standard Meeting Notes ▾</button>
+                              <div class="mapp-dropdown-menu" data-mapp-template-menu>
+                                <button type="button" class="is-selected" data-mapp-template="Standard Meeting Notes &amp; MOM">Standard Meeting Notes &amp; MOM <small>General</small></button>
+                                <button type="button" data-mapp-template="Executive &amp; Board Briefing">Executive &amp; Board Briefing <small>Leadership</small></button>
+                                <button type="button" data-mapp-template="Engineering &amp; Agile Standup">Engineering &amp; Agile Standup <small>Technical</small></button>
+                                <button type="button" data-mapp-template="Client Discovery &amp; Commercial">Client Discovery &amp; Commercial <small>Sales</small></button>
+                                <button type="button" data-mapp-template="Product &amp; Design Review">Product &amp; Design Review <small>Product</small></button>
+                              </div>
+                            </div>
+                            <button type="button" class="mapp-tool-btn is-blue" data-mapp-nav="3">Email Draft</button>
+                            <div class="mapp-dropdown-wrap">
+                              <button type="button" class="mapp-tool-btn" data-mapp-action="toggle-export-menu" data-mapp-export-btn>Export MOM ▾</button>
+                              <div class="mapp-dropdown-menu" data-mapp-export-menu>
+                                <button type="button" data-mapp-export-fmt="PDF">Export as PDF <small>.pdf</small></button>
+                                <button type="button" data-mapp-export-fmt="DOCX">Export as Word <small>.docx</small></button>
+                                <button type="button" data-mapp-export-fmt="Markdown">Export as Markdown <small>.md</small></button>
+                                <button type="button" data-mapp-export-fmt="Print">Print MOM <small>⌘P</small></button>
+                              </div>
+                            </div>
+                            <button type="button" class="mapp-tool-btn is-dark" data-mapp-action="save-doc">Save Document</button>
+                          </div>
+
+                          <!-- Generating MOM progress state -->
+                          <div class="mapp-mom-progress" data-mapp-mom-progress hidden>
+                            <div class="mapp-prog-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                            <strong data-mapp-prog-pct>20%</strong>
+                            <span>Writing sections</span>
+                            <div class="mapp-prog-bar"><i data-mapp-prog-fill></i></div>
+                            <div class="mapp-prog-stages"><span>Reading</span><span>Extracting</span><span>Writing</span><span>Checking</span></div>
+                          </div>
+
+                          <div class="mapp-mom-scroll" data-mapp-mom>
+                            <span class="mapp-chip" data-mapp-active-template>Standard Meeting Notes &amp; MOM</span>
+                            <h4 data-mapp-mom-title>Product Strategy, Book Club, and Team Reminders</h4>
+                            <div class="mapp-mom-date" data-mapp-mom-date>2026-12-02 · 06:26</div>
+                            <div class="mapp-participants">
+                              <span>Eric</span><span>Daniel</span><span>Virginia</span><span>Josh</span><span>Gabe Weaver</span><span>Dove Herschkovitz</span>
+                            </div>
+                            <div class="mapp-mom-block" data-mom-block="summary">
+                              <h5>EXECUTIVE SUMMARY</h5>
+                              <p data-mapp-mom-summary>The team aligned on operational reminders: the 'Inspired' book club on August 7th, customer interview tracking by CS &amp; Sales, hiring Gabe Weaver to lead the 3rd PM group, and onboarding Dove Herschkovitz on monitoring.</p>
+                            </div>
+                            <div class="mapp-mom-block" data-mom-block="decisions">
+                              <h5>KEY DECISIONS</h5>
+                              <ul data-mapp-mom-decisions>
+                                <li><strong>D-01:</strong> Add the <em>Inspired</em> book to new-hire onboarding documentation.</li>
+                                <li><strong>D-02:</strong> Assign Gabe Weaver to lead the newly formed 3rd PM group.</li>
+                                <li><strong>D-03:</strong> Onboard Dove Herschkovitz as AP on monitoring.</li>
+                                <li><strong>D-04:</strong> Complete at least 3 customer interviews per quarter before Q2.</li>
+                              </ul>
+                            </div>
+                            <div class="mapp-mom-block">
+                              <h5>ACTION ITEMS &amp; OWNERSHIP</h5>
+                              <table class="mapp-action-table">
+                                <thead><tr><th>Done</th><th>Owner</th><th>Task Deliverable</th><th>Due</th></tr></thead>
+                                <tbody>
+                                  <tr><td><input type="checkbox" aria-label="Mark Eric action item done"></td><td>Eric</td><td>Update onboarding doc with Inspired</td><td>Aug 7</td></tr>
+                                  <tr><td><input type="checkbox" aria-label="Mark PMs action item done"></td><td>All PMs</td><td>Complete 3 customer interviews</td><td>Q2</td></tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Modal: Name This Meeting (Scene 1) -->
+                      <div class="mapp-modal-backdrop" data-mapp-modal="record">
+                        <div class="mapp-modal">
+                          <div class="mapp-modal-head">
+                            <div>
+                              <strong>Name This Meeting</strong>
+                              <small>Name your meeting note before generating summary minutes.</small>
+                            </div>
+                            <button type="button" class="mapp-x" data-mapp-nav="0" aria-label="Close modal">×</button>
+                          </div>
+                          <div class="mapp-rec-status">
+                            <span class="mapp-rec-badge"><i class="demo-rec-dot"></i> <span data-demo-timer>06:26</span></span>
+                            <span>20 transcript segments</span>
+                            <span class="mapp-pill-green">Transcribed &amp; Saved</span>
+                          </div>
+                          <label class="mapp-field-label" for="mapp-title-input">MEETING TITLE</label>
+                          <input id="mapp-title-input" type="text" class="mapp-input" value="Product Strategy, Book Club, and Team Reminders" data-mapp-title-input>
+                          <div class="mapp-suggest-box">
+                            <div>
+                              <strong>Need a quick title?</strong>
+                              <small>AI analyzes dialogue lines to suggest a concise title.</small>
+                            </div>
+                            <button type="button" class="mapp-btn-outline" data-mapp-action="suggest-title">Suggest with AI</button>
+                          </div>
+                          <div class="mapp-modal-foot">
+                            <button type="button" class="mapp-link-btn" data-mapp-action="save-and-generate">Skip (Use default)</button>
+                            <button type="button" class="mapp-btn-primary-sm" data-mapp-action="save-and-generate">✓ Save &amp; Generate Summary</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Modal: Follow-up Email Draft (Scene 3) -->
+                      <div class="mapp-modal-backdrop" data-mapp-modal="email">
+                        <div class="mapp-modal mapp-modal-wide">
+                          <div class="mapp-modal-head">
+                            <strong>Generate Follow-Up Email Draft</strong>
+                            <button type="button" class="mapp-x" data-mapp-nav="2" aria-label="Close email modal">×</button>
+                          </div>
+                          <div class="mapp-tone-row" data-demo-tone>
+                            <span>Email Style / Tone:</span>
+                            <button type="button" class="mapp-tone-btn is-active" data-mapp-tone="professional">Professional</button>
+                            <button type="button" class="mapp-tone-btn" data-mapp-tone="concise">Concise</button>
+                            <button type="button" class="mapp-tone-btn" data-mapp-tone="action">Action-Oriented</button>
+                          </div>
+                          <label class="mapp-field-label" for="mapp-email-subj">SUBJECT LINE</label>
+                          <input id="mapp-email-subj" type="text" class="mapp-input" value="Follow-up: Product Strategy, Book Club &amp; Team Reminders" data-mapp-email-subj>
+                          <label class="mapp-field-label" for="mapp-email-body">EMAIL BODY (EDITABLE)</label>
+                          <textarea id="mapp-email-body" class="mapp-textarea" rows="5" data-mapp-email-body>Hi team,
+
+Thank you for a productive session on Product Strategy, the Book Club kickoff, and essential team reminders.
+
+Here is a summary of our key decisions:
+- Add 'Inspired' to new-hire onboarding (Owner: Eric)
+- Assign Gabe Weaver to lead the 3rd PM group
+- Complete 3 customer interviews before Q2</textarea>
+                          <div class="mapp-modal-foot">
+                            <span class="mapp-model-tag">AI Model: <strong>qwen3.5:4b</strong> · <span class="mapp-green-txt">● Ready</span></span>
+                            <div class="mapp-foot-actions">
+                              <button type="button" class="mapp-tool-btn" data-mapp-action="copy-email">Copy</button>
+                              <button type="button" class="mapp-btn-primary-sm" data-mapp-action="open-mail">Open in mail app</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Modal: Ask Your Meetings AI (Scene 4) -->
+                      <div class="mapp-modal-backdrop" data-mapp-modal="ask">
+                        <div class="mapp-modal mapp-modal-wide">
+                          <div class="mapp-modal-head">
+                            <div>
+                              <strong>Ask Your Meetings AI <span class="mapp-tag">CHATBOT</span></strong>
+                              <small>Conversational search &amp; intelligence across all meeting notes</small>
+                            </div>
+                            <button type="button" class="mapp-x" data-mapp-nav="2" aria-label="Close ask modal">×</button>
+                          </div>
+                          <div class="mapp-scope-row">
+                            <label for="mapp-ask-scope">Scope:</label>
+                            <select id="mapp-ask-scope" class="mapp-select" data-mapp-ask-scope>
+                              <option value="all">All Meeting Notes (3 Total)</option>
+                              <option value="product" selected>Product Strategy, Book Club, and Team Reminders</option>
+                              <option value="event">Reviewing Event Support and GTM Alignment</option>
+                            </select>
+                          </div>
+                          <div class="mapp-ask-body">
+                            <div class="mapp-ask-chips">
+                              <button type="button" class="mapp-ask-chip" data-mapp-ask-prompt="Summarize this meeting">Summarize this meeting</button>
+                              <button type="button" class="mapp-ask-chip is-active" data-mapp-ask-prompt="What decisions were agreed on?">What decisions were agreed on?</button>
+                              <button type="button" class="mapp-ask-chip" data-mapp-ask-prompt="List all action items &amp; assignees">List all action items &amp; assignees</button>
+                            </div>
+                            <div class="mapp-ask-thread" data-mapp-ask-thread>
+                              <div class="mapp-ask-q-bubble" data-demo-ask-q>What decisions were agreed on?</div>
+                              <div class="mapp-ask-a-bubble" data-demo-ask-a>
+                                <strong>Grounded from MOM · qwen3.5:4b</strong>
+                                <p>1) Add the <em>Inspired</em> book to new-hire onboarding. 2) Assign Gabe Weaver to lead the 3rd PM group. 3) Onboard Dove Herschkovitz on monitoring. 4) Require 3 customer interviews per quarter before Q2.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <form class="mapp-ask-form" data-mapp-ask-form>
+                            <input type="text" class="mapp-input" placeholder="Ask anything about this meeting note..." value="What decisions were agreed on?" data-mapp-ask-input aria-label="Ask a question about your meetings">
+                            <button type="submit" class="mapp-btn-primary-sm">Ask AI</button>
+                          </form>
+                        </div>
+                      </div>
+
+                      <!-- Modal: AI Interpreter (Beta) -->
+                      <div class="mapp-modal-backdrop" data-mapp-modal="interpreter">
+                        <div class="mapp-modal">
+                          <div class="mapp-modal-head">
+                            <div>
+                              <strong>AI Interpreter <span class="mapp-tag">BETA</span></strong>
+                              <small>Real-time translated subtitles &amp; local voice interpretation</small>
+                            </div>
+                            <button type="button" class="mapp-x" data-mapp-action="close-modals" aria-label="Close AI Interpreter">×</button>
+                          </div>
+                          <div class="mapp-info-box">
+                            <strong>Use headphones</strong>
+                            <small>Use headphones or earbuds so the microphone only captures your voice.</small>
+                          </div>
+                          <div class="mapp-two-col">
+                            <div>
+                              <label class="mapp-field-label" for="mapp-lang-my">My Language</label>
+                              <select id="mapp-lang-my" class="mapp-select"><option>English (English)</option><option>Spanish (Español)</option></select>
+                            </div>
+                            <div>
+                              <label class="mapp-field-label" for="mapp-lang-part">Participant Language</label>
+                              <select id="mapp-lang-part" class="mapp-select"><option>Spanish (Español)</option><option>French (Français)</option><option>German (Deutsch)</option></select>
+                            </div>
+                          </div>
+                          <div>
+                            <label class="mapp-field-label" for="mapp-interp-mode">Mode</label>
+                            <select id="mapp-interp-mode" class="mapp-select"><option>Incoming Only (Subtitles)</option><option>Bilingual Live Translation</option></select>
+                          </div>
+                          <div class="mapp-modal-foot">
+                            <button type="button" class="mapp-link-btn" data-mapp-action="close-modals">Cancel</button>
+                            <button type="button" class="mapp-btn-primary-sm" data-mapp-action="start-interpreter">Start AI Interpreter</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Modal: Connect Your Calendar -->
+                      <div class="mapp-modal-backdrop" data-mapp-modal="calendar">
+                        <div class="mapp-modal">
+                          <div class="mapp-modal-head">
+                            <strong>Connect your calendar</strong>
+                            <button type="button" class="mapp-x" data-mapp-action="close-modals" aria-label="Close calendar modal">×</button>
+                          </div>
+                          <p class="mapp-cal-note">Read-only access shows your primary calendar events and meeting links. Data stays on your device.</p>
+                          <button type="button" class="mapp-oauth-btn" data-mapp-action="connect-cal-provider">Continue with Google</button>
+                          <button type="button" class="mapp-oauth-btn" data-mapp-action="connect-cal-provider">Continue with Microsoft Outlook</button>
+                          <div class="mapp-modal-foot">
+                            <span></span>
+                            <button type="button" class="mapp-link-btn" data-mapp-action="close-modals">Cancel</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Modal: Import Recording (Audio & Video) -->
+                      <div class="mapp-modal-backdrop" data-mapp-modal="import">
+                        <div class="mapp-modal mapp-modal-wide">
+                          <div class="mapp-modal-head">
+                            <strong>Import Recording (Audio &amp; Video)</strong>
+                            <button type="button" class="mapp-x" data-mapp-action="close-modals" aria-label="Close import modal">×</button>
+                          </div>
+                          <p class="mapp-cal-note">Import an audio or video recording from Zoom, Google Meet, Microsoft Teams, or local files to transcribe offline with timestamped dialogues and structured MOM notes.</p>
+                          <div class="mapp-dropzone" data-mapp-dropzone>
+                            <div class="mapp-drop-icon" aria-hidden="true">♪</div>
+                            <button type="button" class="mapp-btn-dark" data-mapp-action="select-import-file">Select Audio or Video File</button>
+                            <small class="mapp-drop-formats" data-mapp-import-file-label>MP3, WAV, M4A, AAC, FLAC, OGG, OPUS, MP4, MOV, MKV, WEBM, AVI, WMV, 3GP</small>
+                          </div>
+                          <div>
+                            <div class="mapp-stat-row" style="margin-bottom:4px">
+                              <label class="mapp-field-label" for="mapp-import-model">Transcription Model (Offline On-Device)</label>
+                              <span class="mapp-green-txt" style="font-size:10px">1 installed</span>
+                            </div>
+                            <select id="mapp-import-model" class="mapp-select">
+                              <option>Parakeet TDT 0.6B v3 (FastConformer) (650 MB) · Ready</option>
+                              <option>Whisper Large v3 Turbo (809 MB) · Ready</option>
+                            </select>
+                          </div>
+                          <div class="mapp-modal-foot">
+                            <span></span>
+                            <div class="mapp-foot-actions">
+                              <button type="button" class="mapp-tool-btn" data-mapp-action="close-modals">Cancel</button>
+                              <button type="button" class="mapp-btn-primary-sm" data-mapp-action="run-import-transcribe" data-mapp-import-go>Import &amp; Transcribe</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Modal: Settings -->
+                      <div class="mapp-modal-backdrop" data-mapp-modal="settings">
+                        <div class="mapp-modal">
+                          <div class="mapp-modal-head">
+                            <strong>Settings &amp; Local AI</strong>
+                            <button type="button" class="mapp-x" data-mapp-action="close-modals" aria-label="Close settings">×</button>
+                          </div>
+                          <div>
+                            <label class="mapp-field-label" for="mapp-model-sel">DEFAULT LOCAL AI MODEL</label>
+                            <select id="mapp-model-sel" class="mapp-select" data-mapp-model-select>
+                              <option value="qwen3.5:4b">qwen3.5:4b (Built-in Neural AI)</option>
+                              <option value="Parakeet v2">Parakeet v2 (On-Device ASR)</option>
+                              <option value="Whisper Large">Whisper Large (On-Device ASR)</option>
+                            </select>
+                          </div>
+                          <label class="mapp-toggle-row">
+                            <span>100% On-Device Privacy Mode</span>
+                            <input type="checkbox" checked data-mapp-toggle-privacy>
+                          </label>
+                          <label class="mapp-toggle-row">
+                            <span>Auto-generate MOM after recording</span>
+                            <input type="checkbox" checked>
+                          </label>
+                          <div class="mapp-modal-foot">
+                            <span></span>
+                            <button type="button" class="mapp-btn-primary-sm" data-mapp-action="close-modals">Done</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-cursor" data-demo-cursor aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <path d="M5 3l14 9-6.2 1.6L10.5 20 5 3Z" fill="#111827" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+                <span class="demo-cursor-ripple" data-demo-ripple></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-footer">
+          <p class="demo-caption" data-demo-caption aria-live="polite">Home — Today's meetings and recent minutes at a glance.</p>
+          <div class="demo-footer-actions">
+            <a class="btn btn-primary btn-small" href="#download">Download Minomeet AI</a>
+            <a class="btn btn-secondary btn-small" href="https://www.youtube.com/@minomeet" target="_blank" rel="noopener">Watch full demo on YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="features" aria-labelledby="features-title">
       <div class="wrap">
         <div class="section-head">
@@ -191,23 +695,6 @@
           <article class="feature-card reveal"><span class="feature-index">08</span><h3>Exports</h3><p>Export your meeting work when you need it elsewhere.</p></article>
           <article class="feature-card reveal"><span class="feature-index">09</span><h3>Local storage</h3><p>Meeting information is kept in Minomeet's local storage.</p></article>
         </div>
-      </div>
-    </section>
-
-    <section class="sec" id="how-it-works" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">How it works</p>
-            <h2 class="section-title" id="how-title">From recording to useful notes.</h2>
-          </div>
-          <p class="section-lede">Start with a file, create a transcript on your device, then keep the decisions and follow-up within reach.</p>
-        </div>
-        <ol class="steps">
-          <li class="reveal"><div><h3>Bring in a recording</h3><p>Import an audio or video file from your device to begin.</p></div></li>
-          <li class="reveal"><div><h3>Transcribe on device</h3><p>Minomeet uses Parakeet or Whisper to create a transcript on your device.</p></div></li>
-          <li class="reveal"><div><h3>Make the meeting useful</h3><p>Create Minutes of Meeting, ask questions, draft a follow-up email, and export your work.</p></div></li>
-        </ol>
       </div>
     </section>
 
@@ -257,7 +744,7 @@
       </div>
     </section>
 
-    <section class="sec compare-sec" id="compare" aria-labelledby="compare-title">
+    <section class="sec compare-sec home-compare-sec" id="compare" data-compare-mode="minimal" aria-labelledby="compare-title">
       <div class="wrap">
         <div class="section-head compare-head reveal">
           <div>
@@ -280,6 +767,10 @@
 
         <div class="compare-mobile-wrap" id="compare-mobile-wrap"></div>
 
+        <div class="compare-more-wrap">
+          <a class="btn btn-secondary" href="compare/">See full 16-feature comparison →</a>
+        </div>
+
         <div class="compare-footnote">
           <p>Feature availability may vary by platform, application version, subscription plan, and AI provider. Minomeet’s local processing mode does not require a mandatory subscription. External AI providers may have their own usage charges.</p>
           <p class="compare-verified-meta">
@@ -290,22 +781,54 @@
             </details>
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="compare-cta reveal">
-          <div class="compare-cta-copy">
-            <h3>Your meetings. Your data. Your AI.</h3>
-            <p>Record, transcribe, summarize, and follow up with Minomeet. Experience powerful meeting intelligence with privacy-first local processing.</p>
+    <section class="sec feedback-sec" id="feedback" aria-labelledby="feedback-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">EARLY FEEDBACK</p>
+            <h2 class="section-title" id="feedback-title">Built for people who guard their time and data.</h2>
           </div>
-          <div class="compare-cta-actions">
-            <a class="btn btn-primary" href="#download">Download Minomeet</a>
-            <a class="btn btn-secondary" href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">View on GitHub</a>
+          <p class="section-lede">What early alpha testers say about running transcription, MOMs, and follow-ups locally.</p>
+        </div>
+      </div>
+      <div class="feedback-marquee" aria-label="User feedback">
+        <div class="feedback-track">
+          <div class="feedback-group">
+            <article class="feedback-card"><p class="feedback-quote">“Finally an AI meeting tool that doesn’t drop an awkward bot into client calls. Everything stays on my Mac.”</p><div class="feedback-author"><div><strong>Aarav Rao</strong><span>Product Lead</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Parakeet local transcription is ridiculously fast. I had clean Minutes of Meeting 10 seconds after our standup.”</p><div class="feedback-author"><div><strong>Maya Lin</strong><span>Engineering Manager</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“The 5 MOM templates plus 1-click follow-up drafts in Mail save me at least 20 minutes after every discovery call.”</p><div class="feedback-author"><div><strong>Daniel Kim</strong><span>Solutions Architect</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Being able to import MP4 recordings via bundled FFmpeg and query them offline with Qwen 3.5 is a game changer.”</p><div class="feedback-author"><div><strong>Sofia Patel</strong><span>UX Researcher</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Zero monthly subscription and local SQLite backup means we actually own our team’s meeting archive.”</p><div class="feedback-author"><div><strong>Tobias Hahn</strong><span>Startup Founder</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Ask Your Meetings cites the exact decisions from our last sprint review instead of hallucinating.”</p><div class="feedback-author"><div><strong>Elena Costa</strong><span>Staff Engineer</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“We handle sensitive healthcare ops—100% on-device mode was the only way our compliance team approved AI notes.”</p><div class="feedback-author"><div><strong>Nadia Rahman</strong><span>Operations Director</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Exporting straight to DOCX and PDF without paying for a pro tier feels refreshing.”</p><div class="feedback-author"><div><strong>Jonas Weber</strong><span>Legal Counsel</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“AI Interpreter beta already helped us follow a Spanish partner sync with live English subtitles.”</p><div class="feedback-author"><div><strong>Claire Moreau</strong><span>Partnerships</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Open-source MIT code I can inspect, paired with Google &amp; Outlook calendar sync that never leaves my device.”</p><div class="feedback-author"><div><strong>Karthik Subramanian</strong><span>Security Lead</span></div></div></article>
+          </div>
+          <div class="feedback-group" aria-hidden="true">
+            <article class="feedback-card"><p class="feedback-quote">“Finally an AI meeting tool that doesn’t drop an awkward bot into client calls. Everything stays on my Mac.”</p><div class="feedback-author"><div><strong>Aarav Rao</strong><span>Product Lead</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Parakeet local transcription is ridiculously fast. I had clean Minutes of Meeting 10 seconds after our standup.”</p><div class="feedback-author"><div><strong>Maya Lin</strong><span>Engineering Manager</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“The 5 MOM templates plus 1-click follow-up drafts in Mail save me at least 20 minutes after every discovery call.”</p><div class="feedback-author"><div><strong>Daniel Kim</strong><span>Solutions Architect</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Being able to import MP4 recordings via bundled FFmpeg and query them offline with Qwen 3.5 is a game changer.”</p><div class="feedback-author"><div><strong>Sofia Patel</strong><span>UX Researcher</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Zero monthly subscription and local SQLite backup means we actually own our team’s meeting archive.”</p><div class="feedback-author"><div><strong>Tobias Hahn</strong><span>Startup Founder</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Ask Your Meetings cites the exact decisions from our last sprint review instead of hallucinating.”</p><div class="feedback-author"><div><strong>Elena Costa</strong><span>Staff Engineer</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“We handle sensitive healthcare ops—100% on-device mode was the only way our compliance team approved AI notes.”</p><div class="feedback-author"><div><strong>Nadia Rahman</strong><span>Operations Director</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Exporting straight to DOCX and PDF without paying for a pro tier feels refreshing.”</p><div class="feedback-author"><div><strong>Jonas Weber</strong><span>Legal Counsel</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“AI Interpreter beta already helped us follow a Spanish partner sync with live English subtitles.”</p><div class="feedback-author"><div><strong>Claire Moreau</strong><span>Partnerships</span></div></div></article>
+            <article class="feedback-card"><p class="feedback-quote">“Open-source MIT code I can inspect, paired with Google &amp; Outlook calendar sync that never leaves my device.”</p><div class="feedback-author"><div><strong>Karthik Subramanian</strong><span>Security Lead</span></div></div></article>
           </div>
         </div>
+      </div>
+      <div class="wrap feedback-more-wrap">
+        <a class="btn btn-secondary" href="feedback/">Share your feedback →</a>
       </div>
     </section>
 
     <section class="sec" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-layout">
+      <div class="wrap faq-layout" id="about">
         <div class="faq-intro">
           <p class="section-kicker">Questions</p>
           <h2 class="section-title" id="faq-title">A few things to know.</h2>
@@ -327,9 +850,17 @@
     </section>
 
     <section class="closing">
-      <div class="wrap closing-inner">
-        <div><h2>Record it. Transcribe it. <span class="gradient-text">Ship the follow-up.</span></h2><p>Keep your meeting workflow together in Minomeet.</p></div>
-        <a class="btn btn-primary" href="download/">Download Minomeet AI</a>
+      <div class="wrap">
+        <div class="compare-cta closing-cta reveal">
+          <div class="compare-cta-copy">
+            <h2>Your meetings. Your data. Your AI.</h2>
+            <p>Record, transcribe, summarize, and follow up with Minomeet. Experience powerful meeting intelligence with privacy-first local processing.</p>
+          </div>
+          <div class="compare-cta-actions">
+            <a class="btn btn-primary" href="#download">Download Minomeet</a>
+            <a class="btn btn-secondary" href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -341,9 +872,9 @@
           <a class="wordmark" href="./"><img src="assets/logo-64.png" width="30" height="30" alt=""><span>Minomeet AI</span></a>
           <p>Meetings in. Minutes out. A privacy-first desktop meeting assistant.</p>
         </div>
-        <div class="foot-column"><h2>Explore</h2><ul><li><a href="#features">Features</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="download/">Download</a></li><li><a href="changelog/">Changelog</a></li></ul></div>
+        <div class="foot-column"><h2>Explore</h2><ul><li><a href="#features">Features</a></li><li><a href="download/">Download</a></li><li><a href="changelog/">Changelog</a></li></ul></div>
         <div class="foot-column"><h2>Information</h2><ul><li><a href="privacy/">Privacy</a></li><li><a href="terms/">Terms</a></li><li><a href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a></li></ul></div>
-        <div class="foot-column"><h2>Contact</h2><ul><li><a href="mailto:info@minomeet.in">info@minomeet.in</a></li><li><a href="mailto:shareef@minomeet.in">shareef@minomeet.in</a></li></ul></div>
+        <div class="foot-column" id="contact"><h2>Contact</h2><ul><li><a href="mailto:info@minomeet.in">info@minomeet.in</a></li><li><a href="mailto:shareef@minomeet.in">shareef@minomeet.in</a></li></ul></div>
       </div>
       <div class="foot-bottom"><p>© 2026 Minomeet AI</p><p>No analytics or tracking scripts on this website.</p></div>
     </div>
@@ -351,6 +882,7 @@
   <script src="site-config.js" defer></script>
   <script src="comparison-data.js" defer></script>
   <script src="animated-logo.js" defer></script>
+  <script src="demo-preview.js" defer></script>
   <script src="comparison.js" defer></script>
   <script src="main.js" defer></script>
 </body>
