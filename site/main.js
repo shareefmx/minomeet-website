@@ -264,14 +264,8 @@
         email: String(fd.get('email') || '').trim(),
         company: String(fd.get('company') || '').trim(),
         designation: String(fd.get('designation') || '').trim(),
-        feedback: String(fd.get('feedback') || '').trim(),
-        submittedAt: new Date().toISOString()
+        feedback: String(fd.get('feedback') || '').trim()
       };
-      try {
-        var existing = JSON.parse(localStorage.getItem('minomeet_feedback_submissions') || '[]');
-        existing.push(entry);
-        localStorage.setItem('minomeet_feedback_submissions', JSON.stringify(existing));
-      } catch (err) {}
 
       if (fbStatus) {
         var subject = encodeURIComponent('Minomeet Alpha Feedback from ' + entry.name);
@@ -282,10 +276,14 @@
           (entry.designation ? 'Designation: ' + entry.designation + '\n' : '') +
           '\nFeedback:\n' + entry.feedback
         );
+        var emailLink = doc.createElement('a');
+        emailLink.href = 'mailto:info@minomeet.in?subject=' + subject + '&body=' + body;
+        emailLink.textContent = 'Open your email app to review and send it.';
+        fbStatus.replaceChildren(
+          doc.createTextNode('Your email draft is ready. Nothing is sent until you choose Send. '),
+          emailLink
+        );
         fbStatus.hidden = false;
-        fbStatus.innerHTML =
-          '<strong>Thank you, ' + entry.name.replace(/</g, '&lt;') + '!</strong> Your feedback has been recorded. ' +
-          '<a href="mailto:info@minomeet.in?subject=' + subject + '&body=' + body + '">Send via Email App →</a>';
       }
       fbForm.reset();
     });
