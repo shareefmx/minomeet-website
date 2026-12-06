@@ -67,11 +67,6 @@
   </header>
 
   <main id="main">
-    <div class="alpha-banner" role="status" aria-live="polite" data-alpha-banner>
-      <span class="alpha-badge">Alpha</span>
-      <p class="alpha-text">Minomeet AI is currently in its Alpha stage. The finished release will be available soon.</p>
-      <button type="button" class="alpha-close" aria-label="Dismiss alpha notice" data-alpha-close>×</button>
-    </div>
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -679,6 +674,95 @@ Here is a summary of our key decisions:
             <a class="btn btn-secondary btn-small" href="https://www.youtube.com/@minomeet" target="_blank" rel="noopener">Watch full demo on YouTube ↗</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="sec showcase-sec" id="showcase" aria-label="Core Minomeet capabilities">
+      <div class="wrap showcase-list">
+        <!-- 1. Meeting Transcription -->
+        <article class="showcase-row reveal">
+          <div class="showcase-copy">
+            <p class="section-kicker">CAPTURE &amp; SPEECH-TO-TEXT</p>
+            <h2>Record and transcribe on-device</h2>
+            <p class="showcase-lede">Record microphone and system audio together with pause and resume controls, or import existing audio and video files directly from disk. Follow a live transcript generated on-device with Parakeet TDT 0.6B v3 or Whisper models.</p>
+            <ul class="showcase-checks">
+              <li>Pause and resume recording at any point</li>
+              <li>Audio and video file import alongside live capture</li>
+              <li>Transcript Enhance and automatic participant detection</li>
+            </ul>
+          </div>
+          <div class="showcase-media">
+            <img src="assets/showcase/transcription.gif" width="640" height="398" loading="lazy" decoding="async" alt="Minomeet Name This Meeting dialog showing 04:44 transcribed segments and Suggest with AI.">
+          </div>
+        </article>
+
+        <!-- 2. Generation MOM Report -->
+        <article class="showcase-row is-reversed reveal">
+          <div class="showcase-copy">
+            <p class="section-kicker">MINUTES OF MEETING</p>
+            <h2>Structured MOM with templates and exports</h2>
+            <p class="showcase-lede">Generate Minutes of Meeting with the on-device Qwen 3.5 4B model or your own API key for OpenAI, Anthropic, Gemini, Groq, or OpenRouter. Choose from 5 MOM templates or create custom templates.</p>
+            <ul class="showcase-checks">
+              <li>AI-suggested titles and editable MOM with undo</li>
+              <li>Export cleanly to PDF, Word, Markdown, or print</li>
+              <li>Switch between local Qwen 3.5 4B and your own cloud key</li>
+            </ul>
+          </div>
+          <div class="showcase-media">
+            <img src="assets/showcase/mom-report.gif" width="640" height="398" loading="lazy" decoding="async" alt="Minomeet split view showing timestamped transcript on the left and structured Minutes of Meeting on the right.">
+          </div>
+        </article>
+
+        <!-- 3. Meeting Mail -->
+        <article class="showcase-row reveal">
+          <div class="showcase-copy">
+            <p class="section-kicker">MEETING MAIL</p>
+            <h2>Draft follow-up emails in one click</h2>
+            <p class="showcase-lede">Turn any Minutes of Meeting into a ready-to-send follow-up email with selectable Professional, Concise, or Action-Oriented tones—and open it directly in Apple Mail, Gmail, or Outlook.</p>
+            <ul class="showcase-checks">
+              <li>Selectable email tones tailored to your audience</li>
+              <li>Action owners and key decisions summarized automatically</li>
+              <li>Direct handoff to Apple Mail, Gmail, and Outlook</li>
+            </ul>
+          </div>
+          <div class="showcase-media">
+            <img src="assets/showcase/meeting-mail.gif" width="640" height="398" loading="lazy" decoding="async" alt="Minomeet Generate Follow-Up Email Draft modal with Professional, Concise, and Action-Oriented tone selectors.">
+          </div>
+        </article>
+
+        <!-- 4. Chat with Meeting -->
+        <article class="showcase-row is-reversed reveal">
+          <div class="showcase-copy">
+            <p class="section-kicker">ASK YOUR MEETINGS</p>
+            <h2>Chat with your meeting archive</h2>
+            <p class="showcase-lede">Use Ask Your Meetings to query your local notes and get grounded answers with citations. Connect Google Calendar or Outlook in read-only mode to keep upcoming meetings visible in one place.</p>
+            <ul class="showcase-checks">
+              <li>Grounded Q&amp;A across individual or all saved meetings</li>
+              <li>Read-only Google Calendar and Outlook calendar view</li>
+              <li>Local SQLite backup and restore for your meeting archive</li>
+            </ul>
+          </div>
+          <div class="showcase-media">
+            <img src="assets/showcase/ask-meetings.gif" width="640" height="398" loading="lazy" decoding="async" alt="Minomeet Ask Your Meetings AI chatbot dialog with meeting scope selector and prompt suggestions.">
+          </div>
+        </article>
+
+        <!-- 5. AI Interpreter (Beta) -->
+        <article class="showcase-row reveal">
+          <div class="showcase-copy">
+            <p class="showcase-beta-pill">AI Interpreter (Beta)</p>
+            <h2>Real-time translation with clear Beta limits</h2>
+            <p class="showcase-lede">Follow multilingual calls using AI Interpreter (Beta). Because it is currently in Beta, keep these practical limits in mind before relying on it in live sessions:</p>
+            <ul class="showcase-checks">
+              <li>Supported languages only</li>
+              <li>About 2 to 5 s translation delay during live speech</li>
+              <li>Headphones needed to avoid speaker-to-microphone feedback</li>
+            </ul>
+          </div>
+          <div class="showcase-media">
+            <img src="assets/showcase/ai-interpreter.gif" width="640" height="398" loading="lazy" decoding="async" alt="Minomeet AI Interpreter Beta setup dialog showing language selectors, Subtitles Only mode, and Beta delay notice.">
+          </div>
+        </article>
       </div>
     </section>
 
