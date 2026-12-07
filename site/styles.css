@@ -485,6 +485,8 @@ h3 { font-size: 20px; line-height: 1.25; }
 .foot { padding: 46px 0 25px; border-top: 1px solid var(--line); background: var(--panel); }
 .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 34px; }
 .foot-brand p { max-width: 290px; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+.foot-badge { display: inline-block; margin-top: 14px; }
+.foot-badge img { display: block; height: 22px; width: auto; }
 .foot-column h2 { margin: 3px 0 12px; font-size: 13px; letter-spacing: 0; }
 .foot-column ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .foot-column a { color: var(--muted); font-size: 12px; }
@@ -644,10 +646,11 @@ h3 { font-size: 20px; line-height: 1.25; }
 }
 .mapp-btn-primary {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 30px;
+  min-height: 32px;
   border: 0;
   border-radius: 8px;
   background: #1d4ed8;
@@ -665,10 +668,11 @@ h3 { font-size: 20px; line-height: 1.25; }
 }
 .mapp-btn-soft {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 27px;
+  min-height: 30px;
   border: 1px solid #dbeafe;
   border-radius: 7px;
   background: #eff6ff;
@@ -687,8 +691,9 @@ h3 { font-size: 20px; line-height: 1.25; }
   font-weight: 700;
 }
 .mapp-search {
+  flex-shrink: 0;
   width: 100%;
-  height: 26px;
+  min-height: 28px;
   padding: 0 8px;
   border: 1px solid #e2e8f0;
   border-radius: 6px;

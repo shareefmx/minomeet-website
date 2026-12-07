@@ -43,6 +43,7 @@
     var meta = STATUS_META[status] || STATUS_META.unverified;
     var wrap = doc.createElement('span');
     wrap.className = 'compare-status-badge ' + meta.cls;
+    wrap.setAttribute('role', 'img');
     wrap.setAttribute('aria-label', meta.label);
     wrap.setAttribute('title', meta.label);
 
