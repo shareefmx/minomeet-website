@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ncN3GiMXXUNS5+4lYiHaTmEmdKZkqNRyoFhUZpR8Bco=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.github.com https://fyrdtykdpgphbkkstrzi.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://*.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY

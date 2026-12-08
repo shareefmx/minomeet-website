@@ -9,5 +9,7 @@ window.siteConfig = Object.freeze({
   repositoryUrl: 'https://github.com/shareefmx/Minomeet',
   releasesUrl: 'https://github.com/shareefmx/Minomeet/releases',
   latestReleaseApi: 'https://api.github.com/repos/shareefmx/Minomeet/releases/latest',
-  releasesApi: 'https://api.github.com/repos/shareefmx/Minomeet/releases?per_page=15'
+  releasesApi: 'https://api.github.com/repos/shareefmx/Minomeet/releases?per_page=15',
+  supabaseUrl: 'https://fyrdtykdpgphbkkstrzi.supabase.co',
+  supabasePublishableKey: 'sb_publishable_kAVToMEy_o2dfn5iCVWBiA_yIMXNcWi'
 });

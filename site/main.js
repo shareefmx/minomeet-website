@@ -4,7 +4,7 @@
   var doc = document;
   var root = doc.documentElement;
   var config = window.siteConfig || {};
-  var cacheAge = 5 * 60 * 1000;
+  var cacheAge = 6 * 60 * 60 * 1000;
   var allowedHosts = ['github.com', 'objects.githubusercontent.com'];
 
   function updateThemeButton() {
@@ -53,34 +53,48 @@
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reducedMotion && 'IntersectionObserver' in window) {
     root.classList.add('motion-ready');
+
+    // Subtle top scroll-progress bar
+    var progressBar = doc.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(progressBar);
+    var scrollRaf = 0;
+    var updateProgress = function () {
+      scrollRaf = 0;
+      var maxScroll = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
+      var ratio = Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll));
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', function () {
+      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateProgress);
+    }, { passive: true });
+    updateProgress();
+
+    // Auto-tag section heads, demo frame, and release cards for smooth scroll reveal
+    Array.prototype.forEach.call(doc.querySelectorAll('.section-head, .demo-frame, .release-card, .faq-item'), function (el) {
+      el.classList.add('reveal');
+    });
+
+    // Stagger sibling grid items
+    Array.prototype.forEach.call(doc.querySelectorAll('.feature-grid, .release-grid, .faq'), function (grid) {
+      Array.prototype.forEach.call(grid.children, function (child, idx) {
+        child.style.setProperty('--reveal-delay', Math.min(idx * 55, 330) + 'ms');
+      });
+    });
+
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
         revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
     Array.prototype.forEach.call(doc.querySelectorAll('.reveal'), function (item) {
       revealObserver.observe(item);
     });
   }
   window.__siteReady = true;
-
-  var alphaBanner = doc.querySelector('[data-alpha-banner]');
-  if (alphaBanner) {
-    var hideAlpha = function () {
-      alphaBanner.classList.add('is-hidden');
-      window.setTimeout(function () { alphaBanner.hidden = true; }, 380);
-    };
-    var alphaTimer = window.setTimeout(hideAlpha, 10000);
-    var alphaClose = alphaBanner.querySelector('[data-alpha-close]');
-    if (alphaClose) {
-      alphaClose.addEventListener('click', function () {
-        window.clearTimeout(alphaTimer);
-        hideAlpha();
-      });
-    }
-  }
 
   function safeUrl(value) {
     if (typeof value !== 'string') return null;
@@ -249,26 +263,56 @@
 
   var downloadPage = doc.querySelector('[data-release-ui]');
   if (downloadPage) {
-    // v9 invalidates the pre-v0.1.29 cached list; short TTLs keep new releases fresh.
-    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v9', validLatest).then(renderDownload);
+    // v5 invalidates the cached pre-0.1.26 installer list for returning visitors.
+    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v5', validLatest).then(renderDownload);
   }
 
   var fbForm = doc.querySelector('[data-feedback-form]');
   if (fbForm) {
     var fbStatus = fbForm.querySelector('[data-feedback-status]');
-    fbForm.addEventListener('submit', function (ev) {
+    var fbSubmit = fbForm.querySelector('button[type="submit"]');
+    fbForm.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       var fd = new FormData(fbForm);
       var entry = {
         name: String(fd.get('name') || '').trim(),
         email: String(fd.get('email') || '').trim(),
-        company: String(fd.get('company') || '').trim(),
-        designation: String(fd.get('designation') || '').trim(),
+        company: String(fd.get('company') || '').trim() || null,
+        designation: String(fd.get('designation') || '').trim() || null,
         feedback: String(fd.get('feedback') || '').trim()
       };
 
+      if (fbSubmit) {
+        fbSubmit.disabled = true;
+        fbSubmit.textContent = 'Submitting…';
+      }
+
+      var savedToSupabase = false;
+      if (config.supabaseUrl && config.supabasePublishableKey) {
+        try {
+          var res = await fetch(config.supabaseUrl + '/rest/v1/feedback', {
+            method: 'POST',
+            headers: {
+              apikey: config.supabasePublishableKey,
+              Authorization: 'Bearer ' + config.supabasePublishableKey,
+              'Content-Type': 'application/json',
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify(entry)
+          });
+          savedToSupabase = res.ok;
+        } catch (err) {
+          savedToSupabase = false;
+        }
+      }
+
+      if (fbSubmit) {
+        fbSubmit.disabled = false;
+        fbSubmit.textContent = 'Submit Feedback';
+      }
+
       if (fbStatus) {
-        var subject = encodeURIComponent('Minomeet Alpha Feedback from ' + entry.name);
+        var subject = encodeURIComponent('Minomeet Feedback from ' + entry.name);
         var body = encodeURIComponent(
           'Name: ' + entry.name + '\n' +
           'Email: ' + entry.email + '\n' +
@@ -276,17 +320,64 @@
           (entry.designation ? 'Designation: ' + entry.designation + '\n' : '') +
           '\nFeedback:\n' + entry.feedback
         );
-        var emailLink = doc.createElement('a');
-        emailLink.href = 'mailto:info@minomeet.in?subject=' + subject + '&body=' + body;
-        emailLink.textContent = 'Open your email app to review and send it.';
-        fbStatus.replaceChildren(
-          doc.createTextNode('Your email draft is ready. Nothing is sent until you choose Send. '),
-          emailLink
-        );
         fbStatus.hidden = false;
+        if (savedToSupabase) {
+          fbStatus.innerHTML = '<strong>Thank you, ' + entry.name.replace(/</g, '&lt;') + '!</strong> Your feedback has been saved.';
+          fbForm.reset();
+        } else {
+          fbStatus.innerHTML =
+            '<strong>Could not reach the feedback database yet.</strong> ' +
+            '<a href="mailto:info@minomeet.in?subject=' + subject + '&body=' + body + '">Send via Email App →</a>';
+        }
       }
-      fbForm.reset();
     });
+  }
+
+  var feedbackTrack = doc.querySelector('.feedback-track');
+  if (feedbackTrack && config.supabaseUrl && config.supabasePublishableKey) {
+    fetch(config.supabaseUrl + '/rest/v1/feedback?select=name,company,designation,feedback&order=created_at.desc&limit=20', {
+      headers: {
+        apikey: config.supabasePublishableKey,
+        Authorization: 'Bearer ' + config.supabasePublishableKey
+      }
+    }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) return;
+      var buildGroup = function (ariaHidden) {
+        var group = doc.createElement('div');
+        group.className = 'feedback-group';
+        if (ariaHidden) group.setAttribute('aria-hidden', 'true');
+        rows.forEach(function (item) {
+          if (!item || !item.feedback || !item.name) return;
+          var card = doc.createElement('article');
+          card.className = 'feedback-card';
+          var quote = doc.createElement('p');
+          quote.className = 'feedback-quote';
+          quote.textContent = '“' + item.feedback.replace(/^[“"]|[”"]$/g, '') + '”';
+          var author = doc.createElement('div');
+          author.className = 'feedback-author';
+          var meta = doc.createElement('div');
+          var strong = doc.createElement('strong');
+          strong.textContent = item.name;
+          var span = doc.createElement('span');
+          var roleParts = [item.designation, item.company].filter(Boolean);
+          span.textContent = roleParts.join(' · ') || 'Minomeet User';
+          meta.appendChild(strong);
+          meta.appendChild(span);
+          author.appendChild(meta);
+          card.appendChild(quote);
+          card.appendChild(author);
+          group.appendChild(card);
+        });
+        return group;
+      };
+      var g1 = buildGroup(false);
+      var g2 = buildGroup(true);
+      if (g1.children.length) {
+        feedbackTrack.replaceChildren(g1, g2);
+      }
+    }).catch(function () {});
   }
 
   function addAssetList(parent, assets) {

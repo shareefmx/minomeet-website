@@ -121,12 +121,12 @@
       name: 'Cross-platform support',
       category: 'recording',
       shortDescription: 'Native desktop application availability across operating systems.',
-      detailedExplanation: 'Minomeet v0.1.29 publishes installers for macOS (Apple Silicon & Intel) and Windows (EXE/MSI). The macOS app is ad-hoc signed and not notarized; Linux is available via source.',
-      verificationSource: 'GitHub Releases (v0.1.29), meetily.ai, granola.ai, macwhisper.com',
+      detailedExplanation: 'Minomeet v0.1.25 ships signed/release installers for macOS (Apple Silicon & Intel) and Windows (EXE/MSI), with Linux available via source.',
+      verificationSource: 'GitHub Releases (v0.1.25), meetily.ai, granola.ai, macwhisper.com',
       lastVerified: LAST_VERIFIED,
       values: {
-        minomeet: { status: 'supported', label: 'macOS & Windows', detail: 'Linux build via source (not yet in v0.1.29 binary release)', platformRestrictions: 'macOS, Windows installers' },
-        meetily: { status: 'supported', label: 'macOS & Windows', detail: 'Linux desktop build available from source' },
+        minomeet: { status: 'supported', label: 'macOS & Windows', detail: 'Linux build via source (not yet in v0.1.25 binary release)', platformRestrictions: 'macOS, Windows installers' },
+        meetily: { status: 'supported', label: 'macOS, Windows, Linux' },
         granola: { status: 'partial', label: 'macOS & Windows', detail: 'Plus iOS/Android; no Linux desktop app' },
         macwhisper: { status: 'unsupported', label: 'macOS & iOS only', platformRestrictions: 'No Windows or Linux' },
         otter: { status: 'partial', label: 'Web & Mobile', detail: 'Browser-based; no standalone local desktop processor' },
@@ -250,7 +250,7 @@
       values: {
         minomeet: { status: 'supported', label: 'Tones + Mail/Gmail/Outlook' },
         meetily: { status: 'unsupported', label: 'Not built-in' },
-        granola: { status: 'partial', label: 'Business / paid plan' },
+        granola: { status: 'partial', label: 'Via prompts' },
         macwhisper: { status: 'unsupported', label: 'Not built-in' },
         otter: { status: 'partial', label: 'Basic summary share' },
         fireflies: { status: 'supported', label: 'AI follow-ups' }
@@ -319,7 +319,7 @@
       lastVerified: LAST_VERIFIED,
       values: {
         minomeet: { status: 'supported', label: 'PDF, DOCX, MD + Print' },
-        meetily: { status: 'partial', label: 'Copy (Pro: PDF/DOCX/MD)' },
+        meetily: { status: 'partial', label: 'MD / Text (Pro: PDF/DOCX)' },
         granola: { status: 'partial', label: 'Markdown / Copy' },
         macwhisper: { status: 'partial', label: 'TXT/SRT (Pro: PDF/DOCX)' },
         otter: { status: 'partial', label: 'Paid plans (PDF, DOCX, SRT)' },
@@ -357,7 +357,7 @@
         minomeet: { status: 'supported', label: 'Free local + own keys' },
         meetily: { status: 'supported', label: 'Free Community (Pro paid)' },
         granola: { status: 'unsupported', label: 'Paid tiers ($14+/mo)' },
-        macwhisper: { status: 'partial', label: 'Free / one-time Pro license' },
+        macwhisper: { status: 'partial', label: 'Free / €64 Pro license' },
         otter: { status: 'unsupported', label: '300 min/mo free; paid tiers' },
         fireflies: { status: 'unsupported', label: '400 min cap; paid tiers' }
       }

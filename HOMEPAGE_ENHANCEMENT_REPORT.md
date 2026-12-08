@@ -1,7 +1,7 @@
 # Homepage Enhancement Report — Minomeet AI
 
-**Date:** December 2, 2026
-**Repository:** `minomeet-website`
+**Date:** December 2, 2026  
+**Repository:** `minomeet-website`  
 **Scope:** Homepage (`site/index.html`) hero copy & animations, interactive code-generated Minomeet SVG logo, 4-item feature highlights, responsive software comparison section, and conversion CTA.
 
 ---
@@ -76,12 +76,12 @@ Key outcomes:
 ## 7. Comparison Table Verification Results & Sources
 
 All claims were checked against official product pages, pricing pages, documentation, and Minomeet's GitHub repository/releases as of **December 2, 2026**:
-- **Minomeet (`v0.1.26`):** Verified via the public GitHub release — it publishes macOS (`.dmg`, Apple Silicon & Intel) and Windows (`-setup.exe`, `.msi`) installers. The macOS app is ad-hoc signed and not notarized. Linux binary packages are not attached to `v0.1.26`, so Cross-Platform Support is labeled `macOS & Windows` with a note that Linux is available via source. External AI providers are noted as requiring internet access and separate API usage. `AI Interpreter` is marked `Beta`.
-- **Meetily (`meetily.ai`):** Verified MIT-licensed Community Edition with native macOS and Windows apps, Linux available from source, local processing, and paid Pro features such as PDF/DOCX exports, diarization, and meeting detection.
+- **Minomeet (`v0.1.25`):** Verified via `https://api.github.com/repos/shareefmx/Minomeet/releases/latest` — `v0.1.25` ships macOS (`.dmg`, `aarch64` & `x64`) and Windows (`-setup.exe`, `.msi`) installers. Linux binary packages are not attached to `v0.1.25`, so Cross-Platform Support is transparently labeled `macOS & Windows` with a note that Linux is via source / upcoming. External AI providers are explicitly noted as requiring internet access and separate API usage. `AI Interpreter` is marked `Beta`.
+- **Meetily (`meetily.ai`):** Verified MIT-licensed open-source Community Edition (macOS, Windows, Linux) with local Whisper/Parakeet + Ollama/BYOK, and paid Pro/Enterprise tiers for advanced exports/diarization/auto-detection.
 - **Granola (`granola.ai`):** Verified bot-free macOS & Windows (+ iOS/Android) notepad using cloud AI processing, with 30-day history on Basic ($0) and unlimited history/integrations on Business ($14/user/mo) and Enterprise ($35/user/mo).
-- **MacWhisper (`goodsnooze.gumroad.com/l/macwhisper`):** Verified Mac and iOS apps (no Windows/Linux desktop app), local transcription, free and one-time Pro editions, with Pro system-audio recording and advanced export features.
+- **MacWhisper (`goodsnooze.gumroad.com/l/macwhisper`):** Verified macOS & iOS only (no Windows/Linux), local Whisper/Parakeet/Qwen3-ASR transcription, free single-file tier, and €64 Pro license for system audio meeting recording, BYOK, and PDF/DOCX exports.
 - **Otter.ai (`otter.ai/pricing`):** Verified cloud-only, bot-based (`OtterPilot`), 300 min/mo & 30-min/conversation free cap, 3 lifetime file imports on free tier, and paid Pro/Business/Enterprise plans.
-- **Fireflies.ai (`fireflies.ai/pricing`):** Verified cloud-based, bot-based (`Notetaker`), 400-minute Free storage limit, `AskFred` AI chat and credit-based advanced AI features, plus paid Pro/Business/Enterprise plans. Credit limits and cadence can vary by account and signup date.
+- **Fireflies.ai (`fireflies.ai/pricing`):** Verified cloud-only, bot-based (`Notetaker`), 400 min storage cap & 20 one-time AI credits on free tier, `AskFred` AI chat, and paid Pro/Business/Enterprise plans.
 
 ---
 
@@ -98,7 +98,7 @@ All claims were checked against official product pages, pricing pages, documenta
 
 - **Static & Policy Checks (`npm run lint && npm run check`):**
   - `lint`: All 10 JS/MJS files passed syntax checks; CSS block balance passed.
-  - `check`: **400 passed, 0 failed** (including copyright headers, zero trackers, no `backdrop-filter`/`mix-blend-mode`, `<= 1` `will-change`, no forbidden colors, valid links and metadata).
+  - `check`: **342 passed, 0 failed** (including copyright headers, zero trackers, no `backdrop-filter`/`mix-blend-mode`, `<= 1` `will-change`, no forbidden colors, valid links and metadata).
   - `typecheck`: Reported `NOT APPLICABLE` (static JS site with no TypeScript files).
 - **Playwright Browser Testing:**
   - **Chrome (`channel='chrome'`):** Tested at all 9 required widths (`1920`, `1440`, `1280`, `1024`, `768`, `430`, `390`, `375`, `320`). **0 console errors**, **0 page errors**, **0 horizontal overflow** at every width, 3 single-line hero phrases, 4 highlights in 1 row at `1280px+`, logo assembled (`is-assembled`), 3D tilt verified on hover, 16 comparison rows & 6 product columns verified, and mobile competitor switching (`Granola`) verified.

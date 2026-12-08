@@ -10,13 +10,6 @@ const htmlFiles = [];
 const files = [];
 let passed = 0;
 let failed = 0;
-const googleTagUrl = 'https://www.googletagmanager.com/gtm.js?id=GTM-N4KSL9ZQ';
-const googleTagSnippet = `<script async src="${googleTagUrl}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>`;
 
 function test(condition, message) {
   if (condition) {
@@ -64,8 +57,8 @@ test(htmlByPath.has('terms/index.html'), 'terms page exists');
 for (const filename of files.filter((file) => textExtensions.has(extname(file)))) {
   const content = await readFile(filename, 'utf8');
   test(content.includes('Copyright (c) 2026 Seif Hashish'), relative(site, filename) + ' retains the source copyright notice');
-  const contentWithoutApprovedGoogleTag = content.replaceAll(googleTagSnippet, '');
-  test(!/google-analytics|googletagmanager|gtag\(|posthog|hotjar|mixpanel/i.test(contentWithoutApprovedGoogleTag), relative(site, filename) + ' contains an unapproved tracker reference');
+  const withoutApprovedGtm = content.replace(/<!-- Google tag \(gtag\.js\) -->[\s\S]*?<\/script>\s*<script>[\s\S]*?gtag\('js'[\s\S]*?<\/script>/i, '');
+  test(!/google-analytics|googletagmanager|gtag\(|posthog|hotjar|mixpanel/i.test(withoutApprovedGtm), relative(site, filename) + ' contains a tracker reference');
 }
 
 for (const filename of htmlFiles) {
@@ -84,9 +77,7 @@ for (const filename of htmlFiles) {
   test(headings.length === 1, label + ' has exactly one h1');
   if (label !== '404.html') test((content.match(/<link\s+rel="canonical"/gi) || []).length === 1, label + ' has one canonical URL');
   test(/<script\s+src="[^"]+"/i.test(content), label + ' loads its local scripts');
-  const remoteScriptUrls = [...content.matchAll(/<script\b[^>]*\bsrc="(https?:\/\/[^\"]+)"[^>]*>/gi)].map((match) => match[1]);
-  test(remoteScriptUrls.length === 1 && remoteScriptUrls[0] === googleTagUrl, label + ' loads only the approved Google tag');
-  test(content.includes(`<head>\n${googleTagSnippet}`), label + ' places the Google tag immediately after head');
+  test(!/<script\s+src="https?:\/\//i.test(content), label + ' does not load a remote script');
 
   for (const match of content.matchAll(/<(?:a|link|script|img)[^>]+(?:href|src)="([^"]+)"[^>]*>/gi)) {
     const tag = match[0];
@@ -111,8 +102,7 @@ const js = await readFile(join(site, 'main.js'), 'utf8');
 test(/prefers-reduced-motion:\s*reduce/.test(css) && /reducedMotion/.test(js), 'reduced motion is respected');
 test(/data-theme="dark"/.test(css) && /localStorage\.setItem\('minomeet-theme'/.test(js), 'light and dark themes are supported and remembered');
 test(/https:\/\/api\.github\.com\/repos\/shareefmx\/Minomeet/.test(await readFile(join(site, 'site-config.js'), 'utf8')), 'GitHub release API is configured for the Minomeet repository');
-test(/minomeet_latest_release_cache_v9/.test(js), 'release cache key invalidates stale pre-v0.1.29 installer lists');
-test(/var cacheAge = 5 \* 60 \* 1000/.test(js), 'latest release data refreshes after five minutes');
+test(/minomeet_latest_release_cache_v5/.test(js), 'release cache key is bumped for the 0.1.26 installer list');
 test(!/backdrop-filter|mix-blend-mode/.test(css), 'stylesheet avoids costly blur and blend effects');
 test((css.match(/will-change\s*:/g) || []).length <= 1, 'stylesheet uses at most one will-change declaration');
 test(!/\b(purple|violet|indigo)\b/i.test(css), 'brand styles avoid purple colors');
