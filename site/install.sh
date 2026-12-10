@@ -586,6 +586,6 @@ main() {
   printf '\n  Finished. Minomeet %s is installed at %s.\n\n' "$APP_VERSION" "$APP_DESTINATION"
 }
 
-if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+if [ "${BASH_SOURCE[0]:-$0}" = "$0" ]; then
   main "$@"
 fi

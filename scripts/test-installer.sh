@@ -19,6 +19,10 @@ trap cleanup EXIT
 
 source "$root/site/install.sh"
 
+test_stdin_help() {
+  bash -s -- --help < "$root/site/install.sh" >/dev/null
+}
+
 pass() {
   passed=$((passed + 1))
   printf 'PASS %s\n' "$1"
@@ -186,6 +190,7 @@ JSON
 assert_success "latest stable release metadata requires the exact architecture asset" test_release_metadata
 assert_failure "draft and prerelease releases are rejected" test_prerelease_rejected
 assert_failure "the wrong architecture asset is rejected" test_wrong_architecture_rejected
+assert_success "piped installer supports stdin execution with nounset enabled" test_stdin_help
 
 MOCK_UNAME="arm64"
 MOCK_ARM_CAPABLE="1"
