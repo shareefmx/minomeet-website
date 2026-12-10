@@ -41,9 +41,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Test PowerShell installer validation logic
+        shell: powershell
+        run: ./scripts/test-installer-windows.ps1
+
+      - name: Test PowerShell 7 response handling
         shell: pwsh
         run: ./scripts/test-installer-windows.ps1
 
       - name: Verify the current Windows x64 MSI without installing it
-        shell: pwsh
+        shell: powershell
         run: ./site/install.ps1 -DryRun -NoLaunch

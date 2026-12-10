@@ -68,6 +68,9 @@ function Assert-TrustedResponse {
     if ($null -ne $Response -and $null -ne $Response.BaseResponse -and $null -ne $Response.BaseResponse.ResponseUri) {
         $responseUri = $Response.BaseResponse.ResponseUri.AbsoluteUri
     }
+    if (-not $responseUri -and $null -ne $Response -and $null -ne $Response.BaseResponse -and $null -ne $Response.BaseResponse.RequestMessage -and $null -ne $Response.BaseResponse.RequestMessage.RequestUri) {
+        $responseUri = $Response.BaseResponse.RequestMessage.RequestUri.AbsoluteUri
+    }
     if (-not $responseUri) { throw 'Could not verify the final HTTPS download host.' }
     Assert-TrustedUrl -Url $responseUri -AllowedHosts $AllowedHosts
 }

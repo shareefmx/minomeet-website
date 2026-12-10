@@ -55,6 +55,8 @@ try {
     Assert-Fail 'requested tag mismatch is rejected' { Get-ReleaseAsset $release $assetName 'v0.1.29' | Out-Null }
     $response = [pscustomobject]@{ BaseResponse = [pscustomobject]@{ ResponseUri = [uri]'https://release-assets.githubusercontent.com/object' } }
     Assert-Pass 'approved GitHub release redirect host is accepted' { Assert-TrustedResponse $response @('release-assets.githubusercontent.com') }
+    $modernResponse = [pscustomobject]@{ BaseResponse = [pscustomobject]@{ RequestMessage = [pscustomobject]@{ RequestUri = [uri]'https://release-assets.githubusercontent.com/object' } } }
+    Assert-Pass 'PowerShell 7 final request URL is checked' { Assert-TrustedResponse $modernResponse @('release-assets.githubusercontent.com') }
     $badResponse = [pscustomobject]@{ BaseResponse = [pscustomobject]@{ ResponseUri = [uri]'https://example.invalid/object' } }
     Assert-Fail 'untrusted redirected response host is rejected' { Assert-TrustedResponse $badResponse @('release-assets.githubusercontent.com') }
     Assert-Pass 'help and version flags are wired to the installer' {
