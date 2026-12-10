@@ -65,6 +65,8 @@ EOF
 
 printf 'Minomeet Linux installer tests\n'
 assert_success "stable version tags normalize with v prefix" test_normalize_version
+assert_success "RFC 6750 bearer tokens with punctuation are accepted" valid_bearer_token 'ghs_example.token~+/=='
+assert_failure "bearer tokens containing header injection are rejected" valid_bearer_token $'token\r\nInjected: true'
 assert_failure "prerelease version is rejected" valid_release_version v0.1.31-rc.1
 assert_success "official HTTPS GitHub URLs are accepted" validate_https_url https://github.com/shareefmx/Minomeet/releases github.com
 assert_failure "plain HTTP URLs are rejected" validate_https_url http://github.com/shareefmx/Minomeet/releases github.com

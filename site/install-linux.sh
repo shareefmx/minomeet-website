@@ -11,6 +11,7 @@ RELEASES_URL="https://github.com/shareefmx/Minomeet/releases"
 INSTALL_GUIDE_URL="https://www.minomeet.in/download/"
 SECURITY_URL="https://www.minomeet.in/security/"
 TEMP_ROOT=""
+GITHUB_API_CONFIG=""
 RELEASE_TAG=""
 APP_VERSION=""
 ASSET_NAME=""
@@ -64,6 +65,7 @@ USAGE
 }
 
 valid_release_version() { [[ "$1" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; }
+valid_bearer_token() { [[ "$1" =~ ^[A-Za-z0-9._~+/-]+=*$ ]]; }
 normalize_release_version() {
   local version="$1"
   valid_release_version "$version" || return 1
@@ -143,6 +145,15 @@ download_file() {
 fetch_release() {
   local api_url request_tag="" metadata
   local release_api="$TEMP_ROOT/release.json"
+  local api_token="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
+  GITHUB_API_CONFIG="$TEMP_ROOT/github-api.curlrc"
+  : > "$GITHUB_API_CONFIG" || fail "Could not create private GitHub API request configuration."
+  chmod 600 "$GITHUB_API_CONFIG"
+  if [ -n "$api_token" ]; then
+    valid_bearer_token "$api_token" || fail "The optional GitHub API token contains unsupported characters. Remove it from the environment and retry."
+    printf 'header = "Authorization: Bearer %s"\n' "$api_token" > "$GITHUB_API_CONFIG" || fail "Could not create private GitHub API request configuration."
+    chmod 600 "$GITHUB_API_CONFIG"
+  fi
   if [ -n "$REQUESTED_VERSION" ]; then
     request_tag="$(normalize_release_version "$REQUESTED_VERSION")" || fail "Invalid version '$REQUESTED_VERSION'. Use a stable release such as v0.1.30."
     api_url="https://api.github.com/repos/$REPOSITORY/releases/tags/$request_tag"
@@ -153,6 +164,7 @@ fetch_release() {
   progress "RELEASE" "Checking GitHub for the latest stable Minomeet release."
   effective="$(curl --silent --show-error --fail --location --retry 2 --retry-delay 1 \
     --connect-timeout 10 --max-time 45 --proto '=https' --proto-redir '=https' \
+    --config "$GITHUB_API_CONFIG" \
     --header 'Accept: application/vnd.github+json' --output "$release_api" \
     --write-out '%{url_effective}' "$api_url")" || fail "Could not read the official release metadata. Check your connection or GitHub API rate limit, then retry."
   validate_https_url "$effective" "api.github.com" || fail "The release metadata response came from an untrusted host."
