@@ -27,3 +27,27 @@ jobs:
           npm run metrics
           npm run check
           npm test
+
+      - name: Verify the current Linux x64 release without installing it
+        run: bash site/install-linux.sh --dry-run --no-launch
+
+      - name: Verify the current Linux DEB package without installing it
+        run: bash site/install-linux.sh --format deb --dry-run --no-launch
+
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test PowerShell installer validation logic
+        shell: powershell
+        run: ./scripts/test-installer-windows.ps1
+
+      - name: Test PowerShell 7 response handling
+        shell: pwsh
+        run: ./scripts/test-installer-windows.ps1
+
+      - name: Verify the current Windows x64 MSI without installing it
+        shell: powershell
+        run: ./site/install.ps1 -DryRun -NoLaunch

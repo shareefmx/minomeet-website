@@ -123,6 +123,24 @@ test(/--dry-run/.test(installer) && /--check/.test(installer) && /--help/.test(i
 test(!/\bsudo\b/.test(installer), 'installer does not request administrator privileges');
 test(!/xattr\s+-[dr]/i.test(installer), 'installer does not remove macOS quarantine attributes');
 
+const linuxInstallerPath = join(site, 'install-linux.sh');
+test(await exists(linuxInstallerPath), 'official Linux installer script exists at /install-linux.sh');
+const linuxInstaller = await readFile(linuxInstallerPath, 'utf8');
+test(/^#![^\n]*\bbash(?:\s|$)/.test(linuxInstaller), 'Linux installer has a Bash shebang');
+test(/--dry-run/.test(linuxInstaller) && /--check/.test(linuxInstaller) && /--help/.test(linuxInstaller), 'Linux installer exposes safe check, dry-run, and help options');
+test(/install_appimage/.test(linuxInstaller) && /\.local\/opt\/minomeet/.test(linuxInstaller), 'default Linux install is per-user under ~/.local');
+test(/install_deb/.test(linuxInstaller) && /sudo apt-get install/.test(linuxInstaller), 'optional DEB install requires explicit confirmation before apt');
+
+const windowsInstallerPath = join(site, 'install.ps1');
+test(await exists(windowsInstallerPath), 'official Windows installer script exists at /install.ps1');
+const windowsInstaller = await readFile(windowsInstallerPath, 'utf8');
+test(/PowerShell 5\.1/.test(windowsInstaller) && /-DryRun/.test(windowsInstaller) && /-Check/.test(windowsInstaller), 'Windows installer documents supported PowerShell and safe verification options');
+test(!/ExecutionPolicy\s+Bypass/i.test(windowsInstaller), 'Windows installer does not bypass the PowerShell execution policy');
+test(/Start-Process[\s\S]*-Verb RunAs/.test(windowsInstaller), 'Windows MSI uses the standard UAC installer flow');
+const installCta = await readFile(join(site, 'install-cta.js'), 'utf8');
+test(/https:\/\/minomeet\.in\/install-linux\.sh/.test(installCta), 'Linux quick-install command points at the official Linux installer');
+test(/https:\/\/minomeet\.in\/install\.ps1/.test(installCta), 'Windows quick-install command points at the official PowerShell installer');
+
 const metricsPath = join(site, 'security-metrics.json');
 test(await exists(metricsPath), 'build-time security metrics snapshot exists');
 const metrics = JSON.parse(await readFile(metricsPath, 'utf8'));
@@ -139,6 +157,7 @@ const userFacingHtml = htmlFiles.map((file) => readFile(file, 'utf8'));
 const htmlContent = (await Promise.all(userFacingHtml)).join('\n');
 test(!/xattr\s+-[dr]\s+com\.apple\.quarantine/i.test(htmlContent), 'website does not recommend removing macOS quarantine');
 test(/https:\/\/minomeet\.in\/install\.sh/.test(htmlContent), 'homepage and download page advertise the official macOS installer endpoint');
+test(/install-cta\.js/.test(htmlContent), 'platform-aware install command script is loaded by user-facing pages');
 test(/Do not disable SmartScreen/i.test(htmlContent), 'Windows download instructions preserve SmartScreen');
 
 const image = await readFile(join(site, 'assets/og-image.png'));

@@ -17,6 +17,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# shellcheck source=site/install.sh
 source "$root/site/install.sh"
 
 test_stdin_help() {

@@ -31,6 +31,33 @@ for (const filename of files.filter((file) => extname(file) === '.js' || extname
   }
 }
 
+for (const filename of files.filter((file) => extname(file) === '.sh')) {
+  const result = spawnSync('bash', ['-n', filename], { encoding: 'utf8' });
+  if (result.status !== 0) {
+    failed += 1;
+    process.stdout.write(result.stderr || result.stdout);
+    console.log('FAIL Bash syntax: ' + relative(project, filename));
+  } else {
+    console.log('PASS Bash syntax: ' + relative(project, filename));
+  }
+}
+
+const shellcheckAvailable = spawnSync('shellcheck', ['--version'], { encoding: 'utf8' }).status === 0;
+if (shellcheckAvailable) {
+  for (const filename of files.filter((file) => extname(file) === '.sh')) {
+    const result = spawnSync('shellcheck', ['-x', filename], { encoding: 'utf8' });
+    if (result.status !== 0) {
+      failed += 1;
+      process.stdout.write(result.stderr || result.stdout);
+      console.log('FAIL ShellCheck: ' + relative(project, filename));
+    } else {
+      console.log('PASS ShellCheck: ' + relative(project, filename));
+    }
+  }
+} else {
+  console.log('SKIP ShellCheck (binary is not installed)');
+}
+
 const css = await readFile(join(project, 'site/styles.css'), 'utf8');
 if ((css.match(/\{/g) || []).length !== (css.match(/\}/g) || []).length) {
   failed += 1;

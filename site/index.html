@@ -182,15 +182,15 @@
         <div class="install-cta-panel">
           <div class="install-cta-copy">
             <p class="section-kicker" data-install-platform>macOS installer</p>
-            <h2 class="section-title" id="quick-install-title">Get started in one step.</h2>
+            <h2 class="section-title" id="quick-install-title" data-install-title>Get started in one step.</h2>
             <p class="section-lede" data-install-description>Use the official installer to detect your Mac, download the latest stable release, and verify its SHA-256 checksum before installation.</p>
           </div>
           <div class="install-command" data-install-command>
-            <div class="install-command-top"><span>Terminal · macOS 10.13 or later</span><button class="btn btn-secondary btn-small" type="button" data-copy-install>Copy command</button></div>
+            <div class="install-command-top"><span data-install-shell>Terminal · macOS 10.13 or later</span><button class="btn btn-secondary btn-small" type="button" data-copy-install>Copy command</button></div>
             <pre><code data-install-code>(d=$(mktemp -d) &amp;&amp; trap 'rm -rf "$d"' EXIT &amp;&amp; curl -fsSL https://minomeet.in/install.sh -o "$d/install.sh" &amp;&amp; bash "$d/install.sh")</code></pre>
             <p class="install-command-status" data-copy-status role="status" aria-live="polite">Downloads the installer script over HTTPS, then checks the official stable release and checksum.</p>
           </div>
-          <div class="install-cta-actions"><a class="btn btn-primary" data-install-download href="download/">Choose a download</a><a class="text-link" href="security/">Review security and release evidence <span aria-hidden="true">→</span></a></div>
+          <div class="install-cta-actions"><a class="btn btn-primary" data-install-download href="download/">Choose a download</a><a class="text-link" data-installer-source href="/install.sh">Inspect the macOS installer source</a><a class="text-link" href="security/">Review security and release evidence <span aria-hidden="true">→</span></a></div>
         </div>
       </div>
     </section>
