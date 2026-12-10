@@ -13,7 +13,9 @@
     "typecheck": "node scripts/typecheck.mjs",
     "metrics": "node scripts/update-security-metrics.mjs",
     "test:metrics": "node scripts/test-security-metrics.mjs",
+    "test:install-cta": "node scripts/test-install-cta.mjs",
     "test:installer": "bash scripts/test-installer.sh",
-    "test": "npm run test:metrics && npm run test:installer"
+    "test:linux-installer": "bash scripts/test-installer-linux.sh",
+    "test": "npm run test:metrics && npm run test:install-cta && npm run test:installer && npm run test:linux-installer"
   }
 }

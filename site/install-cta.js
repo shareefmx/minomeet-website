@@ -7,46 +7,84 @@
     if (/linux|x11/i.test(value)) return 'linux';
     return 'unknown';
   })();
-  const command = '(d=$(mktemp -d) && trap \'rm -rf "$d"\' EXIT && curl -fsSL https://minomeet.in/install.sh -o "$d/install.sh" && bash "$d/install.sh")';
+  const installers = {
+    macos: {
+      command: '(d=$(mktemp -d) && trap \'rm -rf "$d"\' EXIT && curl -fsSL https://minomeet.in/install.sh -o "$d/install.sh" && bash "$d/install.sh")',
+      shell: 'Terminal · macOS 10.13 or later',
+      label: 'macOS · verified installer',
+      title: 'Install Minomeet on your Mac.',
+      description: 'The official installer detects Apple Silicon, Intel, or Rosetta; fetches the latest stable release; and checks its SHA-256 checksum before installation.',
+      endpoint: '/install.sh',
+      source: 'Inspect the macOS installer source',
+      status: 'Downloads the installer script over HTTPS, then checks the official stable release and checksum.'
+    },
+    linux: {
+      command: '(d=$(mktemp -d) && trap \'rm -rf "$d"\' EXIT && curl -fsSL https://minomeet.in/install-linux.sh -o "$d/install-linux.sh" && bash "$d/install-linux.sh")',
+      shell: 'Terminal · Linux x86_64',
+      label: 'Linux · x86_64 AppImage',
+      title: 'Install Minomeet on Linux.',
+      description: 'The installer verifies the latest stable x86_64 AppImage and installs it per-user under ~/.local without sudo. Debian and Ubuntu users can select the optional DEB format.',
+      endpoint: '/install-linux.sh',
+      source: 'Inspect the Linux installer source',
+      status: 'Downloads the installer script over HTTPS, then checks the official stable release and checksum.'
+    },
+    windows: {
+      command: "& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing -Uri 'https://minomeet.in/install.ps1').Content))",
+      shell: 'PowerShell · Windows x64',
+      label: 'Windows · verified MSI',
+      title: 'Install Minomeet on Windows.',
+      description: 'The PowerShell installer checks the latest stable x64 MSI against its SHA-256 manifest, then uses the standard Windows Installer and UAC flow. SmartScreen remains enabled.',
+      endpoint: '/install.ps1',
+      source: 'Inspect the Windows installer source',
+      status: 'Fetches the PowerShell installer over HTTPS, then checks the official stable release and checksum.'
+    }
+  };
+  const selected = installers[platform];
 
   for (const root of document.querySelectorAll('[data-quick-install]')) {
     const platformLabel = root.querySelector('[data-install-platform]');
+    const title = root.querySelector('[data-install-title]');
     const description = root.querySelector('[data-install-description]');
     const commandPanel = root.querySelector('[data-install-command]');
     const commandCode = root.querySelector('[data-install-code]');
+    const shellLabel = root.querySelector('[data-install-shell]');
     const copyStatus = root.querySelector('[data-copy-status]');
     const primary = document.querySelector('[data-install-primary]');
     const download = root.querySelector('[data-install-download]');
-    if (platform === 'macos') {
-      if (platformLabel) platformLabel.textContent = 'macOS · verified installer';
-      if (description) description.textContent = 'The official installer detects Apple Silicon, Intel, or Rosetta; fetches the latest stable release; and checks its SHA-256 checksum before installation.';
-      if (commandCode) commandCode.textContent = command;
-      if (primary) { primary.textContent = 'Install for macOS'; primary.href = '#quick-install'; }
-      if (download) download.textContent = 'Manual macOS downloads';
+    const source = root.querySelector('[data-installer-source]');
+
+    if (selected) {
+      if (platformLabel) platformLabel.textContent = selected.label;
+      if (title) title.textContent = selected.title;
+      if (description) description.textContent = selected.description;
+      if (commandCode) commandCode.textContent = selected.command;
+      if (shellLabel) shellLabel.textContent = selected.shell;
+      if (copyStatus) copyStatus.textContent = selected.status;
+      if (primary) { primary.textContent = `Install for ${platform === 'macos' ? 'macOS' : platform === 'windows' ? 'Windows' : 'Linux'}`; primary.href = '#quick-install'; }
+      if (download) download.textContent = `${platform === 'macos' ? 'macOS' : platform === 'windows' ? 'Windows' : 'Linux'} downloads`;
+      if (source) { source.href = selected.endpoint; source.textContent = selected.source; }
     } else {
       if (commandPanel) commandPanel.hidden = true;
-      if (platformLabel) platformLabel.textContent = platform === 'windows' ? 'Windows downloads' : platform === 'linux' ? 'Linux downloads' : 'Choose your platform';
-      if (description) description.textContent = platform === 'windows'
-        ? 'Use the official Windows installer from the latest stable GitHub release. Review the SmartScreen note and verify the release checksum before opening it.'
-        : platform === 'linux'
-          ? 'Choose the DEB package or AppImage from the latest stable GitHub release. Verify the published SHA-256 checksum before opening it.'
-          : 'Choose the official installer for your platform from the latest stable GitHub release, and verify its SHA-256 checksum before opening it.';
+      if (platformLabel) platformLabel.textContent = 'Choose your platform';
+      if (description) description.textContent = 'Choose the official macOS, Windows, or Linux installer from the latest stable GitHub release, and verify its SHA-256 checksum before opening it.';
       if (primary) { primary.textContent = 'Choose a download'; primary.href = 'download/'; }
-      if (download) download.textContent = platform === 'windows' ? 'Windows downloads' : platform === 'linux' ? 'Linux downloads' : 'All platform downloads';
+      if (download) download.textContent = 'All platform downloads';
+      if (source) { source.hidden = true; }
     }
+
     const button = root.querySelector('[data-copy-install]');
-    if (button && commandCode) {
+    if (button && commandCode && selected) {
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(commandCode.textContent);
-          if (copyStatus) copyStatus.textContent = 'Command copied. Review it before running in Terminal.';
+          if (copyStatus) copyStatus.textContent = 'Command copied. Review it before running in your shell.';
         } catch {
           const selection = window.getSelection();
           const range = document.createRange();
           range.selectNodeContents(commandCode);
           selection.removeAllRanges();
           selection.addRange(range);
-          if (copyStatus) copyStatus.textContent = 'Select and copy the highlighted command, then paste it into Terminal.';
+          if (copyStatus) copyStatus.textContent = 'Select and copy the highlighted command, then paste it into your shell.';
         }
       });
     }
