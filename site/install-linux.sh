@@ -27,6 +27,7 @@ APPIMAGE_STAGE_PATH=""
 APPIMAGE_BACKUP_PATH=""
 APPIMAGE_ROLLBACK_TARGET=""
 APPIMAGE_LINK_STAGE_PATH=""
+APPIMAGE_DESKTOP_STAGE_PATH=""
 
 say() { printf '  %s\n' "$*"; }
 progress() { printf '\n  [%s] %s\n' "$1" "$2"; }
@@ -217,21 +218,28 @@ verify_package() {
 install_appimage() {
   local root="$HOME/.local/opt/minomeet" releases="$HOME/.local/opt/minomeet/releases"
   local bin="$HOME/.local/bin" launcher="$HOME/.local/bin/minomeet"
+  local applications="$HOME/.local/share/applications" desktop="$HOME/.local/share/applications/minomeet.desktop"
   local version_dir="$HOME/.local/opt/minomeet/releases/$RELEASE_TAG"
   local target="$HOME/.local/opt/minomeet/releases/$RELEASE_TAG/Minomeet.AppImage"
   local stage="$HOME/.local/opt/minomeet/releases/$RELEASE_TAG/.Minomeet.AppImage.stage.$$"
   local backup="$HOME/.local/opt/minomeet/releases/$RELEASE_TAG/.Minomeet.AppImage.backup.$$"
   local link_stage="$HOME/.local/bin/.minomeet-link.$$" current_hash
+  local desktop_stage="$HOME/.local/share/applications/.minomeet.desktop.$$" desktop_exec
   APPIMAGE_STAGE_PATH="$stage"
   APPIMAGE_BACKUP_PATH="$backup"
   APPIMAGE_ROLLBACK_TARGET="$target"
   APPIMAGE_LINK_STAGE_PATH="$link_stage"
-  mkdir -p "$releases" "$bin" || fail "Could not create per-user install directories under ~/.local."
-  [ ! -L "$root" ] && [ ! -L "$releases" ] || fail "A Minomeet application directory is a symbolic link. Review it manually before continuing."
+  APPIMAGE_DESKTOP_STAGE_PATH="$desktop_stage"
+  mkdir -p "$releases" "$bin" "$applications" || fail "Could not create per-user install directories under ~/.local."
+  [ ! -L "$root" ] && [ ! -L "$releases" ] && [ ! -L "$applications" ] || fail "A Minomeet application directory is a symbolic link. Review it manually before continuing."
+  if [ -L "$desktop" ] || { [ -e "$desktop" ] && ! grep -Fq 'X-MINOMEET-Managed=site-installer' "$desktop"; }; then
+    fail "The desktop entry $desktop already exists and is not managed by this installer. Review it manually before continuing."
+  fi
   if [ -L "$launcher" ]; then
-    local existing_target
-    existing_target="$(readlink -f "$launcher")" || fail "The existing Minomeet launcher cannot be resolved safely."
-    [[ "$existing_target" == "$root/releases/"* ]] || fail "The existing Minomeet launcher points outside its managed install directory. Review it manually."
+    local existing_target managed_root
+    existing_target="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$launcher")" || fail "The existing Minomeet launcher cannot be resolved safely."
+    managed_root="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$root")" || fail "Could not resolve the per-user Minomeet install path."
+    [[ "$existing_target" == "$managed_root/releases/"* ]] || fail "The existing Minomeet launcher points outside its managed install directory. Review it manually."
     [ -e "$launcher" ] || fail "The existing Minomeet launcher is broken. Review it manually before installing."
   elif [ -e "$launcher" ]; then
     fail "The launcher path $launcher already exists and is not a managed symlink. Move it yourself before installing."
@@ -268,11 +276,30 @@ install_appimage() {
     [ ! -e "$backup" ] || rm -f "$backup"
   fi
   ln -s "$target" "$link_stage" || fail "Could not stage the per-user launcher."
-  mv -Tf "$link_stage" "$launcher" || fail "Could not update the per-user launcher. The verified AppImage remains at $target."
+  python3 - "$link_stage" "$launcher" <<'PY' || fail "Could not update the per-user launcher. The verified AppImage remains at $target."
+import os, sys
+os.replace(sys.argv[1], sys.argv[2])
+PY
+  desktop_exec="${launcher//\\/\\\\}"
+  desktop_exec="${desktop_exec//\"/\\\"}"
+  cat > "$desktop_stage" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=Minomeet AI
+Comment=Privacy-first local meeting assistant
+Exec="$desktop_exec" %U
+Icon=applications-multimedia
+Terminal=false
+Categories=AudioVideo;Office;Productivity;
+X-MINOMEET-Managed=site-installer
+DESKTOP
+  chmod 0644 "$desktop_stage" || fail "Could not set safe permissions on the desktop entry."
+  mv -f "$desktop_stage" "$desktop" || fail "Could not install the per-user desktop entry at $desktop."
   APPIMAGE_STAGE_PATH=""
   APPIMAGE_BACKUP_PATH=""
   APPIMAGE_ROLLBACK_TARGET=""
   APPIMAGE_LINK_STAGE_PATH=""
+  APPIMAGE_DESKTOP_STAGE_PATH=""
   [ -z "${backup:-}" ] || rm -rf "$backup"
   say "Installed Minomeet $APP_VERSION to $target. Run it with: $launcher"
   case ":$PATH:" in *":$bin:"*) ;; *) say "Add $bin to PATH to run 'minomeet' from a terminal." ;; esac
@@ -298,6 +325,7 @@ cleanup() {
   fi
   [ -z "$APPIMAGE_STAGE_PATH" ] || [ ! -e "$APPIMAGE_STAGE_PATH" ] || rm -f "$APPIMAGE_STAGE_PATH"
   [ -z "$APPIMAGE_LINK_STAGE_PATH" ] || [ ! -e "$APPIMAGE_LINK_STAGE_PATH" ] || rm -f "$APPIMAGE_LINK_STAGE_PATH"
+  [ -z "$APPIMAGE_DESKTOP_STAGE_PATH" ] || [ ! -e "$APPIMAGE_DESKTOP_STAGE_PATH" ] || rm -f "$APPIMAGE_DESKTOP_STAGE_PATH"
   [ -z "$TEMP_ROOT" ] || [ ! -d "$TEMP_ROOT" ] || rm -rf "$TEMP_ROOT"
   exit "$exit_code"
 }
@@ -330,7 +358,7 @@ main() {
   system_name="$(uname -s)"; architecture="$(uname -m)"
   [ "$system_name" = "Linux" ] || fail "This installer supports Linux only. Choose a platform at $INSTALL_GUIDE_URL."
   [ "$architecture" = "x86_64" ] || fail "This release installer supports x86_64 Linux only; detected $architecture. See $INSTALL_GUIDE_URL."
-  for tool in curl python3 sha256sum awk uname file mktemp; do command -v "$tool" >/dev/null 2>&1 || fail "Required utility '$tool' is missing."; done
+  for tool in curl python3 sha256sum awk uname file mktemp grep install ln mv; do command -v "$tool" >/dev/null 2>&1 || fail "Required utility '$tool' is missing."; done
   [ "$FORMAT" != "deb" ] || command -v dpkg-deb >/dev/null 2>&1 || fail "dpkg-deb is required for --format deb."
   [ "$FORMAT" != "deb" ] || [ "$mode" = "check" ] || command -v sudo >/dev/null 2>&1 || fail "sudo is required only for the optional --format deb installation."
   TEMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/minomeet-linux-install.XXXXXX")" || fail "Could not create a private temporary directory."

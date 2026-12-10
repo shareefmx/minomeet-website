@@ -120,12 +120,27 @@ function Invoke-TrustedDownload {
                 }
                 $inputStream = $response.GetResponseStream()
                 $outputStream = [IO.File]::Open($Destination, [IO.FileMode]::Create, [IO.FileAccess]::Write, [IO.FileShare]::None)
-                $inputStream.CopyTo($outputStream)
+                $buffer = New-Object byte[] 65536
+                $downloadedBytes = 0L
+                $lastPercent = -5
+                $totalBytes = if ($ExpectedSize -gt 0) { $ExpectedSize } else { [long]$response.ContentLength }
+                while (($readBytes = $inputStream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+                    $outputStream.Write($buffer, 0, $readBytes)
+                    $downloadedBytes += $readBytes
+                    if ($totalBytes -gt 0) {
+                        $percent = [math]::Min(100, [int][math]::Floor(100 * $downloadedBytes / $totalBytes))
+                        if ($percent -ge ($lastPercent + 5)) {
+                            Write-Progress -Activity 'Downloading Minomeet release file' -Status "$percent% complete" -PercentComplete $percent
+                            $lastPercent = $percent
+                        }
+                    }
+                }
                 $outputStream.Flush()
                 $outputStream.Close()
                 $outputStream = $null
                 $inputStream.Close()
                 $inputStream = $null
+                Write-Progress -Activity 'Downloading Minomeet release file' -Completed
                 $downloadedSize = (Get-Item -LiteralPath $Destination).Length
                 if ($downloadedSize -le 0 -or ($ExpectedSize -gt 0 -and $downloadedSize -ne $ExpectedSize)) {
                     throw 'The downloaded file size did not match the release metadata.'

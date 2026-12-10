@@ -17,6 +17,7 @@ pass() { passed=$((passed + 1)); printf 'PASS %s\n' "$1"; }
 fail_test() { failed=$((failed + 1)); printf 'FAIL %s\n' "$1"; }
 assert_success() { local name="$1"; shift; if "$@"; then pass "$name"; else fail_test "$name"; fi; }
 assert_failure() { local name="$1"; shift; if "$@"; then fail_test "$name"; else pass "$name"; fi; }
+confirm() { [ "$TEST_CONFIRM" = "yes" ]; }
 
 test_manifest_checksum() { [ "$(read_manifest_checksum "$temp_root/good.txt" "Minomeet_0.1.30_amd64.AppImage")" = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" ]; }
 test_normalize_version() { [ "$(normalize_release_version "0.1.30")" = "v0.1.30" ] && [ "$(normalize_release_version "v0.1.30")" = "v0.1.30" ]; }
@@ -27,7 +28,7 @@ test_prerelease() { parse_release_metadata "$temp_root/prerelease.json" appimage
 test_wrong_url() { parse_release_metadata "$temp_root/wrong-url.json" appimage "" >/dev/null 2>&1; }
 test_wrong_architecture() { parse_release_metadata "$temp_root/wrong-arch.json" appimage "" >/dev/null 2>&1; }
 test_install_appimage() {
-  HOME="$temp_root/home"
+  HOME="$temp_root/home with spaces"
   TEMP_ROOT="$temp_root/package"
   mkdir -p "$HOME/.local/share/ai.minomeet.desktop" "$TEMP_ROOT"
   printf 'meeting data stays\n' > "$HOME/.local/share/ai.minomeet.desktop/meeting_minutes.sqlite"
@@ -40,8 +41,17 @@ test_install_appimage() {
   # shellcheck disable=SC2329 # install_appimage resolves mv dynamically.
   mv() { if [ "$1" = "-Tf" ]; then shift; command mv -f "$@"; else command mv "$@"; fi; }
   install_appimage >/dev/null
+  grep -Fq "Exec=\"$HOME/.local/bin/minomeet\" %U" "$HOME/.local/share/applications/minomeet.desktop" || return 1
+  install_appimage >/dev/null
+  printf 'changed local file\n' > "$HOME/.local/opt/minomeet/releases/v0.1.30/Minomeet.AppImage"
+  local changed_hash
+  changed_hash="$(sha256sum "$HOME/.local/opt/minomeet/releases/v0.1.30/Minomeet.AppImage" | awk '{print $1}')"
+  if (TEST_CONFIRM=no; install_appimage >/dev/null 2>&1); then return 1; fi
+  [ "$(sha256sum "$HOME/.local/opt/minomeet/releases/v0.1.30/Minomeet.AppImage" | awk '{print $1}')" = "$changed_hash" ] || return 1
+  TEST_CONFIRM=yes
+  install_appimage >/dev/null
   unset -f mv
-  [ -L "$HOME/.local/bin/minomeet" ] && [ "$(readlink "$HOME/.local/bin/minomeet")" = "$HOME/.local/opt/minomeet/releases/v0.1.30/Minomeet.AppImage" ] && [ "$(cat "$HOME/.local/share/ai.minomeet.desktop/meeting_minutes.sqlite")" = "meeting data stays" ]
+  [ -L "$HOME/.local/bin/minomeet" ] && [ "$(readlink "$HOME/.local/bin/minomeet")" = "$HOME/.local/opt/minomeet/releases/v0.1.30/Minomeet.AppImage" ] && [ -f "$HOME/.local/share/applications/minomeet.desktop" ] && grep -Fq 'Exec="' "$HOME/.local/share/applications/minomeet.desktop" && [ "$(cat "$HOME/.local/share/ai.minomeet.desktop/meeting_minutes.sqlite")" = "meeting data stays" ]
 }
 test_rejects_non_linux_host() {
   mkdir -p "$temp_root/mock-bin"
