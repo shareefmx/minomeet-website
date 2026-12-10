@@ -58,7 +58,7 @@
         <img src="assets/logo-64.png" width="30" height="30" alt="">
         <span>Minomeet AI</span>
       </a>
-      <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="privacy/">Privacy</a><a href="compare/">Compare</a><a href="about/">About</a><a href="contact/">Contact</a></nav>
+      <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="privacy/">Privacy</a><a href="security/">Security</a><a href="compare/">Compare</a><a href="about/">About</a><a href="contact/">Contact</a></nav>
       <div class="top-actions"><a class="btn btn-secondary btn-small top-github" href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary btn-small top-download" href="download/">Download</a>
         <button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true"></span></button>
         <button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false"><span class="menu-lines" aria-hidden="true"></span></button>
@@ -78,7 +78,7 @@
           <p class="hero-subline">Record it. Transcribe it. <span class="gradient-text">Ship the follow-up.</span></p>
           <p class="hero-lede">Bring live calls or audio and video files straight into Minomeet. Turn raw talk into grounded Minutes of Meeting in seconds—right on your device.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#download">Download Minomeet AI</a>
+            <a class="btn btn-primary" data-install-primary href="#quick-install">Install Minomeet</a>
             <a class="btn btn-secondary" href="#features">Explore features</a>
           </div>
           <ul class="hero-highlights" aria-label="Minomeet highlights">
@@ -173,6 +173,24 @@
             <span class="hero-logo-badge">On-device · Zero-bot</span>
             <span>Meetings in. Minutes out.</span>
           </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec install-cta-sec" id="quick-install" aria-labelledby="quick-install-title" data-quick-install>
+      <div class="wrap">
+        <div class="install-cta-panel">
+          <div class="install-cta-copy">
+            <p class="section-kicker" data-install-platform>macOS installer</p>
+            <h2 class="section-title" id="quick-install-title">Get started in one step.</h2>
+            <p class="section-lede" data-install-description>Use the official installer to detect your Mac, download the latest stable release, and verify its SHA-256 checksum before installation.</p>
+          </div>
+          <div class="install-command" data-install-command>
+            <div class="install-command-top"><span>Terminal · macOS 10.13 or later</span><button class="btn btn-secondary btn-small" type="button" data-copy-install>Copy command</button></div>
+            <pre><code data-install-code>(d=$(mktemp -d) &amp;&amp; trap 'rm -rf "$d"' EXIT &amp;&amp; curl -fsSL https://minomeet.in/install.sh -o "$d/install.sh" &amp;&amp; bash "$d/install.sh")</code></pre>
+            <p class="install-command-status" data-copy-status role="status" aria-live="polite">Downloads the installer script over HTTPS, then checks the official stable release and checksum.</p>
+          </div>
+          <div class="install-cta-actions"><a class="btn btn-primary" data-install-download href="download/">Choose a download</a><a class="text-link" href="security/">Review security and release evidence <span aria-hidden="true">→</span></a></div>
         </div>
       </div>
     </section>
@@ -677,6 +695,24 @@ Here is a summary of our key decisions:
       </div>
     </section>
 
+    <section class="sec trust-sec" id="trust" aria-labelledby="trust-title" data-security-summary>
+      <div class="wrap">
+        <div class="section-head trust-head">
+          <div><p class="section-kicker">Open-source evidence</p><h2 class="section-title" id="trust-title">Built in trust. Verified in the open.</h2></div>
+          <p class="section-lede">Live data from independent security, licensing, and coverage services. Each figure links to its source.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card"><span class="trust-label">OpenSSF Scorecard</span><strong data-security-metric="scorecard">7.1 / 10</strong><span data-security-status="scorecard">Source checked at build</span><a href="https://github.com/ossf/scorecard" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">OpenSSF Best Practices</span><strong data-security-metric="bestPractices">Gold</strong><span data-security-status="bestPractices">Source checked at build</span><a href="https://www.bestpractices.dev/projects/17654" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">Test coverage · overall</span><strong data-security-metric="coverage.overall">80.03%</strong><span data-security-status="coverage.overall">Codecov · main branch</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet" target="_blank" rel="noopener">View coverage <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">Test coverage · frontend</span><strong data-security-metric="coverage.frontend">91.29%</strong><span data-security-status="coverage.frontend">Codecov · frontend flag</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet/flags/frontend" target="_blank" rel="noopener">View frontend <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">Test coverage · backend</span><strong data-security-metric="coverage.backend">75.77%</strong><span data-security-status="coverage.backend">Codecov · backend flag</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet/flags/backend" target="_blank" rel="noopener">View backend <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">REUSE licensing</span><strong data-security-metric="reuse">983 / 983 files</strong><span data-security-status="reuse">Compliant with REUSE specification</span><a href="https://api.reuse.software/info/github.com/shareefmx/Minomeet" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a></article>
+        </div>
+        <p class="trust-updated" data-security-updated>Metrics are checked during the website build. <a href="security/">Read methodology, release evidence, and limitations.</a></p>
+      </div>
+    </section>
+
     <section class="sec showcase-sec" id="showcase" aria-label="Core Minomeet capabilities">
       <div class="wrap showcase-list">
         <!-- 1. Meeting Transcription -->
@@ -980,7 +1016,7 @@ Here is a summary of our key decisions:
           <p>Meetings in. Minutes out. A privacy-first desktop meeting assistant.</p>
         </div>
         <div class="foot-column"><h2>Explore</h2><ul><li><a href="#features">Features</a></li><li><a href="download/">Download</a></li><li><a href="changelog/">Changelog</a></li></ul></div>
-        <div class="foot-column"><h2>Information</h2><ul><li><a href="privacy/">Privacy</a></li><li><a href="terms/">Terms</a></li><li><a href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+        <div class="foot-column"><h2>Information</h2><ul><li><a href="privacy/">Privacy</a></li><li><a href="security/">Security and trust</a></li><li><a href="terms/">Terms</a></li><li><a href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a></li></ul></div>
         <div class="foot-column" id="contact"><h2>Contact</h2><ul><li><a href="mailto:info@minomeet.in">info@minomeet.in</a></li><li><a href="mailto:shareef@minomeet.in">shareef@minomeet.in</a></li></ul></div>
       </div>
       <div class="foot-bottom"><p>© 2026 Minomeet AI</p><p>No analytics or tracking scripts on this website.</p></div>
@@ -990,6 +1026,8 @@ Here is a summary of our key decisions:
   <script src="comparison-data.js" defer></script>
   <script src="animated-logo.js" defer></script>
   <script src="demo-preview.js" defer></script>
+  <script src="security.js" defer></script>
+  <script src="install-cta.js" defer></script>
   <script src="comparison.js" defer></script>
   <script src="main.js" defer></script>
 </body>

@@ -10,6 +10,10 @@
     "dev": "node scripts/serve.mjs",
     "lint": "node scripts/lint.mjs",
     "check": "node scripts/check.mjs",
-    "typecheck": "node scripts/typecheck.mjs"
+    "typecheck": "node scripts/typecheck.mjs",
+    "metrics": "node scripts/update-security-metrics.mjs",
+    "test:metrics": "node scripts/test-security-metrics.mjs",
+    "test:installer": "bash scripts/test-installer.sh",
+    "test": "npm run test:metrics && npm run test:installer"
   }
 }

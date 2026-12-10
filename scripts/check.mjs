@@ -52,6 +52,7 @@ test(htmlByPath.has('404.html'), '404 page exists');
 test(htmlByPath.has('download/index.html'), 'download page exists');
 test(htmlByPath.has('changelog/index.html'), 'changelog page exists');
 test(htmlByPath.has('privacy/index.html'), 'privacy page exists');
+test(htmlByPath.has('security/index.html'), 'security and trust page exists');
 test(htmlByPath.has('terms/index.html'), 'terms page exists');
 
 for (const filename of files.filter((file) => textExtensions.has(extname(file)))) {
@@ -112,6 +113,33 @@ test(manifest.name === 'Minomeet AI', 'web manifest names the product');
 for (const icon of manifest.icons || []) test(await exists(join(site, icon.src)), 'manifest icon exists: ' + icon.src);
 test((await readFile(join(site, 'robots.txt'), 'utf8')).includes('Sitemap: https://minomeet.in/sitemap.xml'), 'robots file points to the sitemap');
 test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://minomeet.in/privacy/'), 'sitemap lists the privacy page');
+test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://minomeet.in/security/'), 'sitemap lists the security and trust page');
+
+const installerPath = join(site, 'install.sh');
+test(await exists(installerPath), 'official macOS installer script exists at /install.sh');
+const installer = await readFile(installerPath, 'utf8');
+test(/^#![^\n]*\bbash(?:\s|$)/.test(installer), 'installer has a Bash shebang');
+test(/--dry-run/.test(installer) && /--check/.test(installer) && /--help/.test(installer), 'installer exposes safe check, dry-run, and help options');
+test(!/\bsudo\b/.test(installer), 'installer does not request administrator privileges');
+test(!/xattr\s+-[dr]/i.test(installer), 'installer does not remove macOS quarantine attributes');
+
+const metricsPath = join(site, 'security-metrics.json');
+test(await exists(metricsPath), 'build-time security metrics snapshot exists');
+const metrics = JSON.parse(await readFile(metricsPath, 'utf8'));
+test(metrics.schemaVersion === 1 && metrics.repository === 'shareefmx/Minomeet', 'security metrics snapshot identifies its schema and repository');
+test(Number.isFinite(metrics.metrics?.scorecard?.value), 'security metrics include the latest OpenSSF Scorecard value');
+test(Number.isFinite(metrics.metrics?.coverage?.overall?.value), 'security metrics include Codecov overall coverage');
+test(Array.isArray(metrics.metrics?.workflows) && metrics.metrics.workflows.length >= 5, 'security metrics include recent main-branch workflow results');
+test((metrics.metrics?.latestRelease?.assets || []).every((asset) => asset.url.startsWith('https://github.com/shareefmx/Minomeet/releases/download/')), 'release inventory contains only official GitHub release assets');
+test(metrics.metrics?.latestRelease?.url?.startsWith('https://github.com/shareefmx/Minomeet/releases'), 'latest release page link points to the official repository');
+const evidenceFromAssets = (metrics.metrics?.latestRelease?.assets || []).map((asset) => asset.name);
+test(metrics.metrics.latestRelease.evidence.sha256Manifest === evidenceFromAssets.includes('SHA256SUMS.txt'), 'release checksum status matches attached assets');
+
+const userFacingHtml = htmlFiles.map((file) => readFile(file, 'utf8'));
+const htmlContent = (await Promise.all(userFacingHtml)).join('\n');
+test(!/xattr\s+-[dr]\s+com\.apple\.quarantine/i.test(htmlContent), 'website does not recommend removing macOS quarantine');
+test(/https:\/\/minomeet\.in\/install\.sh/.test(htmlContent), 'homepage and download page advertise the official macOS installer endpoint');
+test(/Do not disable SmartScreen/i.test(htmlContent), 'Windows download instructions preserve SmartScreen');
 
 const image = await readFile(join(site, 'assets/og-image.png'));
 const imageWidth = image.readUInt32BE(16);

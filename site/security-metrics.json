@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "repository": "shareefmx/Minomeet",
+  "generatedAt": "2026-12-10T08:42:27.023Z",
+  "metrics": {
+    "scorecard": {
+      "value": 7.1,
+      "max": 10,
+      "status": "current",
+      "checkedAt": "2026-12-10T08:42:27.023Z",
+      "lastSuccessfulCheck": "2026-12-10T08:42:27.023Z",
+      "sourceUpdatedAt": "2026-12-10T06:41:38Z",
+      "url": "https://github.com/ossf/scorecard"
+    },
+    "bestPractices": {
+      "value": "Gold",
+      "status": "current",
+      "checkedAt": "2026-12-10T08:42:27.023Z",
+      "lastSuccessfulCheck": "2026-12-10T08:42:27.023Z",
+      "sourceUpdatedAt": "2026-12-08T01:33:53.995Z",
+      "url": "https://www.bestpractices.dev/projects/17654"
+    },
+    "coverage": {
+      "overall": {
+        "value": 80.03,
+        "lines": 75123,
+        "coveredLines": 60126,
+        "files": 241,
+        "status": "current",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "lastSuccessfulCheck": "2026-12-10T08:42:27.023Z",
+        "url": "https://app.codecov.io/gh/shareefmx/Minomeet"
+      },
+      "frontend": {
+        "value": 91.29,
+        "lines": 20640,
+        "coveredLines": 18844,
+        "files": 111,
+        "status": "current",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "lastSuccessfulCheck": "2026-12-10T08:42:27.023Z",
+        "url": "https://app.codecov.io/gh/shareefmx/Minomeet/flags/frontend"
+      },
+      "backend": {
+        "value": 75.77,
+        "lines": 54483,
+        "coveredLines": 41282,
+        "files": 130,
+        "status": "current",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "lastSuccessfulCheck": "2026-12-10T08:42:27.023Z",
+        "url": "https://app.codecov.io/gh/shareefmx/Minomeet/flags/backend"
+      }
+    },
+    "reuse": {
+      "value": true,
+      "filesWithCopyright": 983,
+      "totalFiles": 983,
+      "filesWithLicense": 983,
+      "reuseSpec": "3.3",
+      "status": "current",
+      "checkedAt": "2026-12-10T08:42:27.023Z",
+      "lastSuccessfulCheck": "2026-12-10T08:42:27.023Z",
+      "url": "https://api.reuse.software/info/github.com/shareefmx/Minomeet"
+    },
+    "workflows": [
+      {
+        "id": "build",
+        "label": "Build and test",
+        "status": "current",
+        "conclusion": "success",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "sourceUpdatedAt": "2026-12-10T07:13:28Z",
+        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384552"
+      },
+      {
+        "id": "codeql",
+        "label": "CodeQL static analysis",
+        "status": "current",
+        "conclusion": "success",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "sourceUpdatedAt": "2026-12-10T06:52:03Z",
+        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384388"
+      },
+      {
+        "id": "security",
+        "label": "Security scanning",
+        "status": "current",
+        "conclusion": "success",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "sourceUpdatedAt": "2026-12-10T06:44:30Z",
+        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384346"
+      },
+      {
+        "id": "fuzz",
+        "label": "Dynamic fuzz testing",
+        "status": "current",
+        "conclusion": "success",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "sourceUpdatedAt": "2026-12-10T06:58:55Z",
+        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384497"
+      },
+      {
+        "id": "reuse",
+        "label": "REUSE and SPDX licensing",
+        "status": "current",
+        "conclusion": "success",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "sourceUpdatedAt": "2026-12-10T06:41:43Z",
+        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384448"
+      },
+      {
+        "id": "scorecard",
+        "label": "OpenSSF Scorecard workflow",
+        "status": "current",
+        "conclusion": "success",
+        "checkedAt": "2026-12-10T08:42:27.023Z",
+        "sourceUpdatedAt": "2026-12-10T06:42:04Z",
+        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384438"
+      }
+    ],
+    "latestRelease": {
+      "status": "current",
+      "version": "v0.1.30",
+      "publishedAt": "2026-12-03T18:10:51Z",
+      "checkedAt": "2026-12-10T08:42:27.023Z",
+      "url": "https://github.com/shareefmx/Minomeet/releases/tag/v0.1.30",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 4940,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/latest.json"
+        },
+        {
+          "name": "Minomeet_0.1.30_aarch64.app.tar.gz",
+          "size": 34277823,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_aarch64.app.tar.gz"
+        },
+        {
+          "name": "Minomeet_0.1.30_aarch64.app.tar.gz.sig",
+          "size": 408,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_aarch64.app.tar.gz.sig"
+        },
+        {
+          "name": "Minomeet_0.1.30_aarch64.dmg",
+          "size": 34131143,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_aarch64.dmg"
+        },
+        {
+          "name": "Minomeet_0.1.30_amd64.AppImage",
+          "size": 169499128,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_amd64.AppImage"
+        },
+        {
+          "name": "Minomeet_0.1.30_amd64.AppImage.sig",
+          "size": 420,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_amd64.AppImage.sig"
+        },
+        {
+          "name": "Minomeet_0.1.30_amd64.deb",
+          "size": 100353594,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_amd64.deb"
+        },
+        {
+          "name": "Minomeet_0.1.30_amd64.deb.sig",
+          "size": 416,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_amd64.deb.sig"
+        },
+        {
+          "name": "Minomeet_0.1.30_x64-setup.exe",
+          "size": 56852257,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_x64-setup.exe"
+        },
+        {
+          "name": "Minomeet_0.1.30_x64-setup.exe.sig",
+          "size": 420,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_x64-setup.exe.sig"
+        },
+        {
+          "name": "Minomeet_0.1.30_x64.app.tar.gz",
+          "size": 37597082,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_x64.app.tar.gz"
+        },
+        {
+          "name": "Minomeet_0.1.30_x64.app.tar.gz.sig",
+          "size": 408,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_x64.app.tar.gz.sig"
+        },
+        {
+          "name": "Minomeet_0.1.30_x64.dmg",
+          "size": 37864923,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_x64.dmg"
+        },
+        {
+          "name": "Minomeet_0.1.30_x64_en-US.msi",
+          "size": 86114304,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_x64_en-US.msi"
+        },
+        {
+          "name": "Minomeet_0.1.30_x64_en-US.msi.sig",
+          "size": 420,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_x64_en-US.msi.sig"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 565,
+          "url": "https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/SHA256SUMS.txt"
+        }
+      ],
+      "evidence": {
+        "sha256Manifest": true,
+        "sigstoreManifestBundle": false,
+        "spdxSbom": false,
+        "cyclonedxSbom": false,
+        "provenanceBundle": false
+      }
+    }
+  }
+}
