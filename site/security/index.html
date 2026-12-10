@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fbfaf7"><meta name="robots" content="index,follow">
+  <title>Security and Trust · Minomeet AI</title>
+  <meta name="description" content="Review Minomeet's open-source security metrics, release verification evidence, vulnerability policy, build checks, and known signing limitations.">
+  <link rel="canonical" href="https://minomeet.in/security/">
+  <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" href="assets/logo-128.png" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Minomeet AI"><meta property="og:title" content="Security and Trust · Minomeet AI"><meta property="og:description" content="Open-source security metrics, release verification evidence, and known limitations."><meta property="og:url" content="https://minomeet.in/security/"><meta property="og:image" content="https://minomeet.in/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Minomeet AI security and trust">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Security and Trust · Minomeet AI"><meta name="twitter:description" content="Open-source security metrics, release verification evidence, and known limitations."><meta name="twitter:image" content="https://minomeet.in/assets/og-image.png">
+  <script src="boot.js"></script><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="field-bg" aria-hidden="true"></div><canvas class="field" aria-hidden="true"></canvas><a class="skip" href="security/#main">Skip to content</a>
+  <header class="top"><div class="wrap top-in">
+    <a class="wordmark" href="./" aria-label="Minomeet AI home"><img src="assets/logo-64.png" width="30" height="30" alt=""><span>Minomeet AI</span></a>
+    <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="privacy/">Privacy</a><a href="security/" aria-current="page">Security</a><a href="compare/">Compare</a><a href="about/">About</a><a href="contact/">Contact</a></nav>
+    <div class="top-actions"><a class="btn btn-secondary btn-small top-github" href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary btn-small top-download" href="download/">Download</a><button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true"></span></button><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false"><span class="menu-lines" aria-hidden="true"></span></button></div>
+  </div></header>
+  <main id="main" data-security-page>
+    <section class="page-hero"><div class="wrap page-hero-inner"><p class="section-kicker">Open-source security</p><h1 class="page-title">Security, with evidence.</h1><p class="page-lede">A current view of security checks, source code coverage, licensing, and the files attached to the latest stable release. Values are fetched during the site build and linked to their source.</p></div></section>
+    <section class="page-content security-content">
+      <div class="wrap">
+        <div class="security-intro"><div><h2>Independent project signals</h2><p>These measurements describe different parts of project hygiene. They are not a guarantee that the application is free of vulnerabilities.</p></div><a class="text-link" href="https://github.com/shareefmx/Minomeet/blob/main/SECURITY.md" target="_blank" rel="noopener">Read vulnerability reporting policy <span aria-hidden="true">↗</span></a></div>
+        <div class="trust-grid security-metric-grid">
+          <article class="trust-card"><span class="trust-label">OpenSSF Scorecard</span><strong data-security-metric="scorecard">7.1 / 10</strong><span data-security-status="scorecard">Loading source timestamp…</span><a href="https://scorecard.dev/viewer/?uri=github.com/shareefmx/Minomeet" target="_blank" rel="noopener">View repository score <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">OpenSSF Best Practices</span><strong data-security-metric="bestPractices">Gold</strong><span data-security-status="bestPractices">Loading source timestamp…</span><a href="https://www.bestpractices.dev/projects/17654" target="_blank" rel="noopener">Review project assessment <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">Codecov · overall</span><strong data-security-metric="coverage.overall">80.03%</strong><span data-security-status="coverage.overall">Loading source timestamp…</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet" target="_blank" rel="noopener">View coverage details <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">Codecov · frontend</span><strong data-security-metric="coverage.frontend">91.29%</strong><span data-security-status="coverage.frontend">Loading source timestamp…</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet/flags/frontend" target="_blank" rel="noopener">View frontend report <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">Codecov · backend</span><strong data-security-metric="coverage.backend">75.77%</strong><span data-security-status="coverage.backend">Loading source timestamp…</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet/flags/backend" target="_blank" rel="noopener">View backend report <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">REUSE licensing</span><strong data-security-metric="reuse">983 / 983 files</strong><span data-security-status="reuse">Loading source timestamp…</span><a href="https://api.reuse.software/info/github.com/shareefmx/Minomeet" target="_blank" rel="noopener">Open REUSE report <span aria-hidden="true">↗</span></a></article>
+        </div>
+        <p class="trust-updated" data-security-updated>Metrics are checked during the website build. <a href="https://github.com/shareefmx/Minomeet/actions/workflows/validate-site.yml" target="_blank" rel="noopener">Website validation workflow</a></p>
+
+        <section class="security-panel" aria-labelledby="workflow-title">
+          <div class="security-panel-head"><div><p class="section-kicker">Continuous verification</p><h2 id="workflow-title">Latest checks on main.</h2></div><a class="text-link" href="https://github.com/shareefmx/Minomeet/actions" target="_blank" rel="noopener">All GitHub Actions <span aria-hidden="true">↗</span></a></div>
+          <ul class="security-workflow-list" data-security-workflows><li><span>Loading checks…</span><span>—</span></li></ul>
+          <p class="security-note">Workflow results are the newest run recorded for <code>main</code> when the metrics snapshot was generated. Open a workflow to inspect its exact commit and logs.</p>
+        </section>
+
+        <section class="security-panel" aria-labelledby="release-evidence-title">
+          <div class="security-panel-head"><div><p class="section-kicker">Release verification</p><h2 id="release-evidence-title">What is in the current release?</h2></div><a class="text-link" data-release-page-link href="https://github.com/shareefmx/Minomeet/releases">Open release <span aria-hidden="true">↗</span></a></div>
+          <p>Latest stable: <strong data-latest-release>v0.1.30</strong> <span data-release-published>Loading release date…</span><span data-release-freshness></span></p>
+          <ul class="release-evidence-list">
+            <li><span>SHA-256 checksum manifest</span><strong data-release-asset="sha256Manifest">Checking…</strong></li>
+            <li><span>Sigstore signature bundle for checksum manifest</span><strong data-release-asset="sigstoreManifestBundle">Checking…</strong></li>
+            <li><span>SPDX software bill of materials</span><strong data-release-asset="spdxSbom">Checking…</strong></li>
+            <li><span>CycloneDX software bill of materials</span><strong data-release-asset="cyclonedxSbom">Checking…</strong></li>
+            <li><span>Build provenance bundle attached to release</span><strong data-release-asset="provenanceBundle">Checking…</strong></li>
+          </ul>
+          <p class="security-note">Evidence above is checked against assets actually attached to that release. The current installer validates the DMG SHA-256 manifest. A checksum confirms download integrity; it does not independently prove who built a file. See the full <a href="https://github.com/shareefmx/Minomeet/blob/main/docs/RELEASE_VERIFICATION.md" target="_blank" rel="noopener">release verification guide</a>.</p>
+          <h3>Attached release files</h3><ul class="security-asset-list" data-release-assets><li>Loading release assets…</li></ul>
+        </section>
+
+        <section class="security-panel" aria-labelledby="product-security-title">
+          <div class="security-panel-head"><div><p class="section-kicker">Product safeguards</p><h2 id="product-security-title">Security practices and limits.</h2></div></div>
+          <div class="security-practice-grid">
+            <article><h3>Local-first data</h3><p>Meeting recordings, transcripts, and notes are stored on the user’s device. On-device models handle speech transcription; connecting an external AI provider is optional.</p><a href="privacy/">Privacy details</a></article>
+            <article><h3>Dependency and code checks</h3><p>CI runs dependency, secret, static-analysis, licensing, and fuzz checks. Open the recorded run before relying on a status.</p><a href="https://github.com/shareefmx/Minomeet/actions" target="_blank" rel="noopener">Workflow history</a></article>
+            <article><h3>macOS signing</h3><p>Current macOS app bundles use an ad-hoc signature and are not notarized by Apple. The release is not Developer ID signed. Follow the supported Open Anyway process only after verifying the download.</p><a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple's Open Anyway instructions</a></article>
+            <article><h3>Windows signing</h3><p>Windows installers are not signed with an Authenticode publisher certificate. SmartScreen may warn. Verify the release source and checksum; do not disable SmartScreen.</p><a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation" target="_blank" rel="noopener">Microsoft SmartScreen information</a></article>
+            <article><h3>Installer behavior</h3><p>The macOS script downloads only the latest stable release from GitHub, checks the architecture-specific DMG against SHA-256SUMS.txt, verifies the app bundle, asks before replacement, and installs without sudo.</p><a href="/install.sh">Inspect the installer source</a></article>
+            <article><h3>Report a vulnerability</h3><p>Please avoid filing exploitable details in public issues. Use the private reporting route in the repository security policy.</p><a href="https://github.com/shareefmx/Minomeet/security/advisories/new" target="_blank" rel="noopener">Report privately on GitHub <span aria-hidden="true">↗</span></a></article>
+          </div>
+        </section>
+
+        <div class="page-links"><a class="text-link" href="download/">Download Minomeet <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">Browse source on GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap"><div class="foot-grid">
+    <div class="foot-brand"><a class="wordmark" href="./"><img src="assets/logo-64.png" width="30" height="30" alt=""><span>Minomeet AI</span></a><p>Meetings in. Minutes out. A privacy-first desktop meeting assistant.</p></div>
+    <div class="foot-column"><h2>Explore</h2><ul><li><a href="/#features">Features</a></li><li><a href="download/">Download</a></li><li><a href="changelog/">Changelog</a></li></ul></div>
+    <div class="foot-column"><h2>Information</h2><ul><li><a href="privacy/">Privacy</a></li><li><a href="security/">Security and trust</a></li><li><a href="terms/">Terms</a></li><li><a href="https://github.com/shareefmx/Minomeet" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+    <div class="foot-column"><h2>Contact</h2><ul><li><a href="mailto:info@minomeet.in">info@minomeet.in</a></li><li><a href="mailto:shareef@minomeet.in">shareef@minomeet.in</a></li></ul></div>
+  </div><div class="foot-bottom"><p>© 2026 Minomeet AI</p><p>No analytics or tracking scripts on this website.</p></div></div></footer>
+  <script src="site-config.js" defer></script><script src="security.js" defer></script><script src="main.js" defer></script>
+</body>
+</html>
