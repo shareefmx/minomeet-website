@@ -53,6 +53,11 @@ function Normalize-ReleaseVersion {
     return "v$Value"
 }
 
+function Test-BearerToken {
+    param([Parameter(Mandatory = $true)][string]$Value)
+    return $Value -cmatch '^[A-Za-z0-9._~+/-]+=*$'
+}
+
 function Assert-TrustedUrl {
     param([Parameter(Mandatory = $true)][string]$Url, [Parameter(Mandatory = $true)][string[]]$AllowedHosts)
     $uri = $null
@@ -225,7 +230,7 @@ function Invoke-MinomeetInstaller {
     $apiHeaders = @{ Accept = 'application/vnd.github+json' }
     $apiToken = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } elseif ($env:GH_TOKEN) { $env:GH_TOKEN } else { $null }
     if ($apiToken) {
-        if ($apiToken -notmatch '^[A-Za-z0-9_-]+$') { throw 'The optional GitHub API token has unsupported characters. Remove it from the environment and retry.' }
+        if (-not (Test-BearerToken -Value $apiToken)) { throw 'The optional GitHub API token has unsupported characters. Remove it from the environment and retry.' }
         $apiHeaders.Authorization = "Bearer $apiToken"
     }
     try {

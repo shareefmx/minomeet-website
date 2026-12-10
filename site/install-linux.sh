@@ -65,6 +65,7 @@ USAGE
 }
 
 valid_release_version() { [[ "$1" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; }
+valid_bearer_token() { [[ "$1" =~ ^[A-Za-z0-9._~+/-]+=*$ ]]; }
 normalize_release_version() {
   local version="$1"
   valid_release_version "$version" || return 1
@@ -149,7 +150,7 @@ fetch_release() {
   : > "$GITHUB_API_CONFIG" || fail "Could not create private GitHub API request configuration."
   chmod 600 "$GITHUB_API_CONFIG"
   if [ -n "$api_token" ]; then
-    [[ "$api_token" =~ ^[A-Za-z0-9_-]+$ ]] || fail "The optional GitHub API token contains unsupported characters. Remove it from the environment and retry."
+    valid_bearer_token "$api_token" || fail "The optional GitHub API token contains unsupported characters. Remove it from the environment and retry."
     printf 'header = "Authorization: Bearer %s"\n' "$api_token" > "$GITHUB_API_CONFIG" || fail "Could not create private GitHub API request configuration."
     chmod 600 "$GITHUB_API_CONFIG"
   fi

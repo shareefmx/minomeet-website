@@ -23,6 +23,8 @@ try {
     $manifest = Join-Path $tempRoot 'SHA256SUMS.txt'
     [IO.File]::WriteAllText($manifest, "$hash  Minomeet_0.1.30_x64_en-US.msi`n")
     Assert-Pass 'stable release versions gain the canonical v prefix' { (Normalize-ReleaseVersion '0.1.30') -eq 'v0.1.30' }
+    Assert-Pass 'RFC 6750 bearer tokens with punctuation are accepted' { Test-BearerToken 'ghs_example.token~+/==' }
+    Assert-Fail 'bearer tokens containing header injection are rejected' { if (Test-BearerToken "token`r`nInjected: true") { throw 'Header injection was accepted.' } }
     Assert-Fail 'prerelease versions are rejected' { Normalize-ReleaseVersion 'v0.1.31-rc.1' | Out-Null }
     Assert-Pass 'official HTTPS release URLs are accepted' { Assert-TrustedUrl 'https://github.com/shareefmx/Minomeet/releases' @('github.com') }
     Assert-Fail 'plain HTTP URLs are rejected' { Assert-TrustedUrl 'http://github.com/shareefmx/Minomeet/releases' @('github.com') }
