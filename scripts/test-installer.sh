@@ -152,7 +152,7 @@ test_checksum_entry() {
 }
 
 test_release_metadata() {
-  [ "$(parse_release_metadata "$temp_root/release.json" "aarch64" "")" = "$(printf 'v0.1.30\t0.1.30\t1000\t0\t0')" ]
+  [ "$(parse_release_metadata "$temp_root/release.json" "aarch64" "")" = "$(printf 'v0.1.30\t0.1.30\t1000\t0\t1')" ]
 }
 
 test_normalize_release_version() {
@@ -182,7 +182,7 @@ assert_failure "missing exact asset checksum is rejected" test_invalid_checksum_
 assert_failure "duplicate asset checksum entries are rejected" test_duplicate_checksum_rejected
 
 cat > "$temp_root/release.json" <<'JSON'
-{"tag_name":"v0.1.30","draft":false,"prerelease":false,"assets":[{"name":"Minomeet_0.1.30_aarch64.dmg","size":1000,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_aarch64.dmg"},{"name":"SHA256SUMS.txt","size":565,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/SHA256SUMS.txt"}]}
+{"tag_name":"v0.1.30","draft":false,"prerelease":false,"assets":[{"name":"Minomeet_0.1.30_aarch64.dmg","size":1000,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_aarch64.dmg"},{"name":"SHA256SUMS.txt","size":565,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/SHA256SUMS.txt"},{"name":"minomeet-v0.1.30-provenance.sigstore.json","size":200,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/minomeet-v0.1.30-provenance.sigstore.json"}]}
 JSON
 cat > "$temp_root/prerelease.json" <<'JSON'
 {"tag_name":"v0.1.31-rc.1","draft":false,"prerelease":true,"assets":[]}

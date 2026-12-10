@@ -207,7 +207,7 @@ parse_release_metadata() {
     abort "The checksum URL does not match the official repository release path" unless manifest[0]["browser_download_url"] == prefix + "SHA256SUMS.txt"
     names = assets.map { |item| item.is_a?(Hash) ? item["name"] : nil }
     cosign_bundle = names.include?("SHA256SUMS.txt.sigstore.json") ? "1" : "0"
-    provenance = names.include?("minomeet-v#{version}-provenance.intoto.jsonl") ? "1" : "0"
+    provenance = names.include?("minomeet-v#{version}-provenance.sigstore.json") ? "1" : "0"
     puts [tag, version, app[0]["size"].to_i, cosign_bundle, provenance].join("\t")
   ' "$json_path" "$expected_arch" "$requested_tag"
 }
@@ -278,8 +278,8 @@ fetch_release() {
   fi
   if [ "$HAS_PROVENANCE_BUNDLE" = "1" ]; then
     command -v gh >/dev/null 2>&1 || fail "This release publishes a GitHub provenance bundle, but the GitHub CLI is not installed. Install gh from https://cli.github.com/ to verify it; the installer will not skip an available attestation."
-    PROVENANCE_PATH="$TEMP_ROOT/minomeet-v${APP_VERSION}-provenance.intoto.jsonl"
-    download_release_file "$RELEASES_URL/download/$RELEASE_TAG/minomeet-v${APP_VERSION}-provenance.intoto.jsonl" "$PROVENANCE_PATH" || fail "Could not download the published provenance bundle."
+    PROVENANCE_PATH="$TEMP_ROOT/minomeet-v${APP_VERSION}-provenance.sigstore.json"
+    download_release_file "$RELEASES_URL/download/$RELEASE_TAG/minomeet-v${APP_VERSION}-provenance.sigstore.json" "$PROVENANCE_PATH" || fail "Could not download the published provenance bundle."
   else
     say "No standalone GitHub provenance bundle is attached to this release."
   fi
