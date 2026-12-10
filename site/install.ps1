@@ -75,6 +75,77 @@ function Assert-TrustedResponse {
     Assert-TrustedUrl -Url $responseUri -AllowedHosts $AllowedHosts
 }
 
+function Invoke-TrustedDownload {
+    param(
+        [Parameter(Mandatory = $true)][string]$Url,
+        [Parameter(Mandatory = $true)][string]$Destination,
+        [Parameter(Mandatory = $true)][string[]]$AllowedHosts,
+        [long]$ExpectedSize = 0,
+        [int]$TimeoutSec = 900
+    )
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        $currentUrl = $Url
+        $response = $null
+        $inputStream = $null
+        $outputStream = $null
+        $completed = $false
+        try {
+            for ($redirect = 0; $redirect -le 5; $redirect++) {
+                Assert-TrustedUrl -Url $currentUrl -AllowedHosts $AllowedHosts
+                $request = [System.Net.HttpWebRequest]::Create($currentUrl)
+                $request.AllowAutoRedirect = $false
+                $request.Method = 'GET'
+                $request.Timeout = $TimeoutSec * 1000
+                $request.ReadWriteTimeout = $TimeoutSec * 1000
+                $request.UserAgent = "MinomeetInstaller/$script:InstallerVersion"
+                $request.Accept = '*/*'
+                try { $response = $request.GetResponse() }
+                catch [System.Net.WebException] {
+                    if ($null -eq $_.Exception.Response) { throw }
+                    $response = $_.Exception.Response
+                }
+                $status = [int]$response.StatusCode
+                if ($status -in @(301, 302, 303, 307, 308)) {
+                    $location = [string]$response.Headers['Location']
+                    $response.Close()
+                    $response = $null
+                    if (-not $location) { throw 'GitHub returned a redirect without a destination.' }
+                    $currentUrl = ([Uri]::new([Uri]$currentUrl, $location)).AbsoluteUri
+                    continue
+                }
+                if ($status -lt 200 -or $status -ge 300) { throw "The trusted download returned HTTP $status." }
+                Assert-TrustedUrl -Url $currentUrl -AllowedHosts $AllowedHosts
+                if ($ExpectedSize -gt 0 -and $response.ContentLength -gt 0 -and $response.ContentLength -ne $ExpectedSize) {
+                    throw 'The download size did not match the release metadata.'
+                }
+                $inputStream = $response.GetResponseStream()
+                $outputStream = [IO.File]::Open($Destination, [IO.FileMode]::Create, [IO.FileAccess]::Write, [IO.FileShare]::None)
+                $inputStream.CopyTo($outputStream)
+                $outputStream.Flush()
+                $outputStream.Close()
+                $outputStream = $null
+                $inputStream.Close()
+                $inputStream = $null
+                $downloadedSize = (Get-Item -LiteralPath $Destination).Length
+                if ($downloadedSize -le 0 -or ($ExpectedSize -gt 0 -and $downloadedSize -ne $ExpectedSize)) {
+                    throw 'The downloaded file size did not match the release metadata.'
+                }
+                $completed = $true
+                return
+            }
+            throw 'The GitHub release URL exceeded the redirect limit.'
+        } catch {
+            if ($attempt -ge 3) { throw }
+            Start-Sleep -Seconds $attempt
+        } finally {
+            if ($null -ne $outputStream) { $outputStream.Dispose() }
+            if ($null -ne $inputStream) { $inputStream.Dispose() }
+            if ($null -ne $response) { $response.Close() }
+            if (-not $completed -and (Test-Path -LiteralPath $Destination)) { Remove-Item -LiteralPath $Destination -Force -ErrorAction SilentlyContinue }
+        }
+    }
+}
+
 function Get-ReleaseAsset {
     param(
         [Parameter(Mandatory = $true)]$Release,
@@ -158,16 +229,14 @@ function Invoke-MinomeetInstaller {
     try {
         $manifestPath = Join-Path $tempRoot 'SHA256SUMS.txt'
         Write-Host '[VERIFY] Downloading the official SHA-256 manifest.'
-        $manifestResponse = Invoke-WebRequest -UseBasicParsing -Uri $manifest.browser_download_url -OutFile $manifestPath -TimeoutSec 120
-        Assert-TrustedResponse -Response $manifestResponse -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com')
+        Invoke-TrustedDownload -Url $manifest.browser_download_url -Destination $manifestPath -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com') -ExpectedSize ([long]$manifest.size) -TimeoutSec 120
         $expectedHash = Get-ManifestChecksum -Path $manifestPath -AssetName $assetName
         $cosignPath = Join-Path $tempRoot 'SHA256SUMS.txt.sigstore.json'
         $provenancePath = Join-Path $tempRoot $provenanceName
         if ($hasSigstore) {
             if (-not (Get-Command cosign -ErrorAction SilentlyContinue)) { throw 'This release publishes Sigstore evidence, but cosign is missing. Install cosign or use the manual verification guide; verification will not be skipped.' }
             $bundleAsset = Get-ReleaseAsset -Release $release -AssetName 'SHA256SUMS.txt.sigstore.json' -Tag $tag
-            $bundleResponse = Invoke-WebRequest -UseBasicParsing -Uri $bundleAsset.browser_download_url -OutFile $cosignPath -TimeoutSec 120
-            Assert-TrustedResponse -Response $bundleResponse -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com')
+            Invoke-TrustedDownload -Url $bundleAsset.browser_download_url -Destination $cosignPath -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com') -ExpectedSize ([long]$bundleAsset.size) -TimeoutSec 120
             & cosign verify-blob --bundle $cosignPath --certificate-identity-regexp "^https://github\.com/$script:Repository/\.github/workflows/release\.yml@" --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' $manifestPath | Out-Null
             if ($LASTEXITCODE -ne 0) { throw "Sigstore verification failed. Do not install; report the issue at $script:SecurityUrl." }
             Write-Host 'Sigstore verified the release manifest.'
@@ -175,15 +244,13 @@ function Invoke-MinomeetInstaller {
         if ($hasProvenance) {
             if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'This release publishes GitHub provenance, but gh is missing. Install gh to verify it; verification will not be skipped.' }
             $provenanceAsset = Get-ReleaseAsset -Release $release -AssetName $provenanceName -Tag $tag
-            $provenanceResponse = Invoke-WebRequest -UseBasicParsing -Uri $provenanceAsset.browser_download_url -OutFile $provenancePath -TimeoutSec 120
-            Assert-TrustedResponse -Response $provenanceResponse -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com')
+            Invoke-TrustedDownload -Url $provenanceAsset.browser_download_url -Destination $provenancePath -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com') -ExpectedSize ([long]$provenanceAsset.size) -TimeoutSec 120
         } else { Write-Host 'No standalone GitHub provenance bundle is attached to this release.' }
         if ($CheckOnly) { Write-Host 'Check complete. The MSI was not downloaded or installed.'; return }
 
         $packagePath = Join-Path $tempRoot $assetName
         Write-Host "[DOWNLOAD] Downloading $assetName from the official GitHub release."
-        $packageResponse = Invoke-WebRequest -UseBasicParsing -Uri $asset.browser_download_url -OutFile $packagePath -TimeoutSec 900
-        Assert-TrustedResponse -Response $packageResponse -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com')
+        Invoke-TrustedDownload -Url $asset.browser_download_url -Destination $packagePath -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com') -ExpectedSize ([long]$asset.size) -TimeoutSec 900
         $actualHash = (Get-FileHash -Algorithm SHA256 -Path $packagePath).Hash.ToLowerInvariant()
         if ($actualHash -cne $expectedHash) { throw "SHA-256 mismatch for $assetName. Do not open it; report the issue at $script:SecurityUrl." }
         Write-Host "[VERIFY] SHA-256 verified for $assetName."
