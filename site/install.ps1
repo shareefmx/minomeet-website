@@ -222,7 +222,20 @@ function Invoke-MinomeetInstaller {
     $apiUrl = if ($tag) { "https://api.github.com/repos/$script:Repository/releases/tags/$tag" } else { "https://api.github.com/repos/$script:Repository/releases/latest" }
     Write-Host "`nMinomeet AI Installer $script:InstallerVersion`nOfficial Windows x64 MSI installer"
     Write-Host '[RELEASE] Checking GitHub for a stable Minomeet release.'
-    $releaseResponse = Invoke-WebRequest -UseBasicParsing -Uri $apiUrl -Headers @{ Accept = 'application/vnd.github+json' } -TimeoutSec 45
+    $apiHeaders = @{ Accept = 'application/vnd.github+json' }
+    $apiToken = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } elseif ($env:GH_TOKEN) { $env:GH_TOKEN } else { $null }
+    if ($apiToken) {
+        if ($apiToken -notmatch '^[A-Za-z0-9_-]+$') { throw 'The optional GitHub API token has unsupported characters. Remove it from the environment and retry.' }
+        $apiHeaders.Authorization = "Bearer $apiToken"
+    }
+    try {
+        $releaseResponse = Invoke-WebRequest -UseBasicParsing -Uri $apiUrl -Headers $apiHeaders -TimeoutSec 45
+    } catch {
+        if ($_.Exception.Message -match 'rate limit') {
+            throw 'GitHub API rate limit reached. Wait and retry, or set a read-only GITHUB_TOKEN environment variable for the release lookup; do not put a token in the script.'
+        }
+        throw "Could not read stable release metadata from GitHub: $($_.Exception.Message)"
+    }
     Assert-TrustedResponse -Response $releaseResponse -AllowedHosts @('api.github.com')
     $release = $releaseResponse.Content | ConvertFrom-Json
     if (-not $tag) { $tag = [string]$release.tag_name }
