@@ -182,6 +182,18 @@ function Get-ReleaseAsset {
     return $assetMatches[0]
 }
 
+function Get-ProvenanceAsset {
+    param(
+        [Parameter(Mandatory = $true)]$Release,
+        [Parameter(Mandatory = $true)][string]$Version,
+        [Parameter(Mandatory = $true)][string]$Tag
+    )
+    $assetName = "minomeet-v${Version}-provenance.sigstore.json"
+    $matches = @($Release.assets | Where-Object { $_.name -ceq $assetName })
+    if ($matches.Count -eq 0) { return $null }
+    return Get-ReleaseAsset -Release $Release -AssetName $assetName -Tag $Tag
+}
+
 function Get-ManifestChecksum {
     param([Parameter(Mandatory = $true)][string]$Path, [Parameter(Mandatory = $true)][string]$AssetName)
     $escaped = [Regex]::Escape($AssetName)
@@ -253,8 +265,9 @@ function Invoke-MinomeetInstaller {
     $manifest = Get-ReleaseAsset -Release $release -AssetName 'SHA256SUMS.txt' -Tag $tag
     $names = @($release.assets | ForEach-Object { $_.name })
     $hasSigstore = $names -ccontains 'SHA256SUMS.txt.sigstore.json'
-    $provenanceName = "minomeet-v${version}-provenance.intoto.jsonl"
-    $hasProvenance = $names -ccontains $provenanceName
+    $provenanceName = "minomeet-v${version}-provenance.sigstore.json"
+    $provenanceAsset = Get-ProvenanceAsset -Release $release -Version $version -Tag $tag
+    $hasProvenance = $null -ne $provenanceAsset
     if ($tag) { Write-Host "Selected $tag, Windows x64, MSI size $([math]::Round(([long]$asset.size / 1MB), 1)) MB." }
 
     $tempRoot = Join-Path ([IO.Path]::GetTempPath()) ('minomeet-install-' + [Guid]::NewGuid().ToString('N'))
@@ -276,7 +289,6 @@ function Invoke-MinomeetInstaller {
         } else { Write-Host 'No Sigstore checksum bundle is attached; SHA-256 verification will still run.' }
         if ($hasProvenance) {
             if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'This release publishes GitHub provenance, but gh is missing. Install gh to verify it; verification will not be skipped.' }
-            $provenanceAsset = Get-ReleaseAsset -Release $release -AssetName $provenanceName -Tag $tag
             Invoke-TrustedDownload -Url $provenanceAsset.browser_download_url -Destination $provenancePath -AllowedHosts @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com') -ExpectedSize ([long]$provenanceAsset.size) -TimeoutSec 120
         } else { Write-Host 'No standalone GitHub provenance bundle is attached to this release.' }
         if ($CheckOnly) { Write-Host 'Check complete. The MSI was not downloaded or installed.'; return }

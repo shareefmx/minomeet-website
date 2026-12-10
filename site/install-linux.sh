@@ -115,7 +115,7 @@ if manifests[0].get('browser_download_url') != prefix + 'SHA256SUMS.txt':
     raise SystemExit('The checksum URL is not the exact official release URL')
 names = [a.get('name') for a in assets if isinstance(a, dict)]
 cosign = int('SHA256SUMS.txt.sigstore.json' in names)
-provenance = int(f'minomeet-v{version}-provenance.intoto.jsonl' in names)
+provenance = int(f'minomeet-v{version}-provenance.sigstore.json' in names)
 print('\t'.join((tag, version, str(int(matches[0]['size'])), str(cosign), str(provenance), name)))
 PY
 }
@@ -186,7 +186,7 @@ fetch_release() {
   fi
   if [ "$HAS_PROVENANCE_BUNDLE" = "1" ]; then
     command -v gh >/dev/null 2>&1 || fail "This release publishes GitHub build provenance, but gh is not installed. Install gh to verify it; the installer will not skip an available attestation."
-    download_file "$RELEASES_URL/download/$RELEASE_TAG/minomeet-v${APP_VERSION}-provenance.intoto.jsonl" "$TEMP_ROOT/provenance.intoto.jsonl" || fail "Could not download the published provenance bundle."
+    download_file "$RELEASES_URL/download/$RELEASE_TAG/minomeet-v${APP_VERSION}-provenance.sigstore.json" "$TEMP_ROOT/provenance.sigstore.json" || fail "Could not download the published provenance bundle."
   else
     say "No standalone GitHub provenance bundle is attached to this release."
   fi
@@ -207,7 +207,7 @@ verify_package() {
   say "SHA-256 verified for $ASSET_NAME."
   if [ "$HAS_PROVENANCE_BUNDLE" = "1" ]; then
     gh attestation verify "$TEMP_ROOT/$ASSET_NAME" --repo "$REPOSITORY" \
-      --bundle "$TEMP_ROOT/provenance.intoto.jsonl" \
+      --bundle "$TEMP_ROOT/provenance.sigstore.json" \
       --signer-workflow "$REPOSITORY/.github/workflows/release.yml" >/dev/null || fail "GitHub build provenance verification failed. Do not install this package; report the issue at $SECURITY_URL."
     say "GitHub verified the release workflow's build provenance."
   fi

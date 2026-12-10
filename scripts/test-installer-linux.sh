@@ -22,7 +22,7 @@ confirm() { [ "$TEST_CONFIRM" = "yes" ]; }
 test_manifest_checksum() { [ "$(read_manifest_checksum "$temp_root/good.txt" "Minomeet_0.1.30_amd64.AppImage")" = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" ]; }
 test_normalize_version() { [ "$(normalize_release_version "0.1.30")" = "v0.1.30" ] && [ "$(normalize_release_version "v0.1.30")" = "v0.1.30" ]; }
 test_duplicate_checksum() { read_manifest_checksum "$temp_root/duplicate.txt" "Minomeet_0.1.30_amd64.AppImage" >/dev/null 2>&1; }
-test_metadata_appimage() { [ "$(parse_release_metadata "$temp_root/release.json" appimage "")" = "$(printf 'v0.1.30\t0.1.30\t1000\t0\t0\tMinomeet_0.1.30_amd64.AppImage')" ]; }
+test_metadata_appimage() { [ "$(parse_release_metadata "$temp_root/release.json" appimage "")" = "$(printf 'v0.1.30\t0.1.30\t1000\t0\t1\tMinomeet_0.1.30_amd64.AppImage')" ]; }
 test_metadata_deb() { [[ "$(parse_release_metadata "$temp_root/release.json" deb "")" == *$'\tMinomeet_0.1.30_amd64.deb' ]]; }
 test_prerelease() { parse_release_metadata "$temp_root/prerelease.json" appimage "" >/dev/null 2>&1; }
 test_wrong_url() { parse_release_metadata "$temp_root/wrong-url.json" appimage "" >/dev/null 2>&1; }
@@ -79,7 +79,7 @@ assert_success "exact package checksum is read from the manifest" test_manifest_
 assert_failure "duplicate checksum entries are rejected" test_duplicate_checksum
 
 cat > "$temp_root/release.json" <<'JSON'
-{"tag_name":"v0.1.30","draft":false,"prerelease":false,"assets":[{"name":"Minomeet_0.1.30_amd64.AppImage","size":1000,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_amd64.AppImage"},{"name":"Minomeet_0.1.30_amd64.deb","size":1000,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_amd64.deb"},{"name":"SHA256SUMS.txt","size":565,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/SHA256SUMS.txt"}]}
+{"tag_name":"v0.1.30","draft":false,"prerelease":false,"assets":[{"name":"Minomeet_0.1.30_amd64.AppImage","size":1000,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_amd64.AppImage"},{"name":"Minomeet_0.1.30_amd64.deb","size":1000,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/Minomeet_0.1.30_amd64.deb"},{"name":"SHA256SUMS.txt","size":565,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/SHA256SUMS.txt"},{"name":"minomeet-v0.1.30-provenance.sigstore.json","size":200,"browser_download_url":"https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/minomeet-v0.1.30-provenance.sigstore.json"}]}
 JSON
 cat > "$temp_root/prerelease.json" <<'JSON'
 {"tag_name":"v0.1.31-rc.1","draft":false,"prerelease":true,"assets":[]}

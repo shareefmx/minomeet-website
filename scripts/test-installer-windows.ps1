@@ -55,6 +55,14 @@ try {
         Get-ReleaseAsset $draft $assetName $tag | Out-Null
     }
     Assert-Fail 'requested tag mismatch is rejected' { Get-ReleaseAsset $release $assetName 'v0.1.29' | Out-Null }
+    $provenance = [pscustomobject]@{
+        tag_name = $tag; draft = $false; prerelease = $false
+        assets = @([pscustomobject]@{ name = 'minomeet-v0.1.30-provenance.sigstore.json'; size = 200; browser_download_url = 'https://github.com/shareefmx/Minomeet/releases/download/v0.1.30/minomeet-v0.1.30-provenance.sigstore.json' })
+    }
+    Assert-Pass 'canonical GitHub provenance bundle is recognized' { if ((Get-ProvenanceAsset $provenance '0.1.30' $tag).name -cne 'minomeet-v0.1.30-provenance.sigstore.json') { throw 'Provenance bundle was not selected.' } }
+    Assert-Pass 'absent GitHub provenance bundle remains optional' { if ($null -ne (Get-ProvenanceAsset $release '0.1.30' $tag)) { throw 'Absent provenance bundle was reported.' } }
+    $provenance.assets[0].browser_download_url = 'https://example.invalid/forged.json'
+    Assert-Fail 'GitHub provenance asset URL must use the official release' { Get-ProvenanceAsset $provenance '0.1.30' $tag | Out-Null }
     $response = [pscustomobject]@{ BaseResponse = [pscustomobject]@{ ResponseUri = [uri]'https://release-assets.githubusercontent.com/object' } }
     Assert-Pass 'approved GitHub release redirect host is accepted' { Assert-TrustedResponse $response @('release-assets.githubusercontent.com') }
     $modernResponse = [pscustomobject]@{ BaseResponse = [pscustomobject]@{ RequestMessage = [pscustomobject]@{ RequestUri = [uri]'https://release-assets.githubusercontent.com/object' } } }
