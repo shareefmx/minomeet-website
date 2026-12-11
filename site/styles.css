@@ -2406,8 +2406,8 @@ h3 { font-size: 20px; line-height: 1.25; }
   .menu-btn { display: grid; }
   .top-actions { margin-left: auto; }
   .hero { padding: 69px 0 72px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-  .hero-copy { max-width: 680px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero-copy { min-width: 0; max-width: 680px; }
   .hero h1 { max-width: 14ch; }
   .hero-logo-stage { min-height: 330px; max-width: 520px; width: 100%; margin: 0 auto; }
   .sec { padding: 76px 0; }
@@ -2434,8 +2434,10 @@ h3 { font-size: 20px; line-height: 1.25; }
   .hero { padding: 58px 0 60px; }
   .hero h1 { font-size: clamp(32px, 8.6vw, 48px); }
   .hero-lede { margin-top: 17px; font-size: 16px; }
-  .hero-actions { gap: 9px; margin-top: 23px; }
-  .hero-actions .btn { flex: 1 1 auto; padding: 0 15px; }
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin-top: 23px; }
+  .hero-actions .btn { width: 100%; min-width: 0; min-height: 48px; padding: 0 15px; }
+  .release-list a { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 4px; }
+  .release-list small { text-align: left; }
   .hero-highlights { gap: 9px 16px; }
   .hero-highlight-item { font-size: 12.5px; }
   .hero-logo-stage { min-height: 290px; padding: 18px; }
@@ -2492,10 +2494,17 @@ h3 { font-size: 20px; line-height: 1.25; }
 .install-command[hidden] { display: none !important; }
 .install-command-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; }
 .install-command-top .btn { flex: none; min-height: 34px; }
-.install-command pre { margin: 12px 0 0; padding: 13px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere; }
-.install-command code { color: var(--text); font: 12px/1.65 var(--mono); }
+.install-platform-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.install-platform-tabs [role="tab"][aria-selected="true"] { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+.install-platform-tabs [role="tab"]:focus-visible, .install-command pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.install-command pre { max-width: 100%; margin: 12px 0 0; padding: 13px; overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); white-space: pre; }
+.install-command code { color: var(--text); font: 12px/1.65 var(--mono); white-space: inherit; }
 .install-command-status { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
 .install-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px 22px; }
+.platform-signing-note { margin: 16px 0; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--panel-soft); }
+.platform-signing-note p { margin: 0; color: var(--body); font-size: 13px; line-height: 1.6; }
+.platform-signing-note strong { color: var(--text); }
+.download-sponsor { margin-top: 24px; }
 .trust-sec { padding-top: 60px; }
 .trust-head { margin-bottom: 30px; }
 .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }

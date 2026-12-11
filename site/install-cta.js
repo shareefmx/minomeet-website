@@ -5,15 +5,15 @@
     if (/mac/i.test(value)) return 'macos';
     if (/win/i.test(value)) return 'windows';
     if (/linux|x11/i.test(value)) return 'linux';
-    return 'unknown';
+    return null;
   })();
   const installers = {
     macos: {
       command: '(d=$(mktemp -d) && trap \'rm -rf "$d"\' EXIT && curl -fsSL https://minomeet.in/install.sh -o "$d/install.sh" && bash "$d/install.sh")',
-      shell: 'Terminal · macOS 10.13 or later',
+      shell: 'Terminal · Intel macOS 10.13+ · Apple Silicon macOS 11+',
       label: 'macOS · verified installer',
       title: 'Install Minomeet on your Mac.',
-      description: 'The official installer detects Apple Silicon, Intel, or Rosetta; fetches the latest stable release; and checks its SHA-256 checksum before installation.',
+      description: 'The official installer selects the correct Intel or Apple Silicon build, checks the macOS minimum and Rosetta support, and verifies the latest stable release before installation.',
       endpoint: '/install.sh',
       source: 'Inspect the macOS installer source',
       status: 'Downloads the installer script over HTTPS, then checks the official stable release and checksum.'
@@ -39,7 +39,6 @@
       status: 'Fetches the PowerShell installer over HTTPS, then checks the official stable release and checksum.'
     }
   };
-  const selected = installers[platform];
 
   for (const root of document.querySelectorAll('[data-quick-install]')) {
     const platformLabel = root.querySelector('[data-install-platform]');
@@ -49,32 +48,64 @@
     const commandCode = root.querySelector('[data-install-code]');
     const shellLabel = root.querySelector('[data-install-shell]');
     const copyStatus = root.querySelector('[data-copy-status]');
-    const primary = document.querySelector('[data-install-primary]');
     const download = root.querySelector('[data-install-download]');
     const source = root.querySelector('[data-installer-source]');
+    const tabs = [...root.querySelectorAll('[data-install-choice]')];
+    let activePlatform = null;
 
-    if (selected) {
-      if (platformLabel) platformLabel.textContent = selected.label;
-      if (title) title.textContent = selected.title;
-      if (description) description.textContent = selected.description;
-      if (commandCode) commandCode.textContent = selected.command;
-      if (shellLabel) shellLabel.textContent = selected.shell;
-      if (copyStatus) copyStatus.textContent = selected.status;
-      if (primary) { primary.textContent = `Install for ${platform === 'macos' ? 'macOS' : platform === 'windows' ? 'Windows' : 'Linux'}`; primary.href = '#quick-install'; }
-      if (download) download.textContent = `${platform === 'macos' ? 'macOS' : platform === 'windows' ? 'Windows' : 'Linux'} downloads`;
-      if (source) { source.href = selected.endpoint; source.textContent = selected.source; }
-    } else {
-      if (commandPanel) commandPanel.hidden = true;
-      if (platformLabel) platformLabel.textContent = 'Choose your platform';
-      if (description) description.textContent = 'Choose the official macOS, Windows, or Linux installer from the latest stable GitHub release, and verify its SHA-256 checksum before opening it.';
-      if (primary) { primary.textContent = 'Choose a download'; primary.href = 'download/'; }
-      if (download) download.textContent = 'All platform downloads';
-      if (source) { source.hidden = true; }
-    }
+    const render = (nextPlatform) => {
+      const config = installers[nextPlatform] ? installers[nextPlatform] : null;
+      activePlatform = config ? nextPlatform : null;
+      tabs.forEach((tab, index) => {
+        const selected = tab.dataset.installChoice === activePlatform;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.setAttribute('tabindex', selected || (!activePlatform && index === 0) ? '0' : '-1');
+      });
+      if (commandPanel) commandPanel.hidden = !config;
+      if (!config) {
+        if (platformLabel) platformLabel.textContent = 'Choose your platform';
+        if (title) title.textContent = 'Choose an installer for your platform.';
+        if (description) description.textContent = 'Choose macOS, Windows, or Linux above to view its official install command, requirements, and installer source.';
+        if (download) download.textContent = 'All platform downloads';
+        if (source) source.hidden = true;
+        return;
+      }
+      const selectedTab = tabs.find((tab) => tab.dataset.installChoice === activePlatform);
+      if (platformLabel) platformLabel.textContent = config.label;
+      if (title) title.textContent = config.title;
+      if (description) description.textContent = config.description;
+      if (commandCode) commandCode.textContent = config.command;
+      if (shellLabel) shellLabel.textContent = config.shell;
+      if (copyStatus) copyStatus.textContent = config.status;
+      if (commandPanel && selectedTab) commandPanel.setAttribute('aria-labelledby', selectedTab.id);
+      if (download) download.textContent = `${config.label.split(' · ')[0]} downloads`;
+      if (source) {
+        source.href = config.endpoint;
+        source.textContent = config.source;
+        source.hidden = false;
+      }
+    };
 
-    const button = root.querySelector('[data-copy-install]');
-    if (button && commandCode && selected) {
-      button.addEventListener('click', async () => {
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => render(tab.dataset.installChoice));
+      tab.addEventListener('keydown', (event) => {
+        const current = tabs.indexOf(tab);
+        let next = current;
+        if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[next].focus();
+        render(tabs[next].dataset.installChoice);
+      });
+    });
+
+    const copyButton = root.querySelector('[data-copy-install]');
+    if (copyButton && commandCode) {
+      copyButton.addEventListener('click', async () => {
+        if (!activePlatform) return;
         try {
           await navigator.clipboard.writeText(commandCode.textContent);
           if (copyStatus) copyStatus.textContent = 'Command copied. Review it before running in your shell.';
@@ -88,5 +119,7 @@
         }
       });
     }
+
+    render(platform);
   }
 })();

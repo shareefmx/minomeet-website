@@ -57,7 +57,11 @@ test(htmlByPath.has('terms/index.html'), 'terms page exists');
 
 for (const filename of files.filter((file) => textExtensions.has(extname(file)))) {
   const content = await readFile(filename, 'utf8');
-  test(content.includes('Copyright (c) 2026 Seif Hashish'), relative(site, filename) + ' retains the source copyright notice');
+  const relativePath = relative(site, filename);
+  const expectedCopyright = relativePath === 'install.sh'
+    ? 'Copyright (c) 2026 Muhammed Shareef M'
+    : 'Copyright (c) 2026 Seif Hashish';
+  test(content.includes(expectedCopyright), relativePath + ' retains its source copyright notice');
   test(!/google-analytics|googletagmanager|gtag\(|GTM-[0-9A-Z]+|posthog|hotjar|mixpanel/i.test(content), relative(site, filename) + ' contains a tracker reference');
 }
 

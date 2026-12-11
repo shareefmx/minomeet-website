@@ -7,63 +7,80 @@ import { dirname, join } from 'node:path';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const source = await readFile(join(root, 'site/install-cta.js'), 'utf8');
-const cases = [
-  {
-    platform: 'MacIntel',
-    shell: 'Terminal · macOS 10.13 or later',
-    endpoint: '/install.sh',
+const installers = {
+  macos: {
+    shell: 'Terminal · Intel macOS 10.13+ · Apple Silicon macOS 11+', endpoint: '/install.sh',
     command: '(d=$(mktemp -d) && trap \'rm -rf "$d"\' EXIT && curl -fsSL https://minomeet.in/install.sh -o "$d/install.sh" && bash "$d/install.sh")'
   },
-  {
-    platform: 'Linux x86_64',
-    shell: 'Terminal · Linux x86_64',
-    endpoint: '/install-linux.sh',
+  linux: {
+    shell: 'Terminal · Linux x86_64', endpoint: '/install-linux.sh',
     command: '(d=$(mktemp -d) && trap \'rm -rf "$d"\' EXIT && curl -fsSL https://minomeet.in/install-linux.sh -o "$d/install-linux.sh" && bash "$d/install-linux.sh")'
   },
-  {
-    platform: 'Win32',
-    shell: 'PowerShell · Windows x64',
-    endpoint: '/install.ps1',
+  windows: {
+    shell: 'PowerShell · Windows x64', endpoint: '/install.ps1',
     command: "& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing -Uri 'https://minomeet.in/install.ps1').Content))"
   }
-];
+};
 
-function makeElement() {
-  return { textContent: '', href: '', hidden: false, addEventListener() {} };
+function element({ id = '', choice = '' } = {}) {
+  const attributes = new Map();
+  const listeners = new Map();
+  return {
+    id, dataset: choice ? { installChoice: choice } : {}, textContent: '', href: '', hidden: false, focused: false,
+    attributes, listeners,
+    setAttribute(name, value) { attributes.set(name, value); },
+    getAttribute(name) { return attributes.get(name); },
+    addEventListener(name, callback) { listeners.set(name, callback); },
+    focus() { this.focused = true; },
+    async dispatch(name, event = {}) { const callback = listeners.get(name); if (callback) return callback(event); }
+  };
 }
 
-for (const scenario of cases) {
-  const elements = new Map([
-    ['[data-install-platform]', makeElement()], ['[data-install-title]', makeElement()],
-    ['[data-install-description]', makeElement()], ['[data-install-command]', makeElement()],
-    ['[data-install-code]', makeElement()], ['[data-install-shell]', makeElement()],
-    ['[data-copy-status]', makeElement()], ['[data-install-download]', makeElement()],
-    ['[data-installer-source]', makeElement()], ['[data-copy-install]', makeElement()]
-  ]);
-  const primary = makeElement();
-  const rootElement = { querySelector: (selector) => elements.get(selector) || null };
-  const document = { querySelectorAll: () => [rootElement], querySelector: () => primary };
-  runInNewContext(source, { document, navigator: { platform: scenario.platform }, window: {} });
-  assert.equal(elements.get('[data-install-shell]').textContent, scenario.shell);
-  assert.equal(elements.get('[data-install-code]').textContent, scenario.command);
-  assert.equal(elements.get('[data-installer-source]').href, scenario.endpoint);
-  assert.equal(elements.get('[data-installer-source]').hidden, false);
-  assert.equal(elements.get('[data-install-command]').hidden, false);
+function setup(platform) {
+  const tabs = ['macos', 'windows', 'linux'].map((choice) => element({ id: `install-${choice}-tab`, choice }));
+  const selectors = ['[data-install-platform]', '[data-install-title]', '[data-install-description]', '[data-install-command]', '[data-install-code]', '[data-install-shell]', '[data-copy-status]', '[data-install-download]', '[data-installer-source]', '[data-copy-install]'];
+  const fields = new Map(selectors.map((selector) => [selector, element()]));
+  const rootElement = {
+    querySelector(selector) { return fields.get(selector) || null; },
+    querySelectorAll(selector) { return selector === '[data-install-choice]' ? tabs : []; }
+  };
+  const writes = [];
+  const navigator = { platform, clipboard: { async writeText(value) { writes.push(value); } } };
+  const context = {
+    document: { querySelectorAll: () => [rootElement], createRange: () => ({ selectNodeContents() {}, toString() { return ''; } }) },
+    navigator, window: { getSelection: () => ({ removeAllRanges() {}, addRange() {} }) }
+  };
+  runInNewContext(source, context);
+  return { fields, tabs, writes };
 }
 
-const unknownElements = new Map([
-  ['[data-install-platform]', makeElement()], ['[data-install-title]', makeElement()],
-  ['[data-install-description]', makeElement()], ['[data-install-command]', makeElement()],
-  ['[data-install-code]', makeElement()], ['[data-install-shell]', makeElement()],
-  ['[data-copy-status]', makeElement()], ['[data-install-download]', makeElement()],
-  ['[data-installer-source]', makeElement()], ['[data-copy-install]', makeElement()]
-]);
-const unknownRoot = { querySelector: (selector) => unknownElements.get(selector) || null };
-runInNewContext(source, {
-  document: { querySelectorAll: () => [unknownRoot], querySelector: makeElement },
-  navigator: { platform: 'FreeBSD' }, window: {}
-});
-assert.equal(unknownElements.get('[data-install-command]').hidden, true);
-assert.equal(unknownElements.get('[data-installer-source]').hidden, true);
+for (const [platform, config] of Object.entries(installers)) {
+  const detected = platform === 'macos' ? 'MacIntel' : platform === 'windows' ? 'Win32' : 'Linux x86_64';
+  const ui = setup(detected);
+  assert.equal(ui.fields.get('[data-install-shell]').textContent, config.shell);
+  assert.equal(ui.fields.get('[data-install-code]').textContent, config.command);
+  assert.equal(ui.fields.get('[data-installer-source]').href, config.endpoint);
+  assert.equal(ui.fields.get('[data-install-command]').hidden, false);
+  assert.equal(ui.tabs.find((tab) => tab.dataset.installChoice === platform).getAttribute('aria-selected'), 'true');
 
-console.log('4 platform-aware quick-install cases passed');
+  const other = platform === 'windows' ? 'linux' : 'windows';
+  await ui.tabs.find((tab) => tab.dataset.installChoice === other).dispatch('click');
+  assert.equal(ui.fields.get('[data-install-shell]').textContent, installers[other].shell);
+  assert.equal(ui.fields.get('[data-installer-source]').href, installers[other].endpoint);
+  assert.equal(ui.fields.get('[data-install-command]').getAttribute('aria-labelledby'), `install-${other}-tab`);
+  await ui.fields.get('[data-copy-install]').dispatch('click');
+  assert.deepEqual(ui.writes, [installers[other].command]);
+}
+
+const unknown = setup('FreeBSD');
+assert.equal(unknown.fields.get('[data-install-command]').hidden, true);
+assert.equal(unknown.fields.get('[data-install-platform]').textContent, 'Choose your platform');
+assert.equal(unknown.fields.get('[data-installer-source]').hidden, true);
+assert.equal(unknown.tabs[0].getAttribute('tabindex'), '0');
+let prevented = false;
+await unknown.tabs[0].dispatch('keydown', { key: 'ArrowRight', preventDefault() { prevented = true; } });
+assert.equal(prevented, true);
+assert.equal(unknown.tabs[1].focused, true);
+assert.equal(unknown.fields.get('[data-install-shell]').textContent, installers.windows.shell);
+
+console.log('3 platform selectors, unknown platform state, keyboard navigation, and clipboard behavior passed');
