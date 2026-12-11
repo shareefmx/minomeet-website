@@ -58,8 +58,12 @@ test(htmlByPath.has('terms/index.html'), 'terms page exists');
 for (const filename of files.filter((file) => textExtensions.has(extname(file)))) {
   const content = await readFile(filename, 'utf8');
   test(content.includes('Copyright (c) 2026 Seif Hashish'), relative(site, filename) + ' retains the source copyright notice');
-  const withoutApprovedGtm = content.replace(/<!-- Google tag \(gtag\.js\) -->[\s\S]*?<\/script>\s*<script>[\s\S]*?gtag\('js'[\s\S]*?<\/script>/i, '');
-  test(!/google-analytics|googletagmanager|gtag\(|posthog|hotjar|mixpanel/i.test(withoutApprovedGtm), relative(site, filename) + ' contains a tracker reference');
+  test(!/google-analytics|googletagmanager|gtag\(|GTM-[0-9A-Z]+|posthog|hotjar|mixpanel/i.test(content), relative(site, filename) + ' contains a tracker reference');
+}
+
+for (const filename of [join(site, '_headers'), join(project, 'vercel.json')]) {
+  const content = await readFile(filename, 'utf8');
+  test(!/google-analytics|googletagmanager|GTM-[0-9A-Z]+/i.test(content), relative(project, filename) + ' allows an analytics tracker');
 }
 
 for (const filename of htmlFiles) {
