@@ -28,6 +28,7 @@ HAS_SIGSTORE_BUNDLE="0"
 HAS_PROVENANCE_BUNDLE="0"
 EXPECTED_ARCH=""
 REQUESTED_VERSION=""
+GITHUB_API_CONFIG=""
 DRY_RUN="0"
 CHECK_ONLY="0"
 NO_LAUNCH="0"
@@ -98,6 +99,20 @@ normalize_release_version() {
   esac
 }
 
+valid_bearer_token() { [[ "$1" =~ ^[A-Za-z0-9._~+/-]+=*$ ]]; }
+
+configure_github_api() {
+  local api_token="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
+  GITHUB_API_CONFIG="$TEMP_ROOT/github-api.curlrc"
+  : > "$GITHUB_API_CONFIG" || fail "Could not create private GitHub API request configuration."
+  chmod 600 "$GITHUB_API_CONFIG"
+  if [ -n "$api_token" ]; then
+    valid_bearer_token "$api_token" || fail "The optional GitHub API token contains unsupported characters. Remove it from the environment and retry."
+    printf 'header = "Authorization: Bearer %s"\n' "$api_token" > "$GITHUB_API_CONFIG" || fail "Could not create private GitHub API request configuration."
+    chmod 600 "$GITHUB_API_CONFIG"
+  fi
+}
+
 detect_architecture() {
   local native_arch arm_capable translated
   native_arch="$(uname -m)"
@@ -166,6 +181,7 @@ download_metadata() {
   local effective_url
   effective_url="$(curl --silent --show-error --fail --location --retry 2 --retry-delay 1 \
     --connect-timeout 10 --max-time 45 --proto '=https' --proto-redir '=https' \
+    --config "$GITHUB_API_CONFIG" \
     --header 'Accept: application/vnd.github+json' --output "$output" \
     --write-out '%{url_effective}' "$url")" || return 1
   validate_https_url "$effective_url" "api.github.com" || return 1
@@ -241,6 +257,7 @@ fetch_release() {
   local request_tag=""
   local release_api="$TEMP_ROOT/release.json"
   local release_metadata
+  configure_github_api
   if [ -n "$REQUESTED_VERSION" ]; then
     request_tag="$(normalize_release_version "$REQUESTED_VERSION")" || fail "Invalid version '$REQUESTED_VERSION'. Use a stable tag such as v0.1.30."
     api_url="https://api.github.com/repos/$REPOSITORY/releases/tags/$request_tag"
