@@ -1,66 +1,66 @@
 {
   "schemaVersion": 1,
   "repository": "shareefmx/Minomeet",
-  "generatedAt": "2026-12-10T09:36:55.877Z",
+  "generatedAt": "2026-12-11T00:49:54.535Z",
   "metrics": {
     "scorecard": {
       "value": 7.1,
       "max": 10,
       "status": "current",
-      "checkedAt": "2026-12-10T09:36:55.877Z",
-      "lastSuccessfulCheck": "2026-12-10T09:36:55.877Z",
-      "sourceUpdatedAt": "2026-12-10T06:41:38Z",
+      "checkedAt": "2026-12-11T00:49:54.535Z",
+      "lastSuccessfulCheck": "2026-12-11T00:49:54.535Z",
+      "sourceUpdatedAt": "2026-12-11T00:32:15Z",
       "url": "https://github.com/ossf/scorecard"
     },
     "bestPractices": {
       "value": "Gold",
       "status": "current",
-      "checkedAt": "2026-12-10T09:36:55.877Z",
-      "lastSuccessfulCheck": "2026-12-10T09:36:55.877Z",
+      "checkedAt": "2026-12-11T00:49:54.535Z",
+      "lastSuccessfulCheck": "2026-12-11T00:49:54.535Z",
       "sourceUpdatedAt": "2026-12-08T01:33:53.995Z",
       "url": "https://www.bestpractices.dev/projects/17654"
     },
     "coverage": {
       "overall": {
-        "value": 80.03,
-        "lines": 75123,
-        "coveredLines": 60126,
-        "files": 241,
+        "value": 80.05,
+        "lines": 75697,
+        "coveredLines": 60601,
+        "files": 242,
         "status": "current",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "lastSuccessfulCheck": "2026-12-10T09:36:55.877Z",
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "lastSuccessfulCheck": "2026-12-11T00:49:54.535Z",
         "url": "https://app.codecov.io/gh/shareefmx/Minomeet"
       },
       "frontend": {
-        "value": 91.29,
-        "lines": 20640,
-        "coveredLines": 18844,
-        "files": 111,
+        "value": 91.08,
+        "lines": 21217,
+        "coveredLines": 19325,
+        "files": 112,
         "status": "current",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "lastSuccessfulCheck": "2026-12-10T09:36:55.877Z",
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "lastSuccessfulCheck": "2026-12-11T00:49:54.535Z",
         "url": "https://app.codecov.io/gh/shareefmx/Minomeet/flags/frontend"
       },
       "backend": {
-        "value": 75.77,
-        "lines": 54483,
-        "coveredLines": 41282,
+        "value": 75.76,
+        "lines": 54480,
+        "coveredLines": 41276,
         "files": 130,
         "status": "current",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "lastSuccessfulCheck": "2026-12-10T09:36:55.877Z",
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "lastSuccessfulCheck": "2026-12-11T00:49:54.535Z",
         "url": "https://app.codecov.io/gh/shareefmx/Minomeet/flags/backend"
       }
     },
     "reuse": {
       "value": true,
-      "filesWithCopyright": 983,
-      "totalFiles": 983,
-      "filesWithLicense": 983,
+      "filesWithCopyright": 989,
+      "totalFiles": 989,
+      "filesWithLicense": 989,
       "reuseSpec": "3.3",
       "status": "current",
-      "checkedAt": "2026-12-10T09:36:55.877Z",
-      "lastSuccessfulCheck": "2026-12-10T09:36:55.877Z",
+      "checkedAt": "2026-12-11T00:49:54.535Z",
+      "lastSuccessfulCheck": "2026-12-11T00:49:54.535Z",
       "url": "https://api.reuse.software/info/github.com/shareefmx/Minomeet"
     },
     "workflows": [
@@ -69,67 +69,67 @@
         "label": "Build and test",
         "status": "current",
         "conclusion": "success",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "sourceUpdatedAt": "2026-12-10T07:13:28Z",
-        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
-        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384552"
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "sourceUpdatedAt": "2026-12-11T00:47:34Z",
+        "commit": "82ea6624d973cf0ba5397b582ebbc93c13e28716",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48682412289"
       },
       {
         "id": "codeql",
         "label": "CodeQL static analysis",
         "status": "current",
         "conclusion": "success",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "sourceUpdatedAt": "2026-12-10T06:52:03Z",
-        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
-        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384388"
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "sourceUpdatedAt": "2026-12-11T00:42:00Z",
+        "commit": "82ea6624d973cf0ba5397b582ebbc93c13e28716",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48682412192"
       },
       {
         "id": "security",
         "label": "Security scanning",
         "status": "current",
         "conclusion": "success",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "sourceUpdatedAt": "2026-12-10T06:44:30Z",
-        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
-        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384346"
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "sourceUpdatedAt": "2026-12-11T00:35:18Z",
+        "commit": "82ea6624d973cf0ba5397b582ebbc93c13e28716",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48682412300"
       },
       {
         "id": "fuzz",
         "label": "Dynamic fuzz testing",
         "status": "current",
         "conclusion": "success",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "sourceUpdatedAt": "2026-12-10T06:58:55Z",
-        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
-        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384497"
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "sourceUpdatedAt": "2026-12-10T23:29:52Z",
+        "commit": "8b2ede69f69ba13e3322869b9a9d66fe0c055932",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48669842335"
       },
       {
         "id": "reuse",
         "label": "REUSE and SPDX licensing",
         "status": "current",
         "conclusion": "success",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "sourceUpdatedAt": "2026-12-10T06:41:43Z",
-        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
-        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384448"
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "sourceUpdatedAt": "2026-12-11T00:32:23Z",
+        "commit": "82ea6624d973cf0ba5397b582ebbc93c13e28716",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48682412194"
       },
       {
         "id": "scorecard",
         "label": "OpenSSF Scorecard workflow",
         "status": "current",
         "conclusion": "success",
-        "checkedAt": "2026-12-10T09:36:55.877Z",
-        "sourceUpdatedAt": "2026-12-10T06:42:04Z",
-        "commit": "cf9e0a61a0ebb4858dbf037982206476fdc26403",
-        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48489384438"
+        "checkedAt": "2026-12-11T00:49:54.535Z",
+        "sourceUpdatedAt": "2026-12-11T00:32:42Z",
+        "commit": "82ea6624d973cf0ba5397b582ebbc93c13e28716",
+        "url": "https://github.com/shareefmx/Minomeet/actions/runs/48682412199"
       }
     ],
     "latestRelease": {
       "status": "current",
       "version": "v0.1.30",
       "publishedAt": "2026-12-03T18:10:51Z",
-      "checkedAt": "2026-12-10T09:36:55.877Z",
+      "checkedAt": "2026-12-11T00:49:54.535Z",
       "url": "https://github.com/shareefmx/Minomeet/releases/tag/v0.1.30",
       "assets": [
         {
