@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
+# Copyright (c) 2026 Muhammed Shareef M. MIT License, see LICENSE.
 # SPDX-License-Identifier: MIT
 
 set -euo pipefail
@@ -7,6 +7,7 @@ IFS=$'\n\t'
 
 INSTALLER_VERSION="1.0.0"
 MINIMUM_MACOS_VERSION="10.13"
+MINIMUM_APPLE_SILICON_MACOS_VERSION="11.0"
 REPOSITORY="shareefmx/Minomeet"
 RELEASES_URL="https://github.com/shareefmx/Minomeet/releases"
 INSTALL_GUIDE_URL="https://www.minomeet.in/download/"
@@ -27,6 +28,10 @@ ASSET_SIZE=""
 HAS_SIGSTORE_BUNDLE="0"
 HAS_PROVENANCE_BUNDLE="0"
 EXPECTED_ARCH=""
+MACOS_VERSION=""
+ARM_CAPABLE="0"
+ROSETTA_TRANSLATED="0"
+ROSETTA_AVAILABLE="0"
 REQUESTED_VERSION=""
 GITHUB_API_CONFIG=""
 DRY_RUN="0"
@@ -51,7 +56,8 @@ Options:
   --version vX.Y.Z       Install a specific stable release.
   --app-version vX.Y.Z    Same as --version vX.Y.Z.
   --arch aarch64|x64      Choose Apple Silicon or Intel when auto-detection
-                         is not the desired choice (including Rosetta Macs).
+                         is not the desired choice. Intel on Apple Silicon
+                         requires Rosetta 2; Apple Silicon requires macOS 11+.
   --check                Check macOS, utilities, release, asset, and checksum
                          availability without downloading the DMG.
   --dry-run              Download, verify, mount, and inspect the app without
@@ -114,18 +120,17 @@ configure_github_api() {
 }
 
 detect_architecture() {
-  local native_arch arm_capable translated
+  local native_arch
   native_arch="$(uname -m)"
-  arm_capable="0"
-  translated="0"
-  arm_capable="$(sysctl -n hw.optional.arm64 2>/dev/null || printf '0')"
-  translated="$(sysctl -n sysctl.proc_translated 2>/dev/null || printf '0')"
+  ARM_CAPABLE="$(sysctl -n hw.optional.arm64 2>/dev/null || printf '0')"
+  ROSETTA_TRANSLATED="$(sysctl -n sysctl.proc_translated 2>/dev/null || printf '0')"
+  ROSETTA_AVAILABLE="$ROSETTA_TRANSLATED"
 
   if [ -n "$ARCH_OVERRIDE" ]; then
     EXPECTED_ARCH="$ARCH_OVERRIDE"
-  elif [ "$arm_capable" = "1" ] || [ "$native_arch" = "arm64" ] || [ "$native_arch" = "aarch64" ]; then
+  elif [ "$ARM_CAPABLE" = "1" ] || [ "$native_arch" = "arm64" ] || [ "$native_arch" = "aarch64" ]; then
     EXPECTED_ARCH="aarch64"
-    if [ "$translated" = "1" ]; then
+    if [ "$ROSETTA_TRANSLATED" = "1" ]; then
       say "Rosetta detected. Selecting the native Apple Silicon build; use --arch x64 to choose Intel instead."
     fi
   elif [ "$native_arch" = "x86_64" ]; then
@@ -134,7 +139,44 @@ detect_architecture() {
     fail "Unsupported Mac architecture: $native_arch. Supported architectures are Apple Silicon (aarch64) and Intel (x64)."
   fi
 
+  if [ "$ARM_CAPABLE" = "1" ] && [ "$EXPECTED_ARCH" = "x64" ] && [ "$ROSETTA_TRANSLATED" != "1" ]; then
+    if command -v arch >/dev/null 2>&1 && arch -x86_64 /usr/bin/true >/dev/null 2>&1; then
+      ROSETTA_AVAILABLE="1"
+    else
+      ROSETTA_AVAILABLE="0"
+    fi
+  fi
+
   say "Selected architecture: $EXPECTED_ARCH"
+}
+
+target_compatibility_supported() {
+  local system_version="$1"
+  local target_arch="$2"
+  local arm_capable="$3"
+  local rosetta_available="$4"
+  case "$target_arch" in
+    aarch64)
+      [ "$arm_capable" = "1" ] && version_at_least "$system_version" "$MINIMUM_APPLE_SILICON_MACOS_VERSION"
+      ;;
+    x64)
+      version_at_least "$system_version" "$MINIMUM_MACOS_VERSION" || return 1
+      [ "$arm_capable" != "1" ] || [ "$rosetta_available" = "1" ]
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+check_target_compatibility() {
+  if [ "$EXPECTED_ARCH" = "aarch64" ]; then
+    [ "$ARM_CAPABLE" = "1" ] || fail "The Apple Silicon build requires an Apple Silicon Mac. Use --arch x64 only if the Mac can run the Intel build."
+    version_at_least "$MACOS_VERSION" "$MINIMUM_APPLE_SILICON_MACOS_VERSION" || fail "The Apple Silicon build requires macOS $MINIMUM_APPLE_SILICON_MACOS_VERSION or newer; this Mac reports macOS $MACOS_VERSION."
+  else
+    version_at_least "$MACOS_VERSION" "$MINIMUM_MACOS_VERSION" || fail "The Intel build requires macOS $MINIMUM_MACOS_VERSION or newer; this Mac reports macOS $MACOS_VERSION."
+    if [ "$ARM_CAPABLE" = "1" ] && [ "$ROSETTA_AVAILABLE" != "1" ]; then
+      fail "The Intel build on Apple Silicon requires Rosetta 2. Install Rosetta or rerun the installer without --arch x64."
+    fi
+  fi
 }
 
 check_tools() {
@@ -156,13 +198,12 @@ check_tools() {
 }
 
 check_macos() {
-  local system_name system_version
+  local system_name
   system_name="$(uname -s)"
   [ "$system_name" = "Darwin" ] || fail "This installer supports macOS only. Choose an official Windows or Linux installer at $INSTALL_GUIDE_URL."
-  system_version="$(sw_vers -productVersion)"
-  [[ "$system_version" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || fail "Could not read the macOS version from sw_vers."
-  version_at_least "$system_version" "$MINIMUM_MACOS_VERSION" || fail "Minomeet requires macOS $MINIMUM_MACOS_VERSION or newer; this Mac reports macOS $system_version."
-  say "macOS $system_version meets the minimum requirement ($MINIMUM_MACOS_VERSION)."
+  MACOS_VERSION="$(sw_vers -productVersion)"
+  [[ "$MACOS_VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || fail "Could not read the macOS version from sw_vers."
+  version_at_least "$MACOS_VERSION" "$MINIMUM_MACOS_VERSION" || fail "Minomeet requires macOS $MINIMUM_MACOS_VERSION or newer; this Mac reports macOS $MACOS_VERSION."
 }
 
 validate_https_url() {
@@ -556,6 +597,7 @@ main() {
   check_tools "$mode" "$([ "$mode" = "install" ] && [ "$NO_LAUNCH" = "0" ] && printf '1' || printf '0')"
   check_macos
   detect_architecture
+  check_target_compatibility
 
   TEMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/minomeet-install.XXXXXX")" || fail "Could not create a private temporary directory."
   chmod 700 "$TEMP_ROOT"

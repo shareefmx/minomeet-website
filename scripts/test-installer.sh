@@ -24,6 +24,48 @@ test_stdin_help() {
   bash -s -- --help < "$root/site/install.sh" >/dev/null
 }
 
+test_version_option() {
+  bash "$root/site/install.sh" --version | grep -Fx "Minomeet installer $INSTALLER_VERSION"
+}
+
+test_specific_version_option() (
+  REQUESTED_VERSION=""
+  ARCH_OVERRIDE=""
+  parse_arguments --version 0.1.31
+  [ "$REQUESTED_VERSION" = "v0.1.31" ]
+)
+
+test_app_version_and_arch_options() (
+  REQUESTED_VERSION=""
+  ARCH_OVERRIDE=""
+  parse_arguments --app-version v0.1.31 --arch x64
+  [ "$REQUESTED_VERSION" = "v0.1.31" ] && [ "$ARCH_OVERRIDE" = "x64" ]
+)
+
+test_all_boolean_options() (
+  REQUESTED_VERSION=""
+  ARCH_OVERRIDE=""
+  CHECK_ONLY="0"
+  DRY_RUN="0"
+  NO_LAUNCH="0"
+  parse_arguments --arch aarch64 --check --no-launch
+  [ "$ARCH_OVERRIDE" = "aarch64" ] && [ "$CHECK_ONLY" = "1" ] && [ "$NO_LAUNCH" = "1" ] && [ "$DRY_RUN" = "0" ]
+  ARCH_OVERRIDE=""
+  CHECK_ONLY="0"
+  DRY_RUN="0"
+  NO_LAUNCH="0"
+  parse_arguments --dry-run
+  [ "$DRY_RUN" = "1" ] && [ "$CHECK_ONLY" = "0" ] && [ "$NO_LAUNCH" = "0" ]
+)
+
+test_invalid_arch_option() (
+  parse_arguments --arch riscv64 >/dev/null 2>&1
+)
+
+test_check_and_dry_run_conflict() {
+  bash "$root/site/install.sh" --check --dry-run >/dev/null 2>&1
+}
+
 pass() {
   passed=$((passed + 1))
   printf 'PASS %s\n' "$1"
@@ -180,9 +222,16 @@ test_normalize_release_version() {
 
 printf 'Minomeet installer tests\n'
 
-assert_success "macOS 10.13 is accepted at the declared minimum" version_at_least "10.13" "10.13"
+assert_success "Intel macOS 10.13 is accepted at the declared minimum" version_at_least "10.13" "10.13"
+assert_success "Apple Silicon macOS 11 is accepted at the declared minimum" version_at_least "11.0" "11.0"
 assert_success "newer major macOS versions are accepted" version_at_least "27.0.1" "10.13"
 assert_failure "macOS 10.12 is rejected" version_at_least "10.12.6" "10.13"
+assert_success "Apple Silicon target is supported on macOS 11" target_compatibility_supported "11.0" "aarch64" "1" "0"
+assert_failure "Apple Silicon target rejects macOS 10.15" target_compatibility_supported "10.15.7" "aarch64" "1" "0"
+assert_failure "Apple Silicon target is rejected on Intel hardware" target_compatibility_supported "13.0" "aarch64" "0" "0"
+assert_success "Intel target runs on Intel macOS 10.13" target_compatibility_supported "10.13" "x64" "0" "0"
+assert_success "Intel target on Apple Silicon requires and accepts Rosetta" target_compatibility_supported "11.0" "x64" "1" "1"
+assert_failure "Intel target on Apple Silicon is rejected without Rosetta" target_compatibility_supported "11.0" "x64" "1" "0"
 assert_success "stable v-prefixed release tags are accepted" valid_release_version "v0.1.30"
 assert_success "stable unprefixed release tags are accepted" valid_release_version "0.1.30"
 assert_failure "prerelease tags are rejected" valid_release_version "v0.1.31-rc.1"
@@ -214,10 +263,17 @@ assert_success "latest stable release metadata requires the exact architecture a
 assert_failure "draft and prerelease releases are rejected" test_prerelease_rejected
 assert_failure "the wrong architecture asset is rejected" test_wrong_architecture_rejected
 assert_success "piped installer supports stdin execution with nounset enabled" test_stdin_help
+assert_success "--version prints the installer version" test_version_option
+assert_success "--version vX.Y.Z selects a normalized stable release" test_specific_version_option
+assert_success "--app-version and --arch select the requested release and architecture" test_app_version_and_arch_options
+assert_success "--check, --dry-run, and --no-launch options parse correctly" test_all_boolean_options
+assert_failure "unsupported --arch values are rejected" test_invalid_arch_option
+assert_failure "--check and --dry-run cannot be combined" test_check_and_dry_run_conflict
 
 MOCK_UNAME="arm64"
 MOCK_ARM_CAPABLE="1"
 MOCK_TRANSLATED="0"
+MOCK_ROSETTA_AVAILABLE="0"
 ARCH_OVERRIDE=""
 uname() { [ "$1" = "-m" ] && printf '%s\n' "$MOCK_UNAME" || printf 'Darwin\n'; }
 sysctl() {
@@ -226,6 +282,9 @@ sysctl() {
     sysctl.proc_translated) printf '%s\n' "$MOCK_TRANSLATED" ;;
     *) return 1 ;;
   esac
+}
+arch() {
+  [ "$1" = "-x86_64" ] && [ "$2" = "/usr/bin/true" ] && [ "$MOCK_ROSETTA_AVAILABLE" = "1" ]
 }
 detect_architecture >/dev/null
 assert_architecture "aarch64" "Apple Silicon selects the aarch64 DMG"
@@ -241,6 +300,16 @@ assert_architecture "aarch64" "Rosetta on Apple Silicon defaults to the native a
 ARCH_OVERRIDE="x64"
 detect_architecture >/dev/null
 assert_architecture "x64" "Rosetta users can explicitly select the Intel x64 DMG"
+MOCK_UNAME="arm64"
+MOCK_ARM_CAPABLE="1"
+MOCK_TRANSLATED="0"
+MOCK_ROSETTA_AVAILABLE="0"
+detect_architecture >/dev/null
+assert_failure "Intel override on Apple Silicon is rejected without Rosetta" target_compatibility_supported "11.0" "x64" "$ARM_CAPABLE" "$ROSETTA_AVAILABLE"
+MOCK_ROSETTA_AVAILABLE="1"
+detect_architecture >/dev/null
+assert_success "Intel override on Apple Silicon is accepted with Rosetta" target_compatibility_supported "11.0" "x64" "$ARM_CAPABLE" "$ROSETTA_AVAILABLE"
+ARCH_OVERRIDE=""
 
 fixture_app "$temp_root/source/Minomeet.app" "0.1.30"
 assert_success "fresh installation copies and verifies the app" test_user_data_preserved
