@@ -159,6 +159,11 @@ test(metrics.metrics.latestRelease.evidence.sha256Manifest === evidenceFromAsset
 
 const userFacingHtml = htmlFiles.map((file) => readFile(file, 'utf8'));
 const htmlContent = (await Promise.all(userFacingHtml)).join('\n');
+const downloadPage = await readFile(join(site, 'download/index.html'), 'utf8');
+const securityPage = await readFile(join(site, 'security/index.html'), 'utf8');
+test(/Updating from v0\.1\.30 or earlier\?[\s\S]*?v0\.1\.31 changed the updater signing key/i.test(downloadPage), 'download page explains the one-time updater-key migration');
+test(/Manual update required for versions v0\.1\.30 and earlier[\s\S]*?v0\.1\.31 changed the updater signing key/i.test(securityPage), 'security page documents the one-time updater-key migration');
+test(/SHA-256 checksums/i.test(downloadPage) && /latest release over your existing app/i.test(securityPage), 'manual update guidance includes checksum verification and installing over the existing app');
 test(!/xattr\s+-[dr]\s+com\.apple\.quarantine/i.test(htmlContent), 'website does not recommend removing macOS quarantine');
 test(/https:\/\/minomeet\.in\/install\.sh/.test(htmlContent), 'homepage and download page advertise the official macOS installer endpoint');
 test(/install-cta\.js/.test(htmlContent), 'platform-aware install command script is loaded by user-facing pages');
