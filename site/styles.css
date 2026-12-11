@@ -2527,6 +2527,10 @@ h3 { font-size: 20px; line-height: 1.25; }
 :root[data-theme="dark"] .security-run-state[data-state="failed"], :root[data-theme="dark"] .release-evidence-list [data-state="missing"] { color: #fca5a5; }
 .release-evidence-list strong { max-width: 230px; color: var(--muted); font-size: 12px; font-weight: 600; text-align: right; }
 .security-note { margin: 17px 0 0; color: var(--muted) !important; font-size: 12px !important; }
+.manual-upgrade-notice { display: grid; gap: 10px; margin: 20px 0; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--accent-soft); }
+.manual-upgrade-notice p { margin: 0; color: var(--body); font-size: 13px; }
+.manual-upgrade-notice strong { color: var(--text); }
+.manual-upgrade-notice .text-link { width: fit-content; }
 .security-panel > h3 { margin: 24px 0 12px; font-size: 17px; }
 .security-asset-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
 .security-asset-list li { min-width: 0; overflow-wrap: anywhere; font: 11px/1.55 var(--mono); }

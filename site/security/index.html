@@ -42,7 +42,11 @@
 
         <section class="security-panel" aria-labelledby="release-evidence-title">
           <div class="security-panel-head"><div><p class="section-kicker">Release verification</p><h2 id="release-evidence-title">What is in the current release?</h2></div><a class="text-link" data-release-page-link href="https://github.com/shareefmx/Minomeet/releases">Open release <span aria-hidden="true">↗</span></a></div>
-          <p>Latest stable: <strong data-latest-release>v0.1.30</strong> <span data-release-published>Loading release date…</span><span data-release-freshness></span></p>
+          <p>Latest stable: <strong data-latest-release>v0.1.31</strong> <span data-release-published>Loading release date…</span><span data-release-freshness></span></p>
+          <aside class="manual-upgrade-notice" aria-label="One-time updater key change">
+            <p><strong>Manual update required for versions v0.1.30 and earlier.</strong> Minomeet v0.1.31 changed the updater signing key, so these versions cannot update in-app. Install the latest release over your existing app once and verify its SHA-256 checksum. Your meeting data remains in its existing location; in-app updates work again after this install.</p>
+            <a class="text-link" href="download/">Review the download and upgrade steps <span aria-hidden="true">→</span></a>
+          </aside>
           <ul class="release-evidence-list">
             <li><span>SHA-256 checksum manifest</span><strong data-release-asset="sha256Manifest">Checking…</strong></li>
             <li><span>Sigstore signature bundle for checksum manifest</span><strong data-release-asset="sigstoreManifestBundle">Checking…</strong></li>
