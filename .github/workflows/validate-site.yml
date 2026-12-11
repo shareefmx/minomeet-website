@@ -63,3 +63,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: ./site/install.ps1 -DryRun -NoLaunch
+
+  macos-installer:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Cosign for release evidence verification
+        uses: sigstore/cosign-installer@c56c2d3e59e4281cc41dea2217323ba5694b171e # v3.8.0
+
+      - name: Verify the current macOS release without installing it
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash site/install.sh --dry-run --no-launch

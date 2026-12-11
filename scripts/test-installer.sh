@@ -50,6 +50,25 @@ test_invalid_checksum_rejected() {
   read_manifest_checksum "$temp_root/bad-SHA256SUMS.txt" "Minomeet_0.1.30_aarch64.dmg" >/dev/null 2>&1
 }
 
+test_github_api_token_config() {
+  local test_root="$temp_root/token-config"
+  mkdir -p "$test_root"
+  (
+    TEMP_ROOT="$test_root"
+    GITHUB_TOKEN='ghs_example.token~+/=='
+    GH_TOKEN=''
+    configure_github_api
+    local mode
+    if [ "$(uname -s)" = "Darwin" ]; then
+      mode="$(stat -f '%Lp' "$GITHUB_API_CONFIG")"
+    else
+      mode="$(stat -c '%a' "$GITHUB_API_CONFIG")"
+    fi
+    [ "$mode" = "600" ] &&
+      [ "$(cat "$GITHUB_API_CONFIG")" = 'header = "Authorization: Bearer ghs_example.token~+/=="' ]
+  )
+}
+
 test_duplicate_checksum_rejected() {
   read_manifest_checksum "$temp_root/duplicate-SHA256SUMS.txt" "Minomeet_0.1.30_aarch64.dmg" >/dev/null 2>&1
 }
@@ -168,6 +187,9 @@ assert_success "stable v-prefixed release tags are accepted" valid_release_versi
 assert_success "stable unprefixed release tags are accepted" valid_release_version "0.1.30"
 assert_failure "prerelease tags are rejected" valid_release_version "v0.1.31-rc.1"
 assert_failure "path traversal release tags are rejected" valid_release_version "../v0.1.30"
+assert_success "RFC 6750 bearer tokens with punctuation are accepted" valid_bearer_token 'ghs_example.token~+/=='
+assert_failure "bearer tokens containing header injection are rejected" valid_bearer_token $'token\r\nInjected: true'
+assert_success "GitHub API tokens use a private curl config" test_github_api_token_config
 assert_success "release tags normalize to the canonical v prefix" test_normalize_release_version
 assert_success "HTTPS GitHub release URLs are accepted" validate_https_url "https://github.com/shareefmx/Minomeet/releases" "github.com"
 assert_failure "plain HTTP is rejected" validate_https_url "http://github.com/shareefmx/Minomeet/releases" "github.com"
