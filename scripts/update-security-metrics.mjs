@@ -94,12 +94,12 @@ export async function updateMetrics(fetchCapture = capture) {
 
   const score = scorecardResult.ok ? Number(scorecardResult.value.score) : null;
   const scorecard = record(previous?.metrics?.scorecard, Number.isFinite(score) && score >= 0 && score <= 10 ? { value: score, max: 10 } : null,
-    checkedAt, scorecardResult.ok ? scorecardResult.value.date : null, 'https://github.com/ossf/scorecard');
+    checkedAt, scorecardResult.ok ? scorecardResult.value.date : null, 'https://scorecard.dev/viewer/?uri=github.com/' + repository);
 
   const level = bestPracticesResult.ok ? bestPracticesResult.value.badge_level : null;
   const bestPractices = record(previous?.metrics?.bestPractices, ['passing', 'silver', 'gold'].includes(level)
     ? { value: level[0].toUpperCase() + level.slice(1) } : null, checkedAt,
-  bestPracticesResult.ok ? bestPracticesResult.value.updated_at : null, 'https://www.bestpractices.dev/projects/17654');
+  bestPracticesResult.ok ? bestPracticesResult.value.updated_at : null, 'https://www.bestpractices.dev/en/projects/17654/gold');
 
   function coverageRecord(result, previousRecord, url) {
     const source = result.ok ? result.value.totals : null;
@@ -111,8 +111,8 @@ export async function updateMetrics(fetchCapture = capture) {
   }
   const coverage = {
     overall: coverageRecord(overallResult, previous?.metrics?.coverage?.overall, 'https://app.codecov.io/gh/' + repository),
-    frontend: coverageRecord(frontendResult, previous?.metrics?.coverage?.frontend, 'https://app.codecov.io/gh/' + repository + '/flags/frontend'),
-    backend: coverageRecord(backendResult, previous?.metrics?.coverage?.backend, 'https://app.codecov.io/gh/' + repository + '/flags/backend'),
+    frontend: coverageRecord(frontendResult, previous?.metrics?.coverage?.frontend, 'https://app.codecov.io/gh/' + repository),
+    backend: coverageRecord(backendResult, previous?.metrics?.coverage?.backend, 'https://app.codecov.io/gh/' + repository),
   };
 
   const reuseText = reuseResult.ok ? reuseResult.value : '';

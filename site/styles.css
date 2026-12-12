@@ -2513,6 +2513,8 @@ h3 { font-size: 20px; line-height: 1.25; }
 .trust-card strong { color: var(--text); font-size: clamp(20px, 2.3vw, 28px); line-height: 1.15; letter-spacing: -.035em; }
 .trust-card > span:nth-of-type(2) { min-height: 32px; color: var(--muted); font-size: 11px; line-height: 1.45; }
 .trust-card a { font-size: 12px; font-weight: 600; }
+.trust-link-list { display: flex; flex-wrap: wrap; gap: 7px 14px; }
+.trust-link-list a { color: var(--muted); font-size: 11px; font-weight: 550; }
 .trust-updated { margin: 17px 0 0; color: var(--muted); font-size: 12px; }
 .security-content { padding-top: 44px; }
 .security-intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 23px; }

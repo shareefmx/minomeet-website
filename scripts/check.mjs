@@ -163,8 +163,24 @@ test(metrics.metrics.latestRelease.evidence.sha256Manifest === evidenceFromAsset
 
 const userFacingHtml = htmlFiles.map((file) => readFile(file, 'utf8'));
 const htmlContent = (await Promise.all(userFacingHtml)).join('\n');
+const homepage = await readFile(join(site, 'index.html'), 'utf8');
 const downloadPage = await readFile(join(site, 'download/index.html'), 'utf8');
 const securityPage = await readFile(join(site, 'security/index.html'), 'utf8');
+const publicEvidenceUrls = [
+  'https://www.bestpractices.dev/en/projects/17654/gold',
+  'https://www.bestpractices.dev/en/projects/17654/passing',
+  'https://www.bestpractices.dev/en/projects/17654/silver',
+  'https://scorecard.dev/viewer/?uri=github.com/shareefmx/Minomeet',
+  'https://api.reuse.software/info/github.com/shareefmx/Minomeet',
+  'https://app.codecov.io/gh/shareefmx/Minomeet',
+];
+for (const url of publicEvidenceUrls) {
+  test(homepage.includes('href="' + url + '"'), 'homepage links evidence to ' + url);
+  test(securityPage.includes('href="' + url + '"'), 'security page links evidence to ' + url);
+}
+test(homepage.indexOf('data-quick-install') < homepage.indexOf('data-release-summary'), 'homepage verified installer appears before the latest-release cards');
+test(downloadPage.indexOf('data-quick-install') < downloadPage.indexOf('data-release-summary'), 'download page verified installer appears before the latest-release cards');
+test(/<h1 class="page-title">Security &amp; Trust<\/h1>/.test(securityPage), 'security page uses the Security & Trust heading');
 test(/Updating from v0\.1\.30 or earlier\?[\s\S]*?v0\.1\.31 changed the updater signing key/i.test(downloadPage), 'download page explains the one-time updater-key migration');
 test(/Manual update required for versions v0\.1\.30 and earlier[\s\S]*?v0\.1\.31 changed the updater signing key/i.test(securityPage), 'security page documents the one-time updater-key migration');
 test(/SHA-256 checksums/i.test(downloadPage) && /latest release over your existing app/i.test(securityPage), 'manual update guidance includes checksum verification and installing over the existing app');
