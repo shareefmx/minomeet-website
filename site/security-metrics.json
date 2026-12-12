@@ -10,7 +10,7 @@
       "checkedAt": "2026-12-11T17:52:12.768Z",
       "lastSuccessfulCheck": "2026-12-11T17:52:12.768Z",
       "sourceUpdatedAt": "2026-12-11T13:26:56Z",
-      "url": "https://github.com/ossf/scorecard"
+      "url": "https://scorecard.dev/viewer/?uri=github.com/shareefmx/Minomeet"
     },
     "bestPractices": {
       "value": "Gold",
@@ -18,7 +18,7 @@
       "checkedAt": "2026-12-11T17:52:12.768Z",
       "lastSuccessfulCheck": "2026-12-11T17:52:12.768Z",
       "sourceUpdatedAt": "2026-12-08T01:33:53.995Z",
-      "url": "https://www.bestpractices.dev/projects/17654"
+      "url": "https://www.bestpractices.dev/en/projects/17654/gold"
     },
     "coverage": {
       "overall": {
@@ -39,7 +39,7 @@
         "status": "current",
         "checkedAt": "2026-12-11T17:52:12.768Z",
         "lastSuccessfulCheck": "2026-12-11T17:52:12.768Z",
-        "url": "https://app.codecov.io/gh/shareefmx/Minomeet/flags/frontend"
+        "url": "https://app.codecov.io/gh/shareefmx/Minomeet"
       },
       "backend": {
         "value": 75.75,
@@ -49,7 +49,7 @@
         "status": "current",
         "checkedAt": "2026-12-11T17:52:12.768Z",
         "lastSuccessfulCheck": "2026-12-11T17:52:12.768Z",
-        "url": "https://app.codecov.io/gh/shareefmx/Minomeet/flags/backend"
+        "url": "https://app.codecov.io/gh/shareefmx/Minomeet"
       }
     },
     "reuse": {

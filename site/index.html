@@ -677,11 +677,11 @@ Here is a summary of our key decisions:
           <p class="section-lede">Live data from independent security, licensing, and coverage services. Each figure links to its source.</p>
         </div>
         <div class="trust-grid">
-          <article class="trust-card"><span class="trust-label">OpenSSF Scorecard</span><strong data-security-metric="scorecard">7.1 / 10</strong><span data-security-status="scorecard">Source checked at build</span><a href="https://github.com/ossf/scorecard" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a></article>
-          <article class="trust-card"><span class="trust-label">OpenSSF Best Practices</span><strong data-security-metric="bestPractices">Gold</strong><span data-security-status="bestPractices">Source checked at build</span><a href="https://www.bestpractices.dev/projects/17654" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">OpenSSF Scorecard</span><strong data-security-metric="scorecard">7.1 / 10</strong><span data-security-status="scorecard">Source checked at build</span><a href="https://scorecard.dev/viewer/?uri=github.com/shareefmx/Minomeet" target="_blank" rel="noopener">View repository score <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">OpenSSF Best Practices</span><strong data-security-metric="bestPractices">Gold</strong><span data-security-status="bestPractices">Source checked at build</span><a href="https://www.bestpractices.dev/en/projects/17654/gold" target="_blank" rel="noopener">View Gold assessment <span aria-hidden="true">↗</span></a><div class="trust-link-list"><a href="https://www.bestpractices.dev/en/projects/17654/passing" target="_blank" rel="noopener">Passing practices</a><a href="https://www.bestpractices.dev/en/projects/17654/silver" target="_blank" rel="noopener">Silver assessment history</a></div></article>
           <article class="trust-card"><span class="trust-label">Test coverage · overall</span><strong data-security-metric="coverage.overall">80.05%</strong><span data-security-status="coverage.overall">Codecov · main branch</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet" target="_blank" rel="noopener">View coverage <span aria-hidden="true">↗</span></a></article>
-          <article class="trust-card"><span class="trust-label">Test coverage · frontend</span><strong data-security-metric="coverage.frontend">91.08%</strong><span data-security-status="coverage.frontend">Codecov · frontend flag</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet/flags/frontend" target="_blank" rel="noopener">View frontend <span aria-hidden="true">↗</span></a></article>
-          <article class="trust-card"><span class="trust-label">Test coverage · backend</span><strong data-security-metric="coverage.backend">75.76%</strong><span data-security-status="coverage.backend">Codecov · backend flag</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet/flags/backend" target="_blank" rel="noopener">View backend <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">Test coverage · frontend</span><strong data-security-metric="coverage.frontend">91.08%</strong><span data-security-status="coverage.frontend">Codecov · frontend flag</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet" target="_blank" rel="noopener">View frontend <span aria-hidden="true">↗</span></a></article>
+          <article class="trust-card"><span class="trust-label">Test coverage · backend</span><strong data-security-metric="coverage.backend">75.76%</strong><span data-security-status="coverage.backend">Codecov · backend flag</span><a href="https://app.codecov.io/gh/shareefmx/Minomeet" target="_blank" rel="noopener">View backend <span aria-hidden="true">↗</span></a></article>
           <article class="trust-card"><span class="trust-label">REUSE licensing</span><strong data-security-metric="reuse">983 / 983 files</strong><span data-security-status="reuse">Compliant with REUSE specification</span><a href="https://api.reuse.software/info/github.com/shareefmx/Minomeet" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a></article>
         </div>
         <p class="trust-updated" data-security-updated>Metrics are checked during the website build. <a href="security/">Read methodology, release evidence, and limitations.</a></p>
@@ -824,6 +824,33 @@ Here is a summary of our key decisions:
           <div><p class="section-kicker">Desktop app</p><h2 class="section-title" id="download-title">Choose your platform.</h2></div>
           <p class="section-lede" data-release-message role="status" aria-live="polite">Checking the latest GitHub release…</p>
         </div>
+        <div class="install-cta-sec" id="quick-install" data-quick-install>
+          <div class="install-cta-panel">
+            <div class="install-cta-copy">
+              <p class="section-kicker" data-install-platform>macOS · verified installer</p>
+              <h2 class="section-title" id="quick-install-title" data-install-title>Install Minomeet on your Mac.</h2>
+              <p class="section-lede" data-install-description>The official installer selects the correct Intel or Apple Silicon build, checks the macOS minimum and Rosetta support, and verifies the latest stable release before installation.</p>
+            </div>
+            <div class="install-platform-tabs" role="tablist" aria-label="Choose an installer platform">
+              <button class="btn btn-secondary btn-small" id="home-install-macos-tab" type="button" role="tab" aria-selected="true" aria-controls="home-install-panel" tabindex="0" data-install-choice="macos">macOS</button>
+              <button class="btn btn-secondary btn-small" id="home-install-windows-tab" type="button" role="tab" aria-selected="false" aria-controls="home-install-panel" tabindex="-1" data-install-choice="windows">Windows</button>
+              <button class="btn btn-secondary btn-small" id="home-install-linux-tab" type="button" role="tab" aria-selected="false" aria-controls="home-install-panel" tabindex="-1" data-install-choice="linux">Linux</button>
+            </div>
+            <div class="install-command" data-install-command role="tabpanel" id="home-install-panel" aria-labelledby="home-install-macos-tab" tabindex="0">
+              <div class="install-command-top"><span data-install-shell>Terminal · Intel macOS 10.13+ · Apple Silicon macOS 11+</span><button class="btn btn-secondary btn-small" type="button" data-copy-install>Copy command</button></div>
+              <pre tabindex="0" aria-label="Quick-install command"><code data-install-code>(d=$(mktemp -d) &amp;&amp; trap 'rm -rf "$d"' EXIT &amp;&amp; curl -fsSL https://minomeet.in/install.sh -o "$d/install.sh" &amp;&amp; bash "$d/install.sh")</code></pre>
+              <p class="install-command-status" data-copy-status role="status" aria-live="polite">Downloads the installer script over HTTPS, then checks the official stable release and checksum.</p>
+            </div>
+            <div class="install-cta-actions"><a class="btn btn-primary" data-install-download href="download/">Choose a download</a><a class="text-link" data-installer-source href="/install.sh">Inspect the macOS installer source</a><a class="text-link" href="security/">Review security and release evidence <span aria-hidden="true">→</span></a></div>
+          </div>
+          <aside class="manual-upgrade-notice" aria-label="One-time updater key change">
+            <p><strong>Updating from v0.1.30 or earlier?</strong> Those versions cannot verify the v0.1.31 updater signature. Install the latest official package over your existing app once; do not uninstall or remove data. Verify the package against the release checksum manifest first.</p>
+            <a class="text-link" href="https://github.com/shareefmx/Minomeet/releases/latest" target="_blank" rel="noopener">Get the latest release <span aria-hidden="true">↗</span></a>
+          </aside>
+          <aside class="platform-signing-note" aria-label="Platform signing notice">
+            <p><strong>Platform signing:</strong> Minomeet currently has no paid Apple Developer Program membership or trusted Windows publisher certificate. Gatekeeper and SmartScreen may show prompts. Download only from official releases and verify checksums. Do not remove quarantine or disable SmartScreen; stop for malware, invalid-signature, or damaged-file warnings. Checksums, Sigstore, attestations, and SBOMs do not replace platform signing or notarization and do not by themselves prove an app safe or dangerous.</p>
+          </aside>
+        </div>
         <div class="release-summary" data-release-summary>
           <div><span class="release-summary-label">Latest GitHub release</span><strong data-release-version>Checking…</strong><time data-release-date hidden></time></div>
           <a class="text-link" data-release-link href="https://github.com/shareefmx/Minomeet/releases" target="_blank" rel="noopener">Open release page <span aria-hidden="true">↗</span></a>
@@ -843,36 +870,6 @@ Here is a summary of our key decisions:
           </article>
         </div>
         <p class="release-help">Downloads are listed only when a file is attached to the latest release. <a href="changelog/">Read the changelog</a>.</p>
-      </div>
-    </section>
-
-    <section class="sec install-cta-sec" id="quick-install" aria-labelledby="quick-install-title" data-quick-install>
-      <div class="wrap">
-        <div class="install-cta-panel">
-          <div class="install-cta-copy">
-            <p class="section-kicker" data-install-platform>macOS installer</p>
-            <h2 class="section-title" id="quick-install-title" data-install-title>Get started in one step.</h2>
-            <p class="section-lede" data-install-description>Use the official installer to detect your Mac, download the latest stable release, and verify its SHA-256 checksum before installation.</p>
-          </div>
-          <div class="install-platform-tabs" role="tablist" aria-label="Choose an installer platform">
-            <button class="btn btn-secondary btn-small" id="home-install-macos-tab" type="button" role="tab" aria-selected="true" aria-controls="home-install-panel" tabindex="0" data-install-choice="macos">macOS</button>
-            <button class="btn btn-secondary btn-small" id="home-install-windows-tab" type="button" role="tab" aria-selected="false" aria-controls="home-install-panel" tabindex="-1" data-install-choice="windows">Windows</button>
-            <button class="btn btn-secondary btn-small" id="home-install-linux-tab" type="button" role="tab" aria-selected="false" aria-controls="home-install-panel" tabindex="-1" data-install-choice="linux">Linux</button>
-          </div>
-          <div class="install-command" data-install-command role="tabpanel" id="home-install-panel" aria-labelledby="home-install-macos-tab" tabindex="0">
-            <div class="install-command-top"><span data-install-shell>Terminal · Intel macOS 10.13+ · Apple Silicon macOS 11+</span><button class="btn btn-secondary btn-small" type="button" data-copy-install>Copy command</button></div>
-            <pre tabindex="0" aria-label="Quick-install command"><code data-install-code>(d=$(mktemp -d) &amp;&amp; trap 'rm -rf "$d"' EXIT &amp;&amp; curl -fsSL https://minomeet.in/install.sh -o "$d/install.sh" &amp;&amp; bash "$d/install.sh")</code></pre>
-            <p class="install-command-status" data-copy-status role="status" aria-live="polite">Downloads the installer script over HTTPS, then checks the official stable release and checksum.</p>
-          </div>
-          <div class="install-cta-actions"><a class="btn btn-primary" data-install-download href="download/">Choose a download</a><a class="text-link" data-installer-source href="/install.sh">Inspect the macOS installer source</a><a class="text-link" href="security/">Review security and release evidence <span aria-hidden="true">→</span></a></div>
-        </div>
-        <aside class="manual-upgrade-notice" aria-label="One-time updater key change">
-          <p><strong>Updating from v0.1.30 or earlier?</strong> Those versions cannot verify the v0.1.31 updater signature. Install the latest official package over your existing app once; do not uninstall or remove data. Verify the package against the release checksum manifest first.</p>
-          <a class="text-link" href="https://github.com/shareefmx/Minomeet/releases/latest" target="_blank" rel="noopener">Get the latest release <span aria-hidden="true">↗</span></a>
-        </aside>
-        <aside class="platform-signing-note" aria-label="Platform signing notice">
-          <p><strong>Platform signing:</strong> Minomeet currently has no paid Apple Developer Program membership or trusted Windows publisher certificate. Gatekeeper and SmartScreen may show prompts. Download only from official releases and verify checksums. Do not remove quarantine or disable SmartScreen; stop for malware, invalid-signature, or damaged-file warnings. Checksums, Sigstore, attestations, and SBOMs do not replace platform signing or notarization and do not by themselves prove an app safe or dangerous.</p>
-        </aside>
       </div>
     </section>
 
