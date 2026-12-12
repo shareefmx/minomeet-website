@@ -263,8 +263,8 @@
 
   var downloadPage = doc.querySelector('[data-release-ui]');
   if (downloadPage) {
-    // v5 invalidates the cached pre-0.1.26 installer list for returning visitors.
-    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v5', validLatest).then(renderDownload);
+    // v6 invalidates cached release metadata so returning visitors see v0.1.32.
+    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v6', validLatest).then(renderDownload);
   }
 
   var fbForm = doc.querySelector('[data-feedback-form]');
@@ -463,7 +463,7 @@
 
   var changelogList = doc.querySelector('#changelog-list');
   if (changelogList) {
-    fetchCached(config.releasesApi, 'minomeet_releases_list_cache_v2', function (value) {
+    fetchCached(config.releasesApi, 'minomeet_releases_list_cache_v3', function (value) {
       return Array.isArray(value);
     }).then(renderChangelog);
   }
