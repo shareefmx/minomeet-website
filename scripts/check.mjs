@@ -111,8 +111,8 @@ const js = await readFile(join(site, 'main.js'), 'utf8');
 test(/prefers-reduced-motion:\s*reduce/.test(css) && /reducedMotion/.test(js), 'reduced motion is respected');
 test(/data-theme="dark"/.test(css) && /localStorage\.setItem\('minomeet-theme'/.test(js), 'light and dark themes are supported and remembered');
 test(/https:\/\/api\.github\.com\/repos\/shareefmx\/Minomeet/.test(await readFile(join(site, 'site-config.js'), 'utf8')), 'GitHub release API is configured for the Minomeet repository');
-test(/minomeet_latest_release_cache_v6/.test(js), 'release cache key is bumped for the 0.1.32 installer list');
-test(/minomeet_releases_list_cache_v3/.test(js), 'changelog cache key is bumped for the 0.1.32 release notes');
+test(/minomeet_latest_release_cache_v7/.test(js), 'release cache key is bumped for the 0.1.33 installer list');
+test(/minomeet_releases_list_cache_v4/.test(js), 'changelog cache key is bumped for the 0.1.33 release notes');
 test(!/backdrop-filter|mix-blend-mode/.test(css), 'stylesheet avoids costly blur and blend effects');
 test((css.match(/will-change\s*:/g) || []).length <= 1, 'stylesheet uses at most one will-change declaration');
 test(!/\b(purple|violet|indigo)\b/i.test(css), 'brand styles avoid purple colors');
@@ -188,7 +188,7 @@ test(/Manual update required for versions v0\.1\.30 and earlier[\s\S]*?v0\.1\.31
 test(/SHA-256 checksums/i.test(downloadPage) && /latest release over your existing app/i.test(securityPage), 'manual update guidance includes checksum verification and installing over the existing app');
 test(!/xattr\s+-[dr]\s+com\.apple\.quarantine/i.test(htmlContent), 'website does not recommend removing macOS quarantine');
 test(/https:\/\/minomeet\.in\/install\.sh/.test(htmlContent), 'homepage and download page advertise the official macOS installer endpoint');
-test(/data-latest-release>v0\.1\.32<\/strong>/.test(securityPage), 'security page fallback identifies the current v0.1.32 release');
+test(/data-latest-release>v0\.1\.33<\/strong>/.test(securityPage), 'security page fallback identifies the current v0.1.33 release');
 test(/install-cta\.js/.test(htmlContent), 'platform-aware install command script is loaded by user-facing pages');
 test(/Do not disable SmartScreen/i.test(htmlContent), 'Windows download instructions preserve SmartScreen');
 

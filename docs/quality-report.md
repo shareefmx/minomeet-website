@@ -2,11 +2,11 @@
 
 # Quality report
 
-Current checks run on 2026-12-13 against Minomeet v0.1.32 and the website worktree.
+Current checks run on 2026-12-13 against Minomeet v0.1.33 and the website worktree.
 
 ## Current status (2026-12-13)
 
-- Latest stable release: v0.1.32, with 20 attached release assets. The current website metrics snapshot reports OpenSSF Scorecard 7.1/10, OpenSSF Best Practices Gold, Codecov overall coverage 80.18%, and 13 current security metrics with 0 stale or unavailable.
+- Latest stable release: v0.1.33, with 20 attached release assets. The current website metrics snapshot reports OpenSSF Scorecard 7.1/10, OpenSSF Best Practices Gold, Codecov overall coverage 80.19%, and 13 current security metrics with 0 stale or unavailable.
 - Website verification: `npm run lint` passed; `npm run check` passed (715/715); `npm test` passed (10 metrics assertions, install CTA checks, feedback privacy checks, 44 macOS installer checks, and 16 Linux installer checks); `npm run typecheck` is not applicable because the site has no TypeScript.
 - Local browser verification: 17 headless Chrome checks passed for navigation, recording demo controls, imports, settings, and modal interactions. Lighthouse scored 98 Performance and 100 Accessibility, Best Practices, and SEO.
 - The six OpenSSF/REUSE/Codecov evidence links and the YouTube demo link return HTTP 200. The root, download, security, privacy, terms, installer, metrics JSON, sitemap, and robots routes returned the expected responses in local HTTP checks.
@@ -60,5 +60,5 @@ Mobile Home metrics: First Contentful Paint 1.1 s, Largest Contentful Paint 1.9 
 - Responsive visual checks and Lighthouse were not rerun against the live domain; those checks used the local server.
 - Ownership/verification of `minomeet.in`, OAuth consent-screen policy URL, Cloud Console resubmission, and Google's acceptance of the updated disclosures.
 - Desktop app linting; `npm run lint` reports that ESLint must be installed.
-- Installer downloads, because the checked release had no installer files attached.
+- Interactive installation of the v0.1.33 desktop packages was not performed. Website installer tests and release checksum/signature verification passed.
 - Whether the two existing public contact addresses are still the preferred addresses.
