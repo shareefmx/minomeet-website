@@ -188,6 +188,7 @@ test(/Manual update required for versions v0\.1\.30 and earlier[\s\S]*?v0\.1\.31
 test(/SHA-256 checksums/i.test(downloadPage) && /latest release over your existing app/i.test(securityPage), 'manual update guidance includes checksum verification and installing over the existing app');
 test(!/xattr\s+-[dr]\s+com\.apple\.quarantine/i.test(htmlContent), 'website does not recommend removing macOS quarantine');
 test(/https:\/\/minomeet\.in\/install\.sh/.test(htmlContent), 'homepage and download page advertise the official macOS installer endpoint');
+test(/data-latest-release>v0\.1\.32<\/strong>/.test(securityPage), 'security page fallback identifies the current v0.1.32 release');
 test(/install-cta\.js/.test(htmlContent), 'platform-aware install command script is loaded by user-facing pages');
 test(/Do not disable SmartScreen/i.test(htmlContent), 'Windows download instructions preserve SmartScreen');
 

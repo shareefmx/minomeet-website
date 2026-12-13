@@ -14,8 +14,9 @@
     "metrics": "node scripts/update-security-metrics.mjs",
     "test:metrics": "node scripts/test-security-metrics.mjs",
     "test:install-cta": "node scripts/test-install-cta.mjs",
+    "test:feedback-privacy": "node scripts/test-feedback-privacy.mjs",
     "test:installer": "bash scripts/test-installer.sh",
     "test:linux-installer": "bash scripts/test-installer-linux.sh",
-    "test": "npm run test:metrics && npm run test:install-cta && npm run test:installer && npm run test:linux-installer"
+    "test": "npm run test:metrics && npm run test:install-cta && npm run test:feedback-privacy && npm run test:installer && npm run test:linux-installer"
   }
 }

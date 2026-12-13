@@ -2345,6 +2345,23 @@ h3 { font-size: 20px; line-height: 1.25; }
   font: inherit;
   font-size: 14px;
 }
+.feedback-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--body);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.feedback-consent input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+.feedback-consent label { color: var(--body); font-size: 13px; font-weight: 400; }
+.feedback-consent a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .feedback-success {
   padding: 12px 14px;
   border-radius: 10px;

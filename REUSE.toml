@@ -1,0 +1,7 @@
+version = 1
+
+[[annotations]]
+path = "package.json"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Muhammed Shareef M <106791424+shareefmx@users.noreply.github.com>"
+SPDX-License-Identifier = "MIT"

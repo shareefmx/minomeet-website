@@ -25,7 +25,7 @@
       <div class="wrap page-hero-inner">
         <p class="section-kicker">Alpha Feedback</p>
         <h1 class="page-title">Help shape Minomeet AI.</h1>
-        <p class="page-lede">Share what works well, what feels rough, or what you want to see next in Minomeet.</p>
+        <p class="page-lede">Share what works well, what feels rough, or what you want to see next in Minomeet. Your name, optional company and role, and feedback may appear publicly on the homepage. Your email is kept private and is never displayed.</p>
       </div>
     </section>
     <section class="page-content">
@@ -52,6 +52,10 @@
           <div class="feedback-field">
             <label for="fb-message">Feedback <span class="req">*</span></label>
             <textarea id="fb-message" name="feedback" rows="5" required placeholder="Tell us about your experience with Minomeet AI..."></textarea>
+          </div>
+          <div class="feedback-consent">
+            <input id="fb-public-consent" name="public_consent" type="checkbox" required value="true">
+            <label for="fb-public-consent">I agree that my name, optional company and role, and feedback may be displayed publicly on the Minomeet homepage. My email address will not be displayed. See the <a href="privacy/">Privacy Policy</a>.</label>
           </div>
           <div class="feedback-form-actions">
             <button type="submit" class="btn btn-primary">Submit Feedback</button>

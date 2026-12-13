@@ -294,8 +294,14 @@
         email: String(fd.get('email') || '').trim(),
         company: String(fd.get('company') || '').trim() || null,
         designation: String(fd.get('designation') || '').trim() || null,
-        feedback: String(fd.get('feedback') || '').trim()
+        feedback: String(fd.get('feedback') || '').trim(),
+        public_consent: fd.get('public_consent') === 'true'
       };
+
+      if (!entry.public_consent) {
+        fbForm.querySelector('[name="public_consent"]').focus();
+        return;
+      }
 
       if (fbSubmit) {
         fbSubmit.disabled = true;
@@ -350,7 +356,7 @@
 
   var feedbackTrack = doc.querySelector('.feedback-track');
   if (feedbackTrack && config.supabaseUrl && config.supabasePublishableKey) {
-    fetch(config.supabaseUrl + '/rest/v1/feedback?select=name,company,designation,feedback&order=created_at.desc&limit=20', {
+    fetch(config.supabaseUrl + '/rest/v1/feedback?select=name,company,designation,feedback,created_at,public_consent&public_consent=eq.true&order=created_at.desc&limit=20', {
       headers: {
         apikey: config.supabasePublishableKey,
         Authorization: 'Bearer ' + config.supabasePublishableKey
