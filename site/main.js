@@ -205,9 +205,19 @@
     });
   }
 
+  function detectPlatform() {
+    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    if (/mac|darwin/i.test(platform)) return 'macos';
+    if (/win/i.test(platform)) return 'windows';
+    if (/linux|x11/i.test(platform)) return 'linux';
+    return null;
+  }
+
   function renderDownload(release) {
     var verified = Boolean(release && typeof release.tag_name === 'string');
     var safeReleasePage = verified && safeUrl(release.html_url) ? safeUrl(release.html_url) : config.releasesUrl;
+    var demoPreview = doc.querySelector('[data-demo-preview]');
+    if (demoPreview) demoPreview.dataset.demoVersion = verified ? release.tag_name : 'latest';
     var platforms = {
       macos: releaseAssets(release, /\.dmg$/i),
       windows: releaseAssets(release, /\.(exe|msi)$/i),
@@ -229,11 +239,16 @@
         ? 'Installer names and availability below are read from the latest GitHub release.'
         : 'The current release could not be checked. Open GitHub to see the latest files.';
     });
+    var currentPlatform = detectPlatform();
     Array.prototype.forEach.call(doc.querySelectorAll('.release-card[data-platform]'), function (card) {
       var platform = card.dataset.platform;
       var assets = platforms[platform] || [];
+      var isCurrentPlatform = platform === currentPlatform;
       var list = card.querySelector('.release-list');
       var note = card.querySelector('.release-message');
+      var currentBadge = card.querySelector('[data-platform-current]');
+      card.classList.toggle('is-current-platform', isCurrentPlatform);
+      if (currentBadge) currentBadge.hidden = !isCurrentPlatform;
       renderAssetList(list, assets);
       if (assets.length) {
         setReleaseStatus(card, 'available', 'Available');

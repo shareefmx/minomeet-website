@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://minomeet.in/sitemap.xml
+Sitemap: https://www.minomeet.in/sitemap.xml

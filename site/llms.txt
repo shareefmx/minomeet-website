@@ -14,11 +14,11 @@ Product details:
 - The website reads download availability and release notes from public GitHub releases.
 
 Pages:
-- [Home](https://minomeet.in/)
-- [Download](https://minomeet.in/download/)
-- [Changelog](https://minomeet.in/changelog/)
-- [Privacy](https://minomeet.in/privacy/)
-- [Terms](https://minomeet.in/terms/)
+- [Home](https://www.minomeet.in/)
+- [Download](https://www.minomeet.in/download/)
+- [Changelog](https://www.minomeet.in/changelog/)
+- [Privacy](https://www.minomeet.in/privacy/)
+- [Terms](https://www.minomeet.in/terms/)
 
 Source and releases:
 - [Application source](https://github.com/shareefmx/Minomeet)

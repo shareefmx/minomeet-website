@@ -120,9 +120,9 @@ test(!/\b(purple|violet|indigo)\b/i.test(css), 'brand styles avoid purple colors
 const manifest = JSON.parse(await readFile(join(site, 'site.webmanifest'), 'utf8'));
 test(manifest.name === 'Minomeet AI', 'web manifest names the product');
 for (const icon of manifest.icons || []) test(await exists(join(site, icon.src)), 'manifest icon exists: ' + icon.src);
-test((await readFile(join(site, 'robots.txt'), 'utf8')).includes('Sitemap: https://minomeet.in/sitemap.xml'), 'robots file points to the sitemap');
-test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://minomeet.in/privacy/'), 'sitemap lists the privacy page');
-test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://minomeet.in/security/'), 'sitemap lists the security and trust page');
+test((await readFile(join(site, 'robots.txt'), 'utf8')).includes('Sitemap: https://www.minomeet.in/sitemap.xml'), 'robots file points to the canonical sitemap');
+test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://www.minomeet.in/privacy/'), 'sitemap lists the privacy page on the canonical host');
+test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://www.minomeet.in/security/'), 'sitemap lists the security and trust page on the canonical host');
 
 const installerPath = join(site, 'install.sh');
 test(await exists(installerPath), 'official macOS installer script exists at /install.sh');
@@ -181,6 +181,7 @@ for (const url of publicEvidenceUrls) {
 }
 test(homepage.indexOf('data-quick-install') < homepage.indexOf('data-release-summary'), 'homepage verified installer appears before the latest-release cards');
 test(downloadPage.indexOf('data-quick-install') < downloadPage.indexOf('data-release-summary'), 'download page verified installer appears before the latest-release cards');
+test(['macos', 'windows', 'linux'].every((platform) => { const start = downloadPage.indexOf('data-platform=\"' + platform + '\"'); return start >= 0 && downloadPage.slice(start, start + 350).includes('data-platform-current'); }), 'download cards identify the visitor platform when it is detected');
 test(/<h1 class="page-title">Security &amp; Trust<\/h1>/.test(securityPage), 'security page uses the Security & Trust heading');
 test(/Updating from v0\.1\.30 or earlier\?[\s\S]*?v0\.1\.31 changed the updater signing key/i.test(downloadPage), 'download page explains the one-time updater-key migration');
 test(/Manual update required for versions v0\.1\.30 and earlier[\s\S]*?v0\.1\.31 changed the updater signing key/i.test(securityPage), 'security page documents the one-time updater-key migration');
