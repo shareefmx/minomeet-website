@@ -2566,3 +2566,67 @@ h3 { font-size: 20px; line-height: 1.25; }
   .security-panel { margin-top: 32px; padding: 20px 16px; }
   .security-workflow-list li, .release-evidence-list li { font-size: 12px; }
 }
+
+/* Mobile homepage layout refinements */
+@media (max-width: 639px) {
+  .demo-sec { display: none; }
+
+  .showcase-row.is-reversed .showcase-media { order: 1; }
+  .showcase-row.is-reversed .showcase-copy { order: 2; }
+
+  .trust-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .trust-card {
+    gap: 7px;
+    padding: 10px 8px;
+  }
+  .trust-label {
+    font-size: 10px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .trust-card strong {
+    font-size: clamp(13px, 3.8vw, 16px);
+    overflow-wrap: anywhere;
+  }
+  .trust-card > span:nth-of-type(2) {
+    min-height: 44px;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+  .trust-card a {
+    font-size: 10px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .trust-link-list {
+    display: grid;
+    gap: 5px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 10px;
+    margin-top: 36px;
+  }
+  .feature-card {
+    min-width: 0;
+    padding-top: 12px;
+  }
+  .feature-index {
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+  .feature-card h3 {
+    font-size: clamp(13px, 3.8vw, 16px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .feature-card p {
+    font-size: 11px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+}
