@@ -205,9 +205,19 @@
     });
   }
 
+  function detectPlatform() {
+    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    if (/mac|darwin/i.test(platform)) return 'macos';
+    if (/win/i.test(platform)) return 'windows';
+    if (/linux|x11/i.test(platform)) return 'linux';
+    return null;
+  }
+
   function renderDownload(release) {
     var verified = Boolean(release && typeof release.tag_name === 'string');
     var safeReleasePage = verified && safeUrl(release.html_url) ? safeUrl(release.html_url) : config.releasesUrl;
+    var demoPreview = doc.querySelector('[data-demo-preview]');
+    if (demoPreview) demoPreview.dataset.demoVersion = verified ? release.tag_name : 'latest';
     var platforms = {
       macos: releaseAssets(release, /\.dmg$/i),
       windows: releaseAssets(release, /\.(exe|msi)$/i),
@@ -229,11 +239,16 @@
         ? 'Installer names and availability below are read from the latest GitHub release.'
         : 'The current release could not be checked. Open GitHub to see the latest files.';
     });
+    var currentPlatform = detectPlatform();
     Array.prototype.forEach.call(doc.querySelectorAll('.release-card[data-platform]'), function (card) {
       var platform = card.dataset.platform;
       var assets = platforms[platform] || [];
+      var isCurrentPlatform = platform === currentPlatform;
       var list = card.querySelector('.release-list');
       var note = card.querySelector('.release-message');
+      var currentBadge = card.querySelector('[data-platform-current]');
+      card.classList.toggle('is-current-platform', isCurrentPlatform);
+      if (currentBadge) currentBadge.hidden = !isCurrentPlatform;
       renderAssetList(list, assets);
       if (assets.length) {
         setReleaseStatus(card, 'available', 'Available');
@@ -263,8 +278,8 @@
 
   var downloadPage = doc.querySelector('[data-release-ui]');
   if (downloadPage) {
-    // v6 invalidates cached release metadata so returning visitors see v0.1.32.
-    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v6', validLatest).then(renderDownload);
+    // v7 invalidates cached release metadata so returning visitors see v0.1.33.
+    fetchCached(config.latestReleaseApi, 'minomeet_latest_release_cache_v7', validLatest).then(renderDownload);
   }
 
   var fbForm = doc.querySelector('[data-feedback-form]');
@@ -279,8 +294,14 @@
         email: String(fd.get('email') || '').trim(),
         company: String(fd.get('company') || '').trim() || null,
         designation: String(fd.get('designation') || '').trim() || null,
-        feedback: String(fd.get('feedback') || '').trim()
+        feedback: String(fd.get('feedback') || '').trim(),
+        public_consent: fd.get('public_consent') === 'true'
       };
+
+      if (!entry.public_consent) {
+        fbForm.querySelector('[name="public_consent"]').focus();
+        return;
+      }
 
       if (fbSubmit) {
         fbSubmit.disabled = true;
@@ -335,7 +356,7 @@
 
   var feedbackTrack = doc.querySelector('.feedback-track');
   if (feedbackTrack && config.supabaseUrl && config.supabasePublishableKey) {
-    fetch(config.supabaseUrl + '/rest/v1/feedback?select=name,company,designation,feedback&order=created_at.desc&limit=20', {
+    fetch(config.supabaseUrl + '/rest/v1/feedback?select=name,company,designation,feedback,created_at,public_consent&public_consent=eq.true&order=created_at.desc&limit=20', {
       headers: {
         apikey: config.supabasePublishableKey,
         Authorization: 'Bearer ' + config.supabasePublishableKey
@@ -463,7 +484,7 @@
 
   var changelogList = doc.querySelector('#changelog-list');
   if (changelogList) {
-    fetchCached(config.releasesApi, 'minomeet_releases_list_cache_v3', function (value) {
+    fetchCached(config.releasesApi, 'minomeet_releases_list_cache_v4', function (value) {
       return Array.isArray(value);
     }).then(renderChangelog);
   }

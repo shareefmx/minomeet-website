@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS public.feedback (
   company TEXT,
   designation TEXT,
   feedback TEXT NOT NULL,
+  public_consent BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
@@ -18,7 +19,7 @@ CREATE POLICY "Allow public feedback inserts"
   ON public.feedback
   FOR INSERT
   TO anon, authenticated
-  WITH CHECK (true);
+  WITH CHECK (public_consent IS TRUE);
 
 -- Allow public visitors to read feedback for the homepage marquee
 DROP POLICY IF EXISTS "Allow public feedback reads" ON public.feedback;
@@ -26,7 +27,17 @@ CREATE POLICY "Allow public feedback reads"
   ON public.feedback
   FOR SELECT
   TO anon, authenticated
-  USING (true);
+  USING (public_consent IS TRUE);
+
+-- Keep email private at the database privilege boundary, even for direct REST requests.
+REVOKE ALL PRIVILEGES ON TABLE public.feedback FROM PUBLIC, anon, authenticated;
+REVOKE SELECT (email) ON TABLE public.feedback FROM PUBLIC, anon, authenticated;
+REVOKE ALL PRIVILEGES ON SEQUENCE public.feedback_id_seq FROM PUBLIC, anon, authenticated;
+GRANT SELECT (id, name, company, designation, feedback, created_at, public_consent)
+  ON TABLE public.feedback TO anon, authenticated;
+GRANT INSERT (name, email, company, designation, feedback, public_consent)
+  ON TABLE public.feedback TO anon, authenticated;
+GRANT USAGE ON SEQUENCE public.feedback_id_seq TO anon, authenticated;
 
 -- Remove test row if present
 DELETE FROM public.feedback WHERE email = 'test@minomeet.in';

@@ -3,7 +3,7 @@ window.siteConfig = Object.freeze({
   name: 'Minomeet AI',
   tagline: 'Meetings in. Minutes out.',
   description: 'Minomeet is a privacy-first desktop meeting assistant with on-device transcription, Minutes of Meeting, and local storage.',
-  siteUrl: 'https://minomeet.in',
+  siteUrl: 'https://www.minomeet.in',
   contactEmail: 'info@minomeet.in',
   secondaryContactEmail: 'shareef@minomeet.in',
   repositoryUrl: 'https://github.com/shareefmx/Minomeet',

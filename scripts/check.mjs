@@ -111,8 +111,8 @@ const js = await readFile(join(site, 'main.js'), 'utf8');
 test(/prefers-reduced-motion:\s*reduce/.test(css) && /reducedMotion/.test(js), 'reduced motion is respected');
 test(/data-theme="dark"/.test(css) && /localStorage\.setItem\('minomeet-theme'/.test(js), 'light and dark themes are supported and remembered');
 test(/https:\/\/api\.github\.com\/repos\/shareefmx\/Minomeet/.test(await readFile(join(site, 'site-config.js'), 'utf8')), 'GitHub release API is configured for the Minomeet repository');
-test(/minomeet_latest_release_cache_v6/.test(js), 'release cache key is bumped for the 0.1.32 installer list');
-test(/minomeet_releases_list_cache_v3/.test(js), 'changelog cache key is bumped for the 0.1.32 release notes');
+test(/minomeet_latest_release_cache_v7/.test(js), 'release cache key is bumped for the 0.1.33 installer list');
+test(/minomeet_releases_list_cache_v4/.test(js), 'changelog cache key is bumped for the 0.1.33 release notes');
 test(!/backdrop-filter|mix-blend-mode/.test(css), 'stylesheet avoids costly blur and blend effects');
 test((css.match(/will-change\s*:/g) || []).length <= 1, 'stylesheet uses at most one will-change declaration');
 test(!/\b(purple|violet|indigo)\b/i.test(css), 'brand styles avoid purple colors');
@@ -120,9 +120,9 @@ test(!/\b(purple|violet|indigo)\b/i.test(css), 'brand styles avoid purple colors
 const manifest = JSON.parse(await readFile(join(site, 'site.webmanifest'), 'utf8'));
 test(manifest.name === 'Minomeet AI', 'web manifest names the product');
 for (const icon of manifest.icons || []) test(await exists(join(site, icon.src)), 'manifest icon exists: ' + icon.src);
-test((await readFile(join(site, 'robots.txt'), 'utf8')).includes('Sitemap: https://minomeet.in/sitemap.xml'), 'robots file points to the sitemap');
-test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://minomeet.in/privacy/'), 'sitemap lists the privacy page');
-test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://minomeet.in/security/'), 'sitemap lists the security and trust page');
+test((await readFile(join(site, 'robots.txt'), 'utf8')).includes('Sitemap: https://www.minomeet.in/sitemap.xml'), 'robots file points to the canonical sitemap');
+test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://www.minomeet.in/privacy/'), 'sitemap lists the privacy page on the canonical host');
+test((await readFile(join(site, 'sitemap.xml'), 'utf8')).includes('https://www.minomeet.in/security/'), 'sitemap lists the security and trust page on the canonical host');
 
 const installerPath = join(site, 'install.sh');
 test(await exists(installerPath), 'official macOS installer script exists at /install.sh');
@@ -181,12 +181,14 @@ for (const url of publicEvidenceUrls) {
 }
 test(homepage.indexOf('data-quick-install') < homepage.indexOf('data-release-summary'), 'homepage verified installer appears before the latest-release cards');
 test(downloadPage.indexOf('data-quick-install') < downloadPage.indexOf('data-release-summary'), 'download page verified installer appears before the latest-release cards');
+test(['macos', 'windows', 'linux'].every((platform) => { const start = downloadPage.indexOf('data-platform=\"' + platform + '\"'); return start >= 0 && downloadPage.slice(start, start + 350).includes('data-platform-current'); }), 'download cards identify the visitor platform when it is detected');
 test(/<h1 class="page-title">Security &amp; Trust<\/h1>/.test(securityPage), 'security page uses the Security & Trust heading');
 test(/Updating from v0\.1\.30 or earlier\?[\s\S]*?v0\.1\.31 changed the updater signing key/i.test(downloadPage), 'download page explains the one-time updater-key migration');
 test(/Manual update required for versions v0\.1\.30 and earlier[\s\S]*?v0\.1\.31 changed the updater signing key/i.test(securityPage), 'security page documents the one-time updater-key migration');
 test(/SHA-256 checksums/i.test(downloadPage) && /latest release over your existing app/i.test(securityPage), 'manual update guidance includes checksum verification and installing over the existing app');
 test(!/xattr\s+-[dr]\s+com\.apple\.quarantine/i.test(htmlContent), 'website does not recommend removing macOS quarantine');
 test(/https:\/\/minomeet\.in\/install\.sh/.test(htmlContent), 'homepage and download page advertise the official macOS installer endpoint');
+test(/data-latest-release>v0\.1\.33<\/strong>/.test(securityPage), 'security page fallback identifies the current v0.1.33 release');
 test(/install-cta\.js/.test(htmlContent), 'platform-aware install command script is loaded by user-facing pages');
 test(/Do not disable SmartScreen/i.test(htmlContent), 'Windows download instructions preserve SmartScreen');
 

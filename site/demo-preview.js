@@ -43,6 +43,7 @@
   var askInput = rootEl.querySelector('[data-mapp-ask-input]');
   var askQ = rootEl.querySelector('[data-demo-ask-q]');
   var askA = rootEl.querySelector('[data-demo-ask-a] p');
+  var askSources = rootEl.querySelector('[data-demo-ask-sources]');
 
   var momTitle = rootEl.querySelector('[data-mapp-mom-title]');
   var momDate = rootEl.querySelector('[data-mapp-mom-date]');
@@ -128,6 +129,17 @@
     'Weekly Product Alignment & PM Group Leadership'
   ];
   var aiTitleIdx = 0;
+  var emailRegenIdx = 0;
+  var EMAIL_REGENERATIONS = [
+    {
+      subj: 'Recap: Product Strategy Discussion & Next Steps',
+      body: 'Hi team,\n\nThanks for today’s productive discussion. Here are the key follow-ups:\n\n• Add “Inspired” to new-hire onboarding (Eric)\n• Gabe Weaver leads the 3rd PM group\n• Complete three customer interviews per quarter\n\nPlease reply if I missed anything.'
+    },
+    {
+      subj: 'Next steps from our product strategy meeting',
+      body: 'Hello everyone,\n\nHere is the recap from our product strategy meeting:\n\n1. Add Inspired to the onboarding materials.\n2. Gabe Weaver will lead the 3rd PM group.\n3. PMs will complete three customer interviews each quarter.\n\nThank you,\nMinomeet'
+    }
+  ];
 
   var EMAIL_TONES = {
     professional: {
@@ -210,7 +222,9 @@
     if (momDate) momDate.textContent = m.date;
     if (momSummaryEl) momSummaryEl.textContent = m.summary;
     if (momDecisionsEl) {
-      momDecisionsEl.innerHTML = m.decisions.map(function (d) { return '<li>' + d + '</li>'; }).join('');
+      momDecisionsEl.innerHTML = m.decisions.map(function (d, index) {
+        return '<li>' + d + '<button type="button" class="mapp-remove-decision" data-mapp-remove-decision aria-label="Remove decision ' + (index + 1) + '">×</button></li>';
+      }).join('');
     }
     noteItems.forEach(function (btn) {
       btn.classList.toggle('is-selected', btn.dataset.mappOpenMeeting === id);
@@ -295,6 +309,11 @@
         : 'Based on your local meeting notes (06:26), the team agreed on the Aug 7th "Inspired" book club, Gabe Weaver leading the 3rd PM group, Dove on monitoring, and 3 customer interviews per quarter.';
     }
     if (askA) askA.textContent = reply;
+    if (askSources) {
+      askSources.textContent = askScope && askScope.value === 'all'
+        ? 'Sources: Product Strategy 00:18–01:37 · Event Support 01:12–02:04 · Integrations 00:42–01:20'
+        : 'Source: Product Strategy, Book Club, and Team Reminders · 00:18, 01:09, 01:37';
+    }
   }
 
   function applyState(stateName) {
@@ -382,6 +401,28 @@
 
   // Interactive clicks inside the app pause auto-tour for 10s so user can explore freely
   rootEl.addEventListener('click', function (e) {
+    var modalBackdrop = e.target.closest('[data-mapp-modal]');
+    if (modalBackdrop && e.target === modalBackdrop) {
+      closeAllMenusAndModals();
+      return;
+    }
+
+    var participantRemove = e.target.closest('[data-mapp-remove-participant]');
+    if (participantRemove) {
+      userCooldownUntil = Date.now() + USER_PAUSE_DURATION;
+      participantRemove.remove();
+      showToast('Participant removed', 'Updated the local meeting draft');
+      return;
+    }
+
+    var decisionRemove = e.target.closest('[data-mapp-remove-decision]');
+    if (decisionRemove) {
+      userCooldownUntil = Date.now() + USER_PAUSE_DURATION;
+      decisionRemove.closest('li').remove();
+      showToast('Decision removed', 'Updated the local meeting draft');
+      return;
+    }
+
     var openMeetingBtn = e.target.closest('[data-mapp-open-meeting]');
     if (openMeetingBtn) {
       userCooldownUntil = Date.now() + USER_PAUSE_DURATION;
@@ -486,7 +527,7 @@
     } else if (action === 'open-settings') {
       openModal('settings');
     } else if (action === 'open-about') {
-      showToast('Minomeet AI v0.1.29', 'Privacy-first · MIT Open Source');
+      showToast('Minomeet AI ' + (rootEl.dataset.demoVersion || 'latest'), 'Privacy-first · MIT Open Source');
     } else if (action === 'close-modals') {
       closeAllMenusAndModals();
     } else if (action === 'copy-transcript' || action === 'copy-email') {
@@ -495,10 +536,27 @@
       showToast('Transcript enhanced', 'Cleaned punctuation & speakers');
     } else if (action === 'regen-mom') {
       runMomProgressThenShow();
+    } else if (action === 'regen-email') {
+      var variant = EMAIL_REGENERATIONS[emailRegenIdx % EMAIL_REGENERATIONS.length];
+      emailRegenIdx += 1;
+      if (emailSubj) emailSubj.value = variant.subj;
+      if (emailBody) emailBody.value = variant.body;
+      showToast('Email regenerated', 'Review and edit the new local draft');
     } else if (action === 'save-doc') {
       showToast('Saved locally', 'Stored in local SQLite');
     } else if (action === 'open-mail') {
       showToast('Mail draft ready', 'Opening default mail app');
+    }
+  });
+
+  rootEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var hasOpenModal = Object.keys(modals).some(function (key) {
+      return modals[key] && modals[key].classList.contains('is-open');
+    });
+    if (hasOpenModal) {
+      e.preventDefault();
+      closeAllMenusAndModals();
     }
   });
 

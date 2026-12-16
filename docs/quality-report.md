@@ -2,7 +2,21 @@
 
 # Quality report
 
-Checks run on 2026-12-01 against the local static site.
+Current checks run on 2026-12-13 against Minomeet v0.1.33 and the website worktree.
+
+## Current status (2026-12-13)
+
+- Latest stable release: v0.1.33, with 20 attached release assets. The current website metrics snapshot reports OpenSSF Scorecard 7.1/10, OpenSSF Best Practices Gold, Codecov overall coverage 80.19%, and 13 current security metrics with 0 stale or unavailable.
+- Website verification: `npm run lint` passed; `npm run check` passed (715/715); `npm test` passed (10 metrics assertions, install CTA checks, feedback privacy checks, 44 macOS installer checks, and 16 Linux installer checks); `npm run typecheck` is not applicable because the site has no TypeScript.
+- Local browser verification: 17 headless Chrome checks passed for navigation, recording demo controls, imports, settings, and modal interactions. Lighthouse scored 98 Performance and 100 Accessibility, Best Practices, and SEO.
+- The six OpenSSF/REUSE/Codecov evidence links and the YouTube demo link return HTTP 200. The root, download, security, privacy, terms, installer, metrics JSON, sitemap, and robots routes returned the expected responses in local HTTP checks.
+- **Production database privacy migration is pending.** An anonymous Supabase REST request asking for the `email` column with `limit=0` was accepted; no feedback rows were retrieved. The current patch adds a consent-gated, column-restricted migration and regression checks, but the migration must be applied and verified against production before deploying the website. See [feedback database privacy migration](feedback-privacy-migration.md).
+- The website worktree has not been deployed to production. The live Supabase permission check and post-deployment verification remain blocked because no Supabase admin session or migration credential is available in this environment.
+- A website-wide REUSE scan still reports legacy files without licensing metadata. The newly added migration and privacy regression script have SPDX headers, but existing asset/source provenance requires review before completing that broader cleanup.
+
+The detailed report below records the earlier 2026-12-01 baseline and should be read as historical context, not current status.
+
+## Baseline verification (2026-12-01)
 
 ## Commands
 
@@ -46,5 +60,5 @@ Mobile Home metrics: First Contentful Paint 1.1 s, Largest Contentful Paint 1.9 
 - Responsive visual checks and Lighthouse were not rerun against the live domain; those checks used the local server.
 - Ownership/verification of `minomeet.in`, OAuth consent-screen policy URL, Cloud Console resubmission, and Google's acceptance of the updated disclosures.
 - Desktop app linting; `npm run lint` reports that ESLint must be installed.
-- Installer downloads, because the checked release had no installer files attached.
+- Interactive installation of the v0.1.33 desktop packages was not performed. Website installer tests and release checksum/signature verification passed.
 - Whether the two existing public contact addresses are still the preferred addresses.
