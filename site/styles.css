@@ -2570,7 +2570,6 @@ h3 { font-size: 20px; line-height: 1.25; }
 
 /* Mobile homepage layout refinements */
 @media (max-width: 639px) {
-  .showcase-sec { display: none; }
   .trust-sec a, .trust-link-note { display: none; }
 
   .showcase-row.is-reversed .showcase-media { order: 1; }
