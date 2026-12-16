@@ -1554,9 +1554,7 @@ h3 { font-size: 20px; line-height: 1.25; }
 }
 @media (max-width: 860px) {
   .showcase-list { gap: 56px; }
-  .showcase-row { grid-template-columns: 1fr; gap: 26px; }
-  .showcase-row.is-reversed .showcase-copy,
-  .showcase-row.is-reversed .showcase-media { order: initial; }
+  .showcase-row { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 22px; }
 }
 
 /* Comparison section */
@@ -2572,8 +2570,16 @@ h3 { font-size: 20px; line-height: 1.25; }
 @media (max-width: 639px) {
   .trust-sec a, .trust-link-note { display: none; }
 
-  .showcase-row.is-reversed .showcase-media { order: 1; }
-  .showcase-row.is-reversed .showcase-copy { order: 2; }
+  .showcase-list { gap: 40px; }
+  .showcase-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+  .showcase-copy { min-width: 0; }
+  .showcase-copy h2 { font-size: clamp(16px, 4.3vw, 22px); margin-bottom: 8px; }
+  .showcase-lede { font-size: 11.5px; line-height: 1.45; margin-bottom: 10px; }
+  .showcase-checks { gap: 5px; }
+  .showcase-checks li { font-size: 10.5px; line-height: 1.35; padding-left: 18px; }
+  .showcase-checks li::before { width: 13px; height: 13px; font-size: 8px; top: 1px; }
+  .showcase-beta-pill { font-size: 10px; padding: 3px 8px; margin-bottom: 8px; }
+  .showcase-media { border-radius: 10px; }
 
   .trust-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
